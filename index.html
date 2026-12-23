@@ -48,6 +48,7 @@
       <span id="pct">100%</span>
       <button id="zin" type="button" title="Phóng to" aria-label="Phóng to">+</button>
       <button id="zfit" type="button" title="Vừa chiều ngang">Vừa khung</button>
+      <span style="font-size:12px;color:#5b6373;margin:0 6px">Cuộn chuột để phóng to · kéo để di chuyển</span>
     </span>
     <a id="solo" target="_blank" rel="noopener" title="Mở khung này ở tab riêng">Mở riêng ↗</a>
   </div>
@@ -106,6 +107,7 @@
     frame = document.createElement('iframe');
     frame.title = b.title || name; frame.src = 'board.html?f=' + encodeURIComponent(name);
     box.appendChild(frame);
+    if (b.expand !== 'fill') { var fr = frame; fr.addEventListener('load', function () { try { hook(fr.contentDocument, fr); } catch (e) {} }); }
     stage.scrollTop = 0; stage.scrollLeft = 0;
     layout();
     document.title = (b.title || name) + ' · ' + T;
@@ -118,10 +120,68 @@
     return first || null;
   }
   function step(d) { var i = seq.indexOf(cur) + d; if (i >= 0 && i < seq.length) show(seq[i]); }
-  function setZoom(f) {
-    var b = cv.boards[cur], fit = Math.min(1, (stage.clientWidth - 28) / b.w);
-    var z = (zoom || fit) * f; zoom = Math.max(0.25, Math.min(2, z)); layout();
+  function curScale() { return zoom || Math.min(1, (stage.clientWidth - 28) / cv.boards[cur].w); }
+  // phóng to quanh điểm (cx, cy) tính theo toạ độ của khung; không truyền thì quanh giữa vùng xem
+  function setZoom(f, cx, cy) {
+    var s1 = curScale(), r1 = frame.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    if (cx == null) { cx = (sr.left + sr.width / 2 - r1.left) / s1; cy = (sr.top + sr.height / 2 - r1.top) / s1; }
+    var px = r1.left + cx * s1, py = r1.top + cy * s1;
+    zoom = Math.max(0.2, Math.min(3, s1 * f)); layout();
+    var r2 = frame.getBoundingClientRect();
+    stage.scrollLeft += r2.left + cx * zoom - px; stage.scrollTop += r2.top + cy * zoom - py;
   }
+  function canScroll(el, dy) {
+    for (; el && el.nodeType === 1 && el !== el.ownerDocument.documentElement && el !== el.ownerDocument.body; el = el.parentNode) {
+      var oy = el.ownerDocument.defaultView.getComputedStyle(el).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+        if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+      }
+    }
+    return false;
+  }
+  function onWheel(e, inFrame) {
+    if (!cur || cv.boards[cur].expand === 'fill') return;
+    if (inFrame && !e.ctrlKey && canScroll(e.target, e.deltaY)) return;
+    e.preventDefault();
+    var f = Math.pow(1.0015, -e.deltaY * (e.deltaMode === 1 ? 33 : 1)), cx, cy;
+    if (inFrame) { cx = e.clientX; cy = e.clientY; }
+    else { var r = frame.getBoundingClientRect(), s = curScale(); cx = (e.clientX - r.left) / s; cy = (e.clientY - r.top) / s; }
+    setZoom(Math.max(0.5, Math.min(2, f)), cx, cy);
+  }
+  var drag = null;
+  function dragStart(e, doc) {
+    if (e.button !== 0 || !cur || cv.boards[cur].expand === 'fill') return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    drag = { x: e.screenX, y: e.screenY, l: stage.scrollLeft, t: stage.scrollTop, moved: false, doc: doc };
+  }
+  function dragMove(e) {
+    if (!drag) return;
+    if (e.buttons === 0) { dragEnd(); return; }
+    var dx = e.screenX - drag.x, dy = e.screenY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+    if (!drag.moved) { drag.moved = true; document.body.style.cursor = 'grabbing'; if (drag.doc) drag.doc.documentElement.style.cursor = 'grabbing'; }
+    e.preventDefault();
+    var sel = (drag.doc || document).getSelection && (drag.doc || document).getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    stage.scrollLeft = drag.l - dx; stage.scrollTop = drag.t - dy;
+  }
+  function dragEnd() {
+    if (!drag) return;
+    var d = drag; drag = null; document.body.style.cursor = ''; if (d.doc) d.doc.documentElement.style.cursor = '';
+    if (d.moved) { // nuốt cú bấm ngay sau khi kéo để không mở nhầm thẻ
+      var t = d.doc || document, eat = function (ev) { ev.stopPropagation(); ev.preventDefault(); };
+      t.addEventListener('click', eat, true); setTimeout(function () { t.removeEventListener('click', eat, true); }, 0);
+    }
+  }
+  function hook(doc, fr) {
+    doc.addEventListener('wheel', function (e) { if (fr === frame) onWheel(e, true); }, { passive: false });
+    doc.addEventListener('mousedown', function (e) { if (fr === frame) dragStart(e, doc); });
+    doc.addEventListener('mousemove', dragMove);
+    doc.addEventListener('mouseup', dragEnd);
+  }
+  stage.addEventListener('wheel', function (e) { onWheel(e, false); }, { passive: false });
+  stage.addEventListener('mousedown', function (e) { dragStart(e, null); });
+  window.addEventListener('mousemove', dragMove);
+  window.addEventListener('mouseup', dragEnd);
   pages.forEach(function (p) {
     var first = seq.filter(function (f) { return pageOf(f) === p.id; })[0];
     if (!first) return;
