@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phân quyền · E-Evaluation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1f5fbf}a:hover{color:#174a94}
+.nav{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:8px;border:1px solid #c9d3df;background:#ffffff;color:#17212b;font-size:14px;font-weight:500;text-decoration:none}
+.nav:hover{border-color:#1f5fbf;color:#174a94}
+.cap{font-size:12px;font-weight:700;letter-spacing:0.06em}
+.li{display:flex;gap:10px;align-items:flex-start}
+.dot{flex:none;width:7px;height:7px;margin-top:8px;border-radius:2px;background:#1f5fbf}
+.box{box-sizing:border-box;background:#ffffff;border:1px solid #c9d3df;border-radius:12px;overflow:hidden}
+.rl{height:40px;padding:0 16px;border-radius:20px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.rl:focus-visible,.nav:focus-visible{outline:2px solid #1f5fbf;outline-offset:2px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) 132px 132px 132px 132px 100px 190px}
+.gr>*{padding:0 10px;display:flex;align-items:center}
+.se{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+.se th,.se td{padding:9px 12px;border-top:1px solid #e3e8ee;text-align:left;font-weight:400}
+.se thead th{border-top:0;background:#f3f6fa;font-size:13px;font-weight:600;color:#4f5d6c}
+.se tbody th{font-weight:600}
+.se .y{color:#1d6b3f;font-weight:600}.se .n{color:#6b7a8c}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1200px; box-sizing: border-box; padding: 32px 64px 40px; background: #f3f6fa; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #17212b; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Các trang trình bày" style="display: flex; gap: 8px">
+<a class="nav" href="Main.dc.html">1 · Tổng quan</a>
+<a class="nav" href="QuyTrinh.dc.html">2 · Quy trình</a>
+<a class="nav" href="MH2-LapKeHoach.dc.html">3 · Màn hình</a>
+<a class="nav" href="PhanQuyen.dc.html" style="background: #1f5fbf; border-color: #1f5fbf; color: #ffffff">4 · Phân quyền</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700">Phân quyền: ai làm gì, ai thấy gì</h1>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #4f5d6c">Bấm một vai để xem riêng quyền của vai đó. Cột Màn hình mở màn hình minh họa của việc đó. <b>Không</b>: không được phép. <b>–</b>: không thuộc việc của vai này.</p></div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 40px"><sc-for list="{{ roles }}" as="r" hint-placeholder-count="6"><button type="button" class="rl" aria-pressed="{{ r.on }}" onClick="{{ r.go }}" style="border: 1px solid {{ r.bd }}; background: {{ r.bg }}; color: {{ r.color }}">{{ r.t }}</button></sc-for><span role="status" style="margin-left: 12px; font-size: 14px; line-height: 20px; color: #17212b">{{ note }}</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 600px; gap: 24px; align-items: start">
+<section class="box" aria-label="Bảng phân quyền">
+<div class="gr" style="background: #f3f6fa; font-size: 13px; line-height: 18px; font-weight: 600; color: #4f5d6c; min-height: 46px"><span>Việc</span><sc-for list="{{ heads }}" as="h" hint-placeholder-count="5"><span style="background: {{ h.bg }}; color: {{ h.color }}">{{ h.t }}</span></sc-for><span>Màn hình</span></div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+<div class="cap" style="padding: 9px 10px 7px; border-top: 1px solid #c9d3df; color: #1f5fbf">{{ g.g }}</div>
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="4"><div class="gr" style="min-height: 42px; border-top: 1px solid #e3e8ee; font-size: 14px; line-height: 19px"><span style="font-weight: 500; color: {{ r.tColor }}">{{ r.t }}</span><sc-for list="{{ r.c }}" as="c" hint-placeholder-count="5"><span style="background: {{ c.bg }}; color: {{ c.color }}; font-weight: {{ c.fw }}">{{ c.t }}</span></sc-for><span style="gap: 2px 10px; flex-wrap: wrap; align-content: center; font-size: 13px; line-height: 18px; color: #4f5d6c">{{ r.noM }}<sc-for list="{{ r.m }}" as="m" hint-placeholder-count="1"><span style="white-space: nowrap"><a href="{{ m.h }}">{{ m.t }}</a>{{ m.w }}</span></sc-for></span></div></sc-for>
+</sc-for>
+</section>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<section class="box"><div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 4px"><div class="cap" style="color: #1f5fbf">AI THẤY ĐIỂM CỦA CẤP NÀO</div><span style="font-size: 14px; line-height: 21px">Mỗi người thấy điểm cấp mình và các cấp dưới. Giữ nguyên cả sau khi chốt và với các kỳ trước.</span></div>
+<table class="se"><thead><tr><th scope="col">Người xem</th><th scope="col">Cấp 1</th><th scope="col">Cấp 2</th><th scope="col">Cấp 3</th><th scope="col">CEO</th><th scope="col">Phiếu của</th></tr></thead><tbody>
+<tr style="background: {{ hl.c1 }}"><th scope="row">Cấp 1 · MG, AMG, LD</th><td class="y">Thấy</td><td class="n">Không</td><td class="n">Không</td><td class="n">Không</td><td>Nhóm mình</td></tr>
+<tr style="background: {{ hl.c2 }}"><th scope="row">Cấp 2 · GM, CEO VCN, CNO</th><td class="y">Thấy</td><td class="y">Thấy</td><td class="n">Không</td><td class="n">Không</td><td>Đơn vị mình</td></tr>
+<tr style="background: {{ hl.c2 }}"><th scope="row">Cấp 3 · CFO, CTO</th><td class="y">Thấy</td><td class="y">Thấy</td><td class="y">Thấy</td><td class="n">Không</td><td>Đơn vị mình</td></tr>
+<tr style="background: {{ hl.ceo }}"><th scope="row">CEO</th><td class="y">Thấy</td><td class="y">Thấy</td><td class="y">Thấy</td><td class="y">Thấy</td><td>Cả công ty</td></tr>
+<tr style="background: {{ hl.hr }}"><th scope="row">HR lập kế hoạch</th><td class="n">Không</td><td class="n">Không</td><td class="n">Không</td><td class="n">Không</td><td>–</td></tr>
+<tr style="background: {{ hl.nv }}"><th scope="row">Nhân viên</th><td class="n">Không</td><td class="n">Không</td><td class="n">Không</td><td class="n">Không</td><td>–</td></tr>
+</tbody></table></section>
+<section class="box" style="padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px"><div class="cap" style="color: #1f5fbf">QUYỀN LẤY TỪ ĐÂU, GIỚI HẠN</div>
+<div class="li"><span class="dot"></span><span><b>Người đánh giá:</b> theo sơ đồ tổ chức, không phải cấp quyền tay. Đổi người giữa kỳ phải qua CEO duyệt; người cũ không còn thấy phiếu.</span></div>
+<div class="li"><span class="dot"></span><span><b>HR lập kế hoạch:</b> một người chính, một người dự phòng; CEO cấp và thu hồi.</span></div>
+<div class="li"><span class="dot"></span><span><b>Không ai thấy điểm của chính mình:</b> kể cả người đánh giá ở cấp 1, 2, 3.</span></div>
+<div class="li"><span class="dot"></span><span><b>Một người hai vai:</b> người giữ quyền lập kế hoạch mà cũng là người đánh giá thì xem điểm theo vai người đánh giá, chỉ ở phiếu của nhóm mình.</span></div>
+<div class="li"><span class="dot"></span><span><b>Điểm cấp dưới:</b> hiện khi cấp đó đã gửi, kể cả lúc phiếu chưa đến lượt mình. Bản nháp không hiện.</span></div>
+<div class="li"><span class="dot"></span><span><b>Bộ lọc danh sách:</b> cấp 2, cấp 3 và CEO có; cấp 1 không có vì chỉ xem nhóm mình.</span></div>
+<div class="li"><span class="dot"></span><span><b>Lý do đánh giá lại:</b> chỉ người yêu cầu, người được yêu cầu và CEO thấy.</span></div>
+<div class="li"><span class="dot"></span><span><b>Thông báo, file Excel tiến độ:</b> không có điểm và nhận xét.</span></div>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1200}}'>
+var DATA = [{"g": "KẾ HOẠCH KỲ", "rows": [{"t": "Lập kế hoạch, đặt hạn từng cấp, gửi duyệt", "c": ["Có", "–", "–", "–", "–"], "m": [{"t": "MH2", "h": "MH2-LapKeHoach.dc.html", "r": [], "w": ""}]}, {"t": "Duyệt, sửa hoặc trả kế hoạch", "c": ["–", "Có", "–", "–", "–"], "m": [{"t": "MH3", "h": "MH3-CEODuyet.dc.html", "r": [], "w": ""}]}, {"t": "Nới hạn khi kỳ đang chạy", "c": ["–", "Có", "–", "–", "–"], "m": [{"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [], "w": ""}]}, {"t": "Tạo đợt đánh giá thử việc", "c": ["Có, không cần duyệt", "–", "–", "–", "–"], "m": []}, {"t": "Cấp, thu hồi quyền lập kế hoạch", "c": ["–", "Có", "–", "–", "–"], "m": []}]}, {"g": "ĐÁNH GIÁ", "rows": [{"t": "Cho điểm, nhận xét trên phiếu", "c": ["Không", "Mọi người", "Nhóm mình", "Đơn vị mình", "Không"], "m": [{"t": "MH4", "h": "MH4-PhieuDanhGia.dc.html", "r": [2, 3], "w": "Cấp 1–3"}, {"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [1], "w": "CEO"}]}, {"t": "Yêu cầu cấp ngay dưới đánh giá lại", "c": ["–", "Có", "–", "Có", "–"], "m": [{"t": "MH4", "h": "MH4-PhieuDanhGia.dc.html", "r": [3], "w": "Cấp 2, 3"}, {"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [1], "w": "CEO"}]}, {"t": "Xem tiến độ", "c": ["Cả công ty", "Cả công ty", "Danh sách của mình", "Danh sách của mình", "Không"], "m": [{"t": "MH5", "h": "MH5-TienDo.dc.html", "r": [0], "w": "HR"}, {"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [1], "w": "CEO"}, {"t": "MH1", "h": "MH1-ViecCuaToi.dc.html", "r": [2, 3], "w": "Cấp 1–3"}]}, {"t": "Nhắc người chậm", "c": ["Có", "Có", "–", "–", "–"], "m": [{"t": "MH5", "h": "MH5-TienDo.dc.html", "r": [0], "w": "HR"}, {"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [1], "w": "CEO"}]}]}, {"g": "ĐỔI NGƯỜI, THÊM NGƯỜI GIỮA KỲ", "rows": [{"t": "Báo sai người, báo thiếu người", "c": ["–", "–", "Có", "Có", "–"], "m": [{"t": "MH1", "h": "MH1-ViecCuaToi.dc.html", "r": [], "w": ""}]}, {"t": "Bác báo sai, báo thiếu", "c": ["Có, ghi lý do", "–", "–", "–", "–"], "m": [{"t": "MH5", "h": "MH5-TienDo.dc.html", "r": [], "w": ""}]}, {"t": "Đề xuất đổi người đánh giá, thêm người", "c": ["Có", "–", "–", "–", "–"], "m": [{"t": "MH5", "h": "MH5-TienDo.dc.html", "r": [], "w": ""}]}, {"t": "Duyệt hoặc từ chối đề xuất", "c": ["–", "Có", "–", "–", "–"], "m": [{"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [], "w": ""}]}]}, {"g": "KẾT QUẢ", "rows": [{"t": "Xem điểm, nhận xét", "c": ["Không", "Mọi phiếu", "Phần mình đánh giá", "Cấp mình trở xuống", "Không"], "m": [{"t": "MH1", "h": "MH1-ViecCuaToi.dc.html", "r": [2, 3], "w": "Cấp 1–3"}, {"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [1], "w": "CEO"}]}, {"t": "Xem điểm các kỳ trước", "c": ["Không", "Mọi người", "Điểm cấp 1", "Cấp mình trở xuống", "Không"], "m": [{"t": "MH4", "h": "MH4-PhieuDanhGia.dc.html", "r": [2, 3], "w": "Cấp 1–3"}, {"t": "MH7", "h": "MH7-HoSoCaNhan.dc.html", "r": [1], "w": "CEO"}]}, {"t": "Chốt kỳ", "c": ["–", "Có", "–", "–", "–"], "m": [{"t": "MH6", "h": "MH6-CEODanhGia.dc.html", "r": [], "w": ""}]}, {"t": "Sửa điểm sau khi chốt", "c": ["Không", "Không", "Không", "Không", "Không"], "m": []}]}];
+var ROLES = [["hr", "HR lập kế hoạch", "Lập kế hoạch, theo dõi tiến độ và xử lý báo sai. Không thấy điểm và nhận xét."], ["ceo", "CEO", "Duyệt kế hoạch và mọi thay đổi trong kỳ, đánh giá cấp cuối, chốt kỳ. Thấy mọi phiếu."], ["c1", "Cấp 1", "MG, AMG, LD: đánh giá người trong nhóm mình. Không thấy điểm của cấp trên."], ["c2", "Cấp 2, 3", "GM, CEO VCN, CNO và CFO, CTO: đánh giá người trong đơn vị mình, được yêu cầu cấp dưới đánh giá lại. Không thấy điểm của cấp trên."], ["nv", "Nhân viên", "Chỉ là người được đánh giá: không tự đánh giá, không thấy phiếu, không nhận thông báo. Kết quả được trao đổi trực tiếp sau kỳ."]];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { role: -1 }; }
+  renderVals() {
+    var self = this, R = this.state.role;
+    var has = function (t) { return t !== '–' && t !== 'Không'; };
+    return {
+      hl: ROLES.reduce(function (o, r, i) { o[r[0]] = i === R ? '#e8f0fd' : 'transparent'; return o; }, {}),
+      note: R < 0 ? '' : ROLES[R][2],
+      roles: [['Tất cả vai', -1]].concat(ROLES.map(function (r, i) { return [r[1], i]; })).map(function (r) { var on = r[1] === R; return { t: r[0], on: on ? 'true' : 'false', bd: on ? '#1f5fbf' : '#c9d3df', bg: on ? '#1f5fbf' : '#ffffff', color: on ? '#ffffff' : '#17212b', go: function () { self.setState({ role: r[1] }); } }; }),
+      heads: ROLES.map(function (r, i) { var on = i === R; return { t: r[1], bg: on ? '#1f5fbf' : 'transparent', color: on ? '#ffffff' : '#4f5d6c' }; }),
+      groups: DATA.map(function (g) { return { g: g.g, rows: g.rows.map(function (r) {
+        var off = R >= 0 && !has(r.c[R]);
+        return { t: r.t, noM: r.m.length ? '' : '–', m: r.m.filter(function (m) { return R < 0 || !m.r.length || m.r.indexOf(R) >= 0 || off; }).map(function (m) { return { t: m.t, h: m.h, w: m.w ? ' ' + m.w : '' }; }), tColor: off ? '#6b7a8c' : '#17212b', c: r.c.map(function (t, i) {
+          var h = has(t), mute = R >= 0 && i !== R;
+          return { t: t, fw: h && !mute ? 600 : 400, color: h ? (mute ? '#6b7a8c' : '#1d6b3f') : '#6b7a8c', bg: i === R ? (h ? '#e8f5ec' : '#f3f6fa') : 'transparent' };
+        }) };
+      }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

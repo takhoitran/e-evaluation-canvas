@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>E-Evaluation</title>
+<style>body{margin:0;background:#ffffff}</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+var SVGNS = 'http://www.w3.org/2000/svg';
+var cache = {}, helmets = {}, inst = {}, impCount = {}, curKey = 'root';
+var rootName = null, mounted = false, busy = false, again = false;
+var EV = { onDoubleClick: 'dblclick', onMouseEnter: 'mouseenter', onMouseLeave: 'mouseleave' };
+function pathOf(el, top) { var p = []; while (el && el !== top) { var par = el.parentNode; if (!par) return null; p.unshift(Array.prototype.indexOf.call(par.children, el)); el = par; } return el === top ? p : null; }
+function byPath(top, p) { var el = top; for (var i = 0; i < p.length && el; i++) el = el.children[p[i]]; return el; }
+function schedule() { if (!mounted) return; if (busy) { again = true; return; } busy = true; Promise.resolve().then(paint); }
+async function paint() {
+  var out = document.getElementById('out');
+  try {
+    impCount = {}; curKey = 'root';
+    var box = document.createElement('div');
+    await renderFile(rootName, {}, box, null, 'root');
+    var scrolls = [];
+    Array.prototype.forEach.call(out.querySelectorAll('*'), function (e) { if (e.scrollTop || e.scrollLeft) { var p = pathOf(e, out); if (p) scrolls.push([p, e.scrollTop, e.scrollLeft]); } });
+    var a = document.activeElement, fp = a && out.contains(a) ? pathOf(a, out) : null, ss = null, se = null;
+    try { if (fp) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
+    out.replaceChildren.apply(out, Array.prototype.slice.call(box.childNodes));
+    scrolls.forEach(function (x) { var e = byPath(out, x[0]); if (e) { e.scrollTop = x[1]; e.scrollLeft = x[2]; } });
+    if (fp) { var f = byPath(out, fp); if (f && f.focus) { f.focus({ preventScroll: true }); try { if (ss != null) f.setSelectionRange(ss, se); } catch (e) {} } }
+  } catch (e) { console.error(e); }
+  busy = false;
+  if (again) { again = false; schedule(); }
+}
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(o, cb) { Object.assign(this.state, typeof o === 'function' ? o(this.state, this.props) : o); schedule(); if (cb) setTimeout(cb, 0); }
+  forceUpdate() { schedule(); }
+}
+function decodeEntities(s) {
+  return s.replace(/&(?!amp;|lt;|gt;|quot;|apos;|#)([a-zA-Z]+);/g, function (m) {
+    var t = document.createElement('textarea'); t.innerHTML = m; return '&#' + t.value.charCodeAt(0) + ';';
+  });
+}
+async function loadFile(name) {
+  if (cache[name]) return cache[name];
+  var t = await (await fetch('project/' + name + '.dc.html', { cache: 'no-cache' })).text();
+  t = t.replace(/\/_blob\/[0-9a-f]+/g, 'obee-emblem.webp');
+  var x = t.slice(t.indexOf('<x-dc>') + 6, t.indexOf('</x-dc>'));
+  var helmet = '', body = x, hs = x.indexOf('<helmet>');
+  if (hs >= 0) { var he = x.indexOf('</helmet>'); helmet = x.slice(hs + 8, he); body = x.slice(0, hs) + x.slice(he + 9); }
+  var si = t.indexOf('data-dc-script'); var sc = t.slice(t.indexOf('>', si) + 1, t.lastIndexOf('<\/script>'));
+  body = body.replace(/<(input|br|img|hr|col|source|wbr)\b([^>]*?)\s*\/?>/g, '<$1$2/>');
+  body = body.replace(/("\s+)(disabled|checked|readonly|selected|required|multiple)(?=[\s\/>])(?!=)/g, '$1$2=""');
+  body = decodeEntities(body);
+  var doc = new DOMParser().parseFromString('<root xmlns="http://www.w3.org/1999/xhtml">' + body + '</root>', 'application/xml');
+  var err = doc.getElementsByTagName('parsererror')[0];
+  if (err) throw new Error(name + ': ' + err.textContent.slice(0, 300));
+  var Comp = new Function('DCLogic', sc + '\nreturn Component;')(DCLogic);
+  cache[name] = { helmet: helmet, root: doc.documentElement, Comp: Comp };
+  return cache[name];
+}
+function look(path, scope) {
+  path = path.trim();
+  if (path === 'true') return true; if (path === 'false') return false; if (path === 'null') return null;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return +path;
+  if (/^'.*'$|^".*"$/.test(path)) return path.slice(1, -1);
+  var v = scope, ks = path.split('.');
+  for (var i = 0; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+  return v;
+}
+function raw(str, scope) {
+  var m = /^\s*\{\{([^}]*)\}\}\s*$/.exec(str);
+  if (m) return { whole: true, v: look(m[1], scope) };
+  return { whole: false, v: str.replace(/\{\{([^}]*)\}\}/g, function (_, p) { var v = look(p, scope); return v == null ? '' : String(v); }) };
+}
+var BOOL = { disabled: 1, checked: 1, readonly: 1, selected: 1, open: 1, required: 1, hidden: 1 };
+async function render(node, scope, svg, parent) {
+  if (node.nodeType === 3) { parent.appendChild(document.createTextNode(node.nodeValue.replace(/\{\{([^}]*)\}\}/g, function (_, p) { var v = look(p, scope); return v == null ? '' : String(v); }))); return; }
+  if (node.nodeType !== 1) return;
+  var tag = node.localName, kids = Array.prototype.slice.call(node.childNodes), i;
+  if (tag === 'sc-if') {
+    if (raw(node.getAttribute('value') || '', scope).v) for (i = 0; i < kids.length; i++) await render(kids[i], scope, svg, parent);
+    return;
+  }
+  if (tag === 'sc-for') {
+    var list = raw(node.getAttribute('list') || '', scope).v || [], as = node.getAttribute('as') || 'item';
+    for (var n = 0; n < list.length; n++) {
+      var s2 = Object.assign({}, scope); s2[as] = list[n]; s2.$index = n;
+      for (i = 0; i < kids.length; i++) await render(kids[i], s2, svg, parent);
+    }
+    return;
+  }
+  if (tag === 'dc-import') {
+    var props = {};
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      if (a.name === 'name' || a.name.indexOf('hint-') === 0) return;
+      var key = a.name.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); });
+      props[key] = raw(a.value, scope).v;
+    });
+    var nm0 = node.getAttribute('name'), prev = curKey;
+    impCount[prev] = (impCount[prev] || 0) + 1;
+    curKey = prev + '/' + nm0 + '#' + impCount[prev];
+    await renderFile(nm0, props, parent, null, curKey);
+    curKey = prev;
+    return;
+  }
+  var inSvg = svg || tag === 'svg';
+  var el = inSvg ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
+  Array.prototype.forEach.call(node.attributes, function (a) {
+    if (a.name === 'xmlns') return;
+    if (/^on[A-Z]/.test(a.name)) {
+      var h = raw(a.value, scope);
+      if (h.whole && typeof h.v === 'function') {
+        var en = EV[a.name] || a.name.slice(2).toLowerCase();
+        if (en === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/.test(node.getAttribute('type') || '')))) en = 'input';
+        el.addEventListener(en, h.v);
+      }
+      return;
+    }
+    var r = raw(a.value, scope), nm = a.name;
+    if (nm === 'readOnly') nm = 'readonly';
+    if (r.whole && typeof r.v === 'function') return;
+    if (r.whole && typeof r.v === 'boolean') { if (r.v) el.setAttribute(nm, ''); return; }
+    if (r.whole && r.v == null) return;
+    if (BOOL[nm.toLowerCase()] && r.v === 'false') return;
+    if (tag === 'textarea' && nm === 'value') { el.textContent = String(r.v); return; }
+    if (nm === 'href') { var lk = /^([A-Za-z0-9_-]+)\.dc\.html$/.exec(String(r.v)); if (lk) { el.setAttribute('href', 'board.html?f=' + lk[1]); if (window.top !== window) el.setAttribute('target', '_blank'); return; } }
+    el.setAttribute(nm, String(r.v));
+  });
+  for (i = 0; i < kids.length; i++) await render(kids[i], scope, inSvg, el);
+  if (tag === 'select' && node.getAttribute('value')) el.value = String(raw(node.getAttribute('value'), scope).v);
+  parent.appendChild(el);
+}
+async function renderFile(name, props, parent, override, key) {
+  var f = await loadFile(name);
+  if (!helmets[name]) { helmets[name] = 1; var h = document.createElement('div'); h.innerHTML = f.helmet; Array.prototype.slice.call(h.children).forEach(function (c) { document.head.appendChild(c); }); }
+  var c = key && inst[key];
+  if (c) { c.props = props || {}; }
+  else { c = new f.Comp(props || {}); if (override) Object.assign(c.state, override); if (key) inst[key] = c; }
+  var vals = c.renderVals();
+  var kids = Array.prototype.slice.call(f.root.childNodes);
+  for (var i = 0; i < kids.length; i++) await render(kids[i], vals, false, parent);
+}
+(async function () {
+  var P = new URLSearchParams(location.search);
+  try {
+    rootName = P.get('f') || 'Main';
+    if (!/^[A-Za-z0-9_-]+$/.test(rootName)) throw new Error('bad name');
+    var st0 = null; try { st0 = P.get('s') ? JSON.parse(P.get('s')) : null; } catch (e) {}
+    await renderFile(rootName, {}, document.getElementById('out'), st0, 'root');
+    mounted = true;
+    if (P.get('scroll')) { var sc = document.querySelector('.ob-scroll'); if (sc) sc.scrollTop = +P.get('scroll'); }
+    await document.fonts.ready;
+    document.title = 'done';
+  } catch (e) {
+    document.body.innerHTML = '<pre style="font-size:20px;color:red">' + (e && e.stack || e) + '</pre>';
+  }
+})();
+</script>
+</body>
+</html>

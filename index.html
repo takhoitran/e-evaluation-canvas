@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Evaluation · Tổng quan và quy trình</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f1f2f4; color: #1c2230; font: 14px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #dcdfe5; padding: 10px 20px 0; }
+  h1 { margin: 0 0 8px; font-size: 17px; font-weight: 650; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { font: inherit; border: 0; background: none; padding: 8px 14px; cursor: pointer; color: #4a5263; border-bottom: 3px solid transparent; }
+  nav button:hover { color: #1c2230; }
+  nav button[aria-selected="true"] { color: #1c2230; font-weight: 600; border-bottom-color: #e8a400; }
+  nav button:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+  main { padding: 20px; }
+  section.board { margin: 0 auto 28px; }
+  .bar { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .bar h2 { margin: 0; font-size: 14px; font-weight: 600; }
+  .bar a { color: #2563eb; font-size: 13px; }
+  .frame { background: #fff; border: 1px solid #dcdfe5; border-radius: 6px; overflow: hidden; }
+  .frame iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+  footer { padding: 0 20px 24px; color: #5b6373; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">E-Evaluation</h1>
+  <nav id="nav" role="tablist" aria-label="Các trang"></nav>
+</header>
+<main id="main"></main>
+<footer>Số liệu trong các màn hình là số liệu minh họa. Các tab và nút trong từng khung bấm được; "Mở riêng" mở khung ở kích thước thật.</footer>
+<script>
+(async function () {
+  var cv = await (await fetch('project/canvas.json', { cache: 'no-store' })).json();
+  document.getElementById('title').textContent = cv.title || 'E-Evaluation';
+  document.title = cv.title || document.title;
+  var nav = document.getElementById('nav'), main = document.getElementById('main');
+  var pages = cv.pages || [], frames = [];
+  function fit() {
+    var avail = main.clientWidth - 40;
+    frames.forEach(function (f) {
+      var s = Math.min(1, avail / f.w);
+      f.box.style.width = Math.round(f.w * s) + 'px';
+      f.box.style.height = Math.round(f.h * s) + 'px';
+      f.el.style.transform = 'scale(' + s + ')';
+      f.sec.style.width = Math.round(f.w * s) + 'px';
+    });
+  }
+  function show(id) {
+    Array.prototype.forEach.call(nav.children, function (b) { b.setAttribute('aria-selected', String(b.dataset.id === id)); });
+    main.textContent = ''; frames = [];
+    (cv.order || Object.keys(cv.boards)).forEach(function (file) {
+      var b = cv.boards[file];
+      if (!b || (b.page || pages[0].id) !== id) return;
+      var name = file.replace(/\.dc\.html$/, ''), src = 'board.html?f=' + encodeURIComponent(name);
+      var sec = document.createElement('section'); sec.className = 'board';
+      var bar = document.createElement('div'); bar.className = 'bar';
+      var h = document.createElement('h2'); h.textContent = b.title || name;
+      var a = document.createElement('a'); a.href = src; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Mở riêng';
+      bar.appendChild(h); bar.appendChild(a);
+      var box = document.createElement('div'); box.className = 'frame';
+      var el = document.createElement('iframe'); el.title = b.title || name; el.loading = 'lazy';
+      el.width = b.w; el.height = b.h; el.style.width = b.w + 'px'; el.style.height = b.h + 'px'; el.src = src;
+      box.appendChild(el); sec.appendChild(bar); sec.appendChild(box); main.appendChild(sec);
+      frames.push({ w: b.w, h: b.h, el: el, box: box, sec: sec });
+    });
+    fit();
+    if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+    window.scrollTo(0, 0);
+  }
+  pages.forEach(function (p) {
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.dataset.id = p.id; btn.textContent = p.name;
+    btn.addEventListener('click', function () { show(p.id); });
+    nav.appendChild(btn);
+  });
+  window.addEventListener('resize', fit);
+  var start = location.hash.slice(1);
+  show(pages.some(function (p) { return p.id === start; }) ? start : ((cv.launch && cv.launch.page) || pages[0].id));
+})();
+</script>
+</body>
+</html>

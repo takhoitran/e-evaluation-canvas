@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MH7 · Hồ sơ đánh giá qua các kỳ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#006BE6}a:hover{color:#0052b0}
+.ob-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:6px;font-size:14px;font-family:inherit;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;border:1px solid #d4d4d8;background:#ffffff;color:#323639}
+.ob-card{background:#ffffff;border:1px solid #E4E4E7;border-radius:8px;box-sizing:border-box}
+.ob-tag{display:inline-block;padding:0 8px;border-radius:4px;font-size:12px;line-height:22px;font-weight:500;white-space:nowrap}
+.ob-chip{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:13px;background:#F1F3F6;font-size:12px;white-space:nowrap}
+.ob-t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
+.ob-t th{text-align:left;font-weight:500;color:#5b5b63;font-size:13px;padding:10px 12px;background:#fafafa;border-bottom:1px solid #E4E4E7}
+.ob-t td{padding:10px 12px;border-bottom:1px solid #F0F0F2;vertical-align:middle}
+.ob-cap{font-size:12px;font-weight:600;letter-spacing:0.04em;color:#5b5b63}
+.ob-menu summary{list-style:none}
+.ob-menu summary::-webkit-details-marker{display:none}
+.ob-ni{cursor:default}.ob-ni,.ob-menu summary{padding:0 9px !important}
+.lk{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;margin:0 -6px;border:0;background:transparent;border-radius:6px;color:#006BE6;font-family:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.lk:hover{background:#eef4fd}
+.lk-mute{color:#52525b}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #E4E4E7}
+.sec-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:11px;background:#323639;color:#fff;font-size:12px;font-weight:700}
+.sc{width:36px;height:34px;border-radius:6px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:0}
+.sc:disabled{cursor:default;opacity:.75}
+.ta{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:6px;font-family:inherit;font-size:14px;line-height:20px;resize:vertical;border:1px solid #d4d4d8;color:#323639}
+.in{height:32px;padding:0 10px;border:1px solid #d4d4d8;border-radius:6px;font-family:inherit;font-size:14px;box-sizing:border-box;background:#fff;color:#323639}
+.pri{background:#006BE6;border-color:#006BE6;color:#ffffff}
+.pri:hover{background:#005bc4}
+.ob-btn:disabled{background:#e4e4e7;border-color:#e4e4e7;color:#52525b;cursor:not-allowed}
+.row{border:0;border-bottom:1px solid #F0F0F2;background:#fff;font-family:inherit;font-size:14px;color:#323639;text-align:left;cursor:pointer}
+.row:hover{background:#f6f9fe}
+.cap{font-size:12px;font-weight:600;color:#5b5b63}
+.ov{position:absolute;inset:0;z-index:30;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center}
+.dlg{width:520px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);overflow-y:auto;box-sizing:border-box;background:#fff;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(17,24,39,.25)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:#1f2937;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;box-shadow:0 8px 24px rgba(17,24,39,.25)}
+select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
+.sc:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
+.gcell{position:relative;display:block;border-left:1px solid #ECECEF;min-height:30px}
+.gmk{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent;pointer-events:none}
+.gi{display:block;width:100%;height:32px;box-sizing:border-box;border:0;background:transparent;text-align:center;font-family:inherit;font-size:14px;font-weight:600;color:#111827;padding:0;caret-color:transparent;cursor:cell}
+.gi:focus{outline:2px solid #006BE6;outline-offset:-2px;background:#ffffff}
+.gmt{position:absolute;top:1px;right:3px;font-size:13px;line-height:13px;font-weight:700;pointer-events:none}
+.gi[readonly]{font-weight:500;color:#3f3f46;cursor:default}
+.gt{display:block;width:100%;height:32px;box-sizing:border-box;border:1px solid transparent;background:transparent;font-family:inherit;font-size:13px;color:#323639;padding:0 9px}
+.gt:focus{outline:2px solid #006BE6;outline-offset:-2px;background:#ffffff}
+</style>
+</helmet>
+<div style="position: relative; height: {{ rootH }}; display: flex; flex-direction: column; overflow: hidden; background: #F1F3F6; font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #323639; font-size: 14px">
+
+<dc-import name="OBeeHeader" active="m7" uname="Đào Hải" urole="CEO" uinit="ĐH" hint-size="100%,50px"></dc-import>
+<div style="flex: none; display: flex; align-items: flex-end; gap: 2px; min-height: 38px; padding: 0 8px; box-sizing: border-box; background: #ffffff; border-bottom: 1px solid #E4E4E7; overflow-x: auto">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; font-size: 13px; white-space: nowrap; text-decoration: none; color: #52525b">Tổng quan</span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; font-size: 13px; white-space: nowrap; text-decoration: none; background: #F1F3F6; color: #0066E6; font-weight: 500">Hồ sơ đánh giá</span>
+<sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}"><a href="QuyTrinh.dc.html" style="margin-left: auto; align-self: center; padding: 0 8px; font-size: 12px; color: #71717A; text-decoration: none; white-space: nowrap">‹ Về sơ đồ quy trình</a></sc-if>
+</div>
+<div class="ob-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
+<main style="box-sizing: border-box; padding: 14px 16px 24px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start">
+<section class="ob-card" style="position: sticky; top: 14px; overflow: hidden">
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #E4E4E7"><h1 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">Hồ sơ đánh giá</h1><input class="in" type="text" value="{{ q }}" onChange="{{ setQ }}" placeholder="Tìm theo tên" aria-label="Tìm theo tên"><select class="in" aria-label="Đơn vị" value="{{ dept }}" onChange="{{ setDept }}"><option value="">Tất cả đơn vị</option><option value="cf">Finance</option><option value="vc">VCN</option><option value="hc">HCM</option><option value="ct">Tech</option><option value="ax">AIX</option></select></div>
+<div style="max-height: 640px; overflow-y: auto; padding-bottom: 8px"><sc-for list="{{ people }}" as="r" hint-placeholder-count="10"><button type="button" class="row" aria-pressed="{{ r.on }}" onClick="{{ r.go }}" style="width: 100%; padding: 8px 14px; display: flex; flex-direction: column; background: {{ r.bg }}; box-shadow: inset 3px 0 0 {{ r.bar }}"><b style="font-weight: 600">{{ r.name }}</b><span style="font-size: 13px; color: #5b5b63">{{ r.role }}</span></button></sc-for>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px 14px; color: #4a4a52">Không tìm thấy ai.</div></sc-if></div>
+</section>
+
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section class="ob-card" style="padding: 12px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap"><span aria-hidden="true" style="flex: none; display: inline-flex; width: 44px; height: 44px; border-radius: 22px; background: #e8f1fd; color: #0052b0; align-items: center; justify-content: center; font-weight: 700">{{ p.init }}</span><div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 20px; line-height: 28px; font-weight: 600">{{ p.name }}</b><span style="font-size: 13px; color: #4a4a52">{{ p.meta }}</span></div><span class="pill" style="background: #F1F3F6; color: #323639">Kỳ đã chốt</span><label style="display: flex; align-items: center; gap: 8px; font-size: 13px">Kỳ<select class="in" value="{{ cyc }}" onChange="{{ setCyc }}"><option value="a">Tháng 4/2027</option><option value="o">Tháng 10/2026</option></select></label><div style="flex: 1 1 100%; padding-top: 10px; border-top: 1px solid #F0F0F2"><dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 13px; line-height: 19px"><sc-for list="{{ fx.info }}" as="i" hint-placeholder-count="5"><div style="display: flex; flex-direction: column"><dt style="color: #5b5b63; font-size: 12px; line-height: 16px">{{ i.k }}</dt><dd style="margin: 0">{{ i.v }}</dd></div></sc-for></dl></div></section>
+
+<sc-if value="{{ hasCmp }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))"><sc-for list="{{ cmp }}" as="k" hint-placeholder-count="3"><div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; border-left: {{ k.bl }}"><span style="display: flex; align-items: baseline; gap: 8px"><b style="font-size: 22px; line-height: 28px; color: {{ k.color }}">{{ k.n }}</b><span>{{ k.t }}</span></span><span style="font-size: 13px; line-height: 19px; color: #4a4a52">{{ k.list }}</span></div></sc-for></section></sc-if>
+<sc-if value="{{ noCmp }}" hint-placeholder-val="{{ false }}"><section class="ob-card" style="padding: 12px 16px; line-height: 20px">{{ noCmpText }}</section></sc-if>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start">
+<section class="ob-card" style="overflow: hidden">
+<div class="cap" style="display: grid; grid-template-columns: {{ cols }}; gap: 8px; padding: 9px 16px; background: #fafafa; border-bottom: 1px solid #E4E4E7"><span>Tiêu chí · hệ số</span><sc-for list="{{ heads }}" as="h" hint-placeholder-count="6"><span style="text-align: center">{{ h.t }}</span></sc-for></div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2"><div style="padding: 6px 16px; background: #f4f6f9; border-bottom: 1px solid #E4E4E7; font-size: 13px"><b style="font-weight: 600">{{ g.name }}</b></div>
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="4"><div style="border-bottom: 1px solid #F0F0F2"><div style="display: grid; grid-template-columns: {{ cols }}; gap: 8px; align-items: center; min-height: 38px; padding: 0 16px"><button type="button" class="lk" aria-expanded="{{ r.open }}" onClick="{{ r.toggle }}" style="margin: 0; justify-content: flex-start; text-align: left; color: #323639; font-size: 14px; gap: 6px"><span aria-hidden="true" style="color: #71717A; font-size: 11px; width: 10px">{{ r.arrow }}</span><span>{{ r.name }} <span style="font-size: 13px; color: #5b5b63">×{{ r.w }}</span></span></button><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="6"><span style="text-align: center; font-weight: {{ x.fw }}; color: {{ x.color }}; background: {{ x.bg }}; padding: 4px 0; border-radius: 4px">{{ x.v }}</span></sc-for></div><sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><div style="padding: 2px 16px 10px 32px; font-size: 13px; line-height: 20px; display: flex; flex-direction: column"><sc-for list="{{ r.notes }}" as="n" hint-placeholder-count="3"><span><b style="font-weight: 600">{{ n.who }} · {{ n.v }}:</b> {{ n.t }}</span></sc-for></div></sc-if></div></sc-for></sc-for>
+<div style="display: grid; grid-template-columns: {{ cols }}; gap: 8px; align-items: center; min-height: 42px; padding: 0 16px; background: #f4f6f9"><b style="font-weight: 600">Tổng điểm từng cấp</b><sc-for list="{{ tots }}" as="x" hint-placeholder-count="6"><span style="text-align: center; font-weight: {{ x.fw }}; color: {{ x.color }}; background: {{ x.bg }}; padding: 4px 0; border-radius: 4px">{{ x.v }}</span></sc-for></div>
+</section>
+<section class="ob-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px"><b style="font-size: 15px; font-weight: 600">Nhận xét chung</b><sc-for list="{{ gens }}" as="n" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 2px; line-height: 20px"><span style="font-size: 13px; color: #4a4a52">{{ n.who }}</span><span>{{ n.t }}</span></div></sc-for></section>
+</div>
+<sc-if value="{{ isApr }}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch">
+<section class="ob-card" style="padding: 12px 16px; font-size: 13px; line-height: 20px"><b style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Điểm đánh giá kỳ trước</b>
+<div style="display: grid; grid-template-columns: {{ fx.hCols }}; gap: 8px; padding: 4px 0; color: #4a4a52"><span></span><sc-for list="{{ fx.hHeads }}" as="c" hint-placeholder-count="4"><span style="text-align: right">{{ c.t }}</span></sc-for></div>
+<sc-for list="{{ fx.hist }}" as="r" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: {{ fx.hCols }}; gap: 8px; padding: 5px 0; border-top: 1px solid #F0F0F2"><span>{{ r.t }}</span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><span style="text-align: right">{{ c.v }}</span></sc-for></div></sc-for>
+<sc-if value="{{ fx.hNote }}" hint-placeholder-val="{{ false }}"><span style="display: block; padding-top: 6px; border-top: 1px solid #F0F0F2; color: #5b5b63">{{ fx.hNote }}</span></sc-if></section>
+<section class="ob-card" style="padding: 12px 16px; font-size: 13px; line-height: 20px"><b style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Thông tin nhân sự khác</b>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 76px); gap: 8px; padding: 4px 0; color: #4a4a52"><span></span><sc-for list="{{ fx.wHeads }}" as="c" hint-placeholder-count="3"><span style="text-align: right">{{ c.t }}</span></sc-for></div>
+<sc-for list="{{ fx.work }}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 76px); gap: 8px; padding: 5px 0; border-top: 1px solid #F0F0F2"><span>{{ r.t }} <span style="color: #5b5b63">({{ r.u }})</span></span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3"><span style="text-align: right">{{ c.v }}</span></sc-for></div></sc-for></section>
+</div></sc-if>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #4a4a52"><span>{{ foot }}</span><button type="button" class="lk lk-mute" onClick="{{ resetDemo }}" style="margin: 0 0 0 auto; font-size: 12px">Số liệu minh họa · ↺ Làm lại demo</button></div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+// Shared demo data (org = Ma trận ĐGNS, ORS codes): 33 people at the start, one form for everyone (criteria and weights from the O-Bee form, weights sum to 20)
+var F1 = [
+  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4, 'Đúng yêu cầu, ít lỗi, ít phải làm lại'], ['v', 'Số lượng công việc', 4, 'Lượng việc hoàn thành so với kế hoạch'], ['g', 'Chỉ dẫn và truyền đạt', 2, 'Hướng dẫn, trao đổi rõ ràng với đồng nghiệp'], ['m', 'Điển hình (hình mẫu)', 2, 'Làm gương trong công việc hằng ngày']] },
+  { name: 'Năng lực', items: [['k', 'Hiểu biết kỹ năng', 2, 'Kiến thức nghề, xử lý vấn đề chuyên môn'], ['j', 'Khả năng phán đoán', 2, 'Nhận ra vấn đề, chọn cách làm hợp lý'], ['s', 'Khả năng tự phát triển', 2, 'Tự học, nhận góp ý và thay đổi'], ['x', 'Khả năng ngoại giao', 2, 'Làm việc với khách và nhóm khác']] }
+];
+// three forms of the paper sheet (intro deck p.23). Which staff gets which: cell colours of the matrix on p.22
+var F2 = [
+  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4, 'Đúng yêu cầu, ít lỗi, ít phải làm lại'], ['v', 'Số lượng công việc', 4, 'Lượng việc hoàn thành so với kế hoạch']] },
+  { name: 'Năng lực', items: [['k', 'Hiểu biết - Kỹ năng', 2, 'Kiến thức nghề, xử lý vấn đề chuyên môn'], ['d', 'Khả năng ra quyết định', 2, 'Quyết đúng lúc, chịu trách nhiệm về quyết định'], ['p', 'Khả năng lập kế hoạch', 2, 'Chia việc, đặt mốc, lường trước rủi ro'], ['i', 'Khả năng chỉ dẫn', 2, 'Hướng dẫn, kèm cặp người trong nhóm']] },
+  { name: 'Thái độ', items: [['c', 'Tính kỉ luật', 1, 'Giữ giờ giấc, nội quy, quy trình'], ['h', 'Tinh thần hợp tác', 1, 'Phối hợp với đồng nghiệp và nhóm khác'], ['t', 'Tính tích cực', 1, 'Chủ động nhận việc, đề xuất cải tiến'], ['r', 'Tinh thần trách nhiệm', 1, 'Theo việc đến cùng, báo sớm khi vướng']] }
+];
+var F3 = [
+  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4, 'Đúng yêu cầu, ít lỗi, ít phải làm lại'], ['v', 'Số lượng công việc', 4, 'Lượng việc hoàn thành so với kế hoạch']] },
+  { name: 'Năng lực', items: [['k', 'Hiểu biết - Kỹ năng', 3, 'Kiến thức nghề, xử lý vấn đề chuyên môn'], ['l', 'Khả năng lĩnh hội kiến thức', 2, 'Tiếp thu nhanh việc mới, kiến thức mới'], ['p', 'Khả năng lập kế hoạch', 2, 'Sắp xếp việc của mình, giữ đúng mốc'], ['b', 'Khả năng biểu hiện', 1, 'Trình bày ý kiến rõ ràng, dễ hiểu']] },
+  { name: 'Thái độ', items: [['c', 'Tính kỉ luật', 1, 'Giữ giờ giấc, nội quy, quy trình'], ['h', 'Tinh thần hợp tác', 1, 'Phối hợp với đồng nghiệp và nhóm khác'], ['t', 'Tính tích cực', 1, 'Chủ động nhận việc, đề xuất cải tiến'], ['r', 'Tinh thần trách nhiệm', 1, 'Theo việc đến cùng, báo sớm khi vướng']] }
+];
+var FORMS = { 1: { f: F1, name: 'Biểu lãnh đạo đơn vị', lv: 'mẫu Level 1', who: 'lãnh đạo đơn vị, khối' }, 2: { f: F2, name: 'Biểu quản lý nhóm', lv: 'mẫu Level 2', who: 'quản lý nhóm (MG, LD, AMG)' }, 3: { f: F3, name: 'Biểu nhân viên', lv: 'mẫu Level 3', who: 'nhân viên, thực tập, tư vấn' } };
+function formNo(p) { return ['CFO', 'CTO', 'CEO', 'CNO', 'GM'].indexOf(p.role) >= 0 ? 1 : ['MG', 'LD', 'AMG'].indexOf(p.role) >= 0 ? 2 : 3; }
+var NOTE = {
+  d: ['Quyết định còn chậm, hay chờ cấp trên.', 'Quyết nhanh, đúng lúc, nhóm không phải chờ.'],
+  i: ['Ít thời gian kèm người mới.', 'Kèm người mới sát, có tài liệu hướng dẫn.'],
+  l: ['Tiếp thu việc mới còn chậm.', 'Bắt nhịp việc mới nhanh.'],
+  b: ['Trình bày còn dài, khó nắm ý.', 'Trình bày gọn, rõ ý.'],
+  t: ['Ít chủ động nhận việc.', 'Chủ động nhận việc khó.'],
+  q: ['Còn lỗi lặp lại, phải sửa sau khi bàn giao.', 'Ít lỗi, khách duyệt ngay lần đầu.'],
+  v: ['Hai việc trễ so với kế hoạch quý 1.', 'Xong nhiều việc hơn kế hoạch, không trễ hạn.'],
+  g: ['Bàn giao còn thiếu thông tin.', 'Hướng dẫn người mới rõ ràng, có tài liệu.'],
+  m: ['Chưa giữ nếp làm việc chung.', 'Đồng nghiệp hay hỏi và làm theo.'],
+  k: ['Cần bổ sung kiến thức chuyên môn.', 'Nắm chắc chuyên môn, tự xử lý việc khó.'],
+  j: ['Xử lý tình huống còn chậm, phải hỏi nhiều.', 'Nhận ra vấn đề sớm, chọn cách làm hợp lý.'],
+  s: ['Chưa đổi cách làm sau góp ý.', 'Tự học và áp dụng ngay vào việc.'],
+  x: ['Trao đổi với khách còn lúng túng.', 'Khách hàng phản hồi tốt.'],
+  p: ['Kế hoạch hay phải điều chỉnh.', 'Kế hoạch sát thực tế, có dự phòng.'],
+  c: ['Còn đi muộn, chậm báo cáo.', 'Giữ giờ giấc, quy trình tốt.'],
+  h: ['Phối hợp với nhóm khác còn chậm.', 'Hỗ trợ nhóm khác nhiệt tình.'],
+  a: ['Ít chủ động nhận việc.', 'Chủ động nhận việc khó.'],
+  r: ['Báo rủi ro muộn.', 'Theo việc đến cùng.']
+};
+var LV_NAME = { 1: 'Cấp 1', 2: 'Cấp 2', 3: 'Cấp 3', 4: 'CEO' };
+var DUE = { 1: '10/04', 2: '17/04', 3: '24/04', 4: '08/05' };
+var DEPT = { cf: 'Finance', vc: 'VCN', hc: 'HCM', ct: 'Tech', ax: 'AIX' };
+var XUAN = 'Lê Thị Thanh Xuân', HUYNH = 'Bùi Huy Huỳnh'; // level 3
+var CANH = 'Ngô Thị Cảnh', LOAN = 'Lê Thị Loan', OANH = 'Hà Lâm Oanh', HUU = 'Trần Văn Hữu'; // level 2
+var THU = 'Bùi Thị Hà Thu', MAICHI = 'Đặng Mai Chi', NHA = 'Vũ Ngân Hà', TRIET = 'Ngô Dương Minh Triết', VINH = 'Ngô Quang Vinh', DXUAN = 'Đồng Thị Xuân', CUONG = 'Trần Đình Cường'; // level 1
+var TITLE = {}; TITLE[XUAN] = 'CFO'; TITLE[HUYNH] = 'CTO'; TITLE[CANH] = 'GM'; TITLE[LOAN] = 'CEO VCN'; TITLE[OANH] = 'CNO'; TITLE[HUU] = 'GM'; TITLE[THU] = 'MG'; TITLE[MAICHI] = 'AMG'; TITLE[NHA] = 'VCN'; TITLE[TRIET] = 'MG'; TITLE[VINH] = 'LD'; TITLE[DXUAN] = 'MG'; TITLE[CUONG] = 'AMG';
+// id, code, name, title on the matrix, unit, evaluators by level, where the form is on 15/04 (level, status)
+// status: w = waiting for the evaluator, n = draft, l = overdue, r1/r2 = sent back once/twice, p = paused by a report
+// boxes without a name on the matrix keep their label; they carry the awkward scenarios so no named person does
+var PEOPLE = [
+  ['c1', 'ORS002', XUAN, 'CFO', 'cf', [null, null, null], 4, 'w'],
+  ['c2', 'ORS004', THU, 'MG', 'cf', [null, null, XUAN], 3, 'w'],
+  ['c3', 'ORS055', MAICHI, 'AMG', 'cf', [THU, null, XUAN], 3, 'w'],
+  ['c4', 'ORS061', 'Nguyễn Văn Kiên', 'Nhân viên', 'cf', [MAICHI, null, XUAN], 1, 'l'],
+  ['c5', 'ORS024', CANH, 'GM', 'cf', [null, null, XUAN], 4, 'w'],
+  ['c6', 'ORS033', 'Nguyễn Thị Thao', 'Nhân viên', 'cf', [null, CANH, XUAN], 2, 'n'],
+  ['c7', 'ORS057', 'Lê Bảo Ngọc', 'Nhân viên', 'cf', [null, CANH, XUAN], 2, 'w'],
+  ['v1', 'ORS019', LOAN, 'CEO', 'vc', [null, null, XUAN], 3, 'w'],
+  ['v2', 'ORS032', NHA, 'Nhân viên', 'vc', [null, LOAN, XUAN], 2, 'w'],
+  ['v3', 'ORS018', 'Đào Thanh Huyền', 'Nhân viên', 'vc', [NHA, LOAN, XUAN], 2, 'w'],
+  ['v4', 'ORS051', TRIET, 'MG', 'vc', [null, LOAN, XUAN], 3, 'w'],
+  ['p8', '', 'Consultant 1 (VCN)', 'Consultant', 'vc', [TRIET, LOAN, XUAN], 4, 'w'],
+  ['k1', '', 'Consultant 2 (VCN)', 'Consultant', 'vc', [TRIET, LOAN, XUAN], 2, 'r2'],
+  ['h1', 'ORS017', OANH, 'CNO', 'hc', [null, null, XUAN], 3, 'w'],
+  ['t1', 'ORS060', HUYNH, 'CTO', 'ct', [null, null, null], 4, 'w'],
+  ['t2', 'ORS003', HUU, 'GM', 'ct', [null, null, HUYNH], 3, 'w'],
+  ['p10', 'ORS028', VINH, 'LD', 'ct', [null, HUU, HUYNH], 2, 'w'],
+  ['p1', 'ORS043', 'Nguyễn Ngọc Trung', 'Nhân viên', 'ct', [VINH, HUU, HUYNH], 2, 'n'],
+  ['p2', 'ORS046', 'Đinh Thị Mây', 'Nhân viên', 'ct', [VINH, HUU, HUYNH], 1, 'l'],
+  ['p3', 'ORS059', 'Phan Công Lý', 'Nhân viên', 'ct', [VINH, HUU, HUYNH], 4, 'w'],
+  ['p4', 'ORSi110', 'Phạm Minh Tân', 'Internship', 'ct', [VINH, HUU, HUYNH], 4, 'w'],
+  ['p11', 'ORSi111', 'Phạm Trung Kiên', 'Internship', 'ct', [VINH, HUU, HUYNH], 3, 'w'],
+  ['p5', 'ORS047', 'Võ Hoàng Huy', 'Nhân viên', 'ct', [VINH, HUU, HUYNH], 2, 'w'],
+  ['p6', 'ORS056', 'Lê Khánh Huy', 'Nhân viên', 'ct', [VINH, HUU, HUYNH], 1, 'l'],
+  ['p7', 'ORS063', 'Hoàng Văn Lượng', 'Nhân viên', 'ct', [VINH, HUU, HUYNH], 2, 'r1'],
+  ['p9', 'ORS064', 'Cao Đức Hạnh', 'Nhân viên', 'ct', [VINH, HUU, HUYNH], 3, 'w'],
+  ['q1', 'ORSi112', 'Nguyễn Đức Trung', 'Internship', 'ct', [null, null, HUYNH], 3, 'w'],
+  ['q2', 'ORSi045', 'Nguyễn Đăng Khánh', 'Internship', 'ct', [null, null, HUYNH], 4, 'w'],
+  ['q3', 'ORSi107', 'Hoàng Mạnh Hướng', 'Internship', 'ct', [null, null, HUYNH], 3, 'n'],
+  ['a1', 'ORS011', DXUAN, 'MG', 'ax', [null, null, HUYNH], 3, 'w'],
+  ['a2', 'ORS027', 'Hoàng Kim Chi', 'Nhân viên', 'ax', [DXUAN, null, HUYNH], 3, 'w'],
+  ['a3', 'ORS020', CUONG, 'AMG', 'ax', [null, null, HUYNH], 4, 'w'],
+  ['k8', '', 'Internship (AIX)', 'Internship', 'ax', [CUONG, null, HUYNH], 1, 'p']
+].map(function (a) { return { id: a[0], code: a[1], name: a[2], role: a[3], dept: a[4], ev: a[5], at: a[6], s: a[7] }; });
+// added during the cycle after the CEO approved HR's proposals (present from 06/05 on)
+var EXTRA = [
+  { id: 'x1', code: '', name: 'Consultant 3 (VCN)', role: 'Consultant', dept: 'vc', ev: [TRIET, LOAN, XUAN], at: 1, s: 'w' },
+  { id: 'x2', code: '', name: 'Internship (HCM)', role: 'Internship', dept: 'hc', ev: [null, OANH, XUAN], at: 2, s: 'w' }
+];
+function moved(p) { return p.id === 'k8' ? Object.assign({}, p, { ev: [DXUAN, null, HUYNH], at: 1, s: 'w' }) : p; }
+var PBY = {}; PEOPLE.forEach(function (p) { PBY[p.id] = p; });
+function formOf(p) { return FORMS[formNo(p)].f; }
+function critOf(form) { var o = []; form.forEach(function (g) { g.items.forEach(function (c) { o.push(c); }); }); return o; }
+function holderOf(p, lv) { return lv === 4 ? 'CEO' : p.ev[lv - 1]; }
+function whereOf(p) { return DEPT[p.dept] + (p.ev[0] ? ' · nhóm ' + p.ev[0] : ''); }
+// fixed scores, in the order of the form's criteria
+var FIX = {
+  p1: { 1: [4, 3, 4, 4, 4, 3, 5, 3], 2: [4, 3, 4, 3, 5, 3, 4, 3], 3: [4, 4, 4, 3, 4, 3, 4, 3], 4: [4, 4, 4, 3, 4, 3, 4, 3], 0: [3, 4, 3, 3, 3, 3, 4, 3] },
+  p3: { 1: [4, 3, 3, 3, 5, 3, 4, 3], 2: [4, 3, 3, 3, 4, 3, 4, 3], 3: [4, 4, 3, 3, 4, 3, 3, 3] },
+  p4: { 1: [3, 3, 3, 3, 3, 3, 4, 3], 2: [3, 3, 3, 3, 3, 3, 4, 3], 3: [3, 4, 3, 3, 3, 3, 3, 3] },
+  p5: { 1: [4, 3, 3, 3, 3, 3, 4, 3], 2: [4, 3, 3, 3, 3, 4, 4, 3], 3: [4, 3, 3, 3, 3, 3, 4, 3], 4: [4, 3, 3, 3, 3, 3, 4, 3], 0: [3, 3, 3, 3, 3, 3, 4, 4] },
+  p7: { 1: [4, 2, 3, 3, 3, 3, 3, 3] },
+  p8: { 1: [3, 3, 3, 3, 3, 3, 3, 3], 2: [2, 3, 3, 3, 3, 3, 3, 3], 3: [5, 3, 3, 3, 3, 3, 3, 3] },
+  p9: { 1: [4, 3, 3, 3, 4, 3, 4, 3] },
+  p11: { 1: [3, 3, 3, 3, 3, 3, 3, 3] }
+};
+function rnd(str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 100003; return h; }
+// lv 0 = CEO score of the previous cycle
+function scoresOf(p, lv) {
+  if (FIX[p.id] && FIX[p.id][lv]) { var fx = FIX[p.id][lv].slice(0, critOf(formOf(p)).length); while (fx.length < critOf(formOf(p)).length) fx.push(3); return fx; }
+  return critOf(formOf(p)).map(function (c) {
+    var b = [3, 4, 3, 3, 4, 3, 3, 2, 4, 3][rnd(p.id + c[0]) % 10], t = rnd(p.id + c[0] + 'L' + lv) % 9;
+    return Math.max(p.code ? 3 : 2, Math.min(5, b + (lv === 4 ? 0 : t === 0 ? 1 : t === 1 ? -1 : 0)));
+  });
+}
+function totalOf(form, arr) { var s = 0, w = 0; critOf(form).forEach(function (c, i) { if (arr[i] != null) { s += c[2] * arr[i]; w += c[2]; } }); return w ? s / w : null; }
+function fmt(x) { return x == null ? '–' : x.toFixed(2).replace('.', ','); }
+function noteOf(cid, v) { return v === 3 || v == null ? '' : NOTE[cid][v > 3 ? 1 : 0]; }
+function initials(n) { if (n.indexOf('(') > 0) return n.charAt(0) + (n.match(/\d/) || [n.split('(')[1].charAt(0)])[0]; var a = n.split(' '); return (a[a.length - 2] || a[0]).charAt(0) + a[a.length - 1].charAt(0); }
+// ---- sections of the sample form around the criteria table ----
+// people whose first cycle is 4/2027 joined after the 10/2026 cycle's cut-off
+var FIRST = { p4: '08/2026', p11: '08/2026', q1: '10/2026', q3: '10/2026', k8: '10/2026', x1: '06/2026', x2: '09/2026' };
+var CYC = ['4/2026', '10/2026', '4/2027'];
+function two(n) { return (n < 10 ? '0' : '') + n; }
+function infoOf(p) {
+  var title = p.role === 'CEO' ? 'CEO ' + DEPT[p.dept] : p.role, cfo = p.dept === 'cf' || p.dept === 'vc' || p.dept === 'hc';
+  return [['Mã NV', p.code || 'Chưa có'], ['Chức vụ', title], ['Bộ phận', cfo ? 'Khối CFO' : 'Khối CTO'], ['Phòng ban', DEPT[p.dept]], ['Ngày vào công ty', 'Theo Masterdata']].map(function (a) { return { k: a[0], v: a[1] }; });
+}
+// totals by level for the two previous cycles; a viewer sees own level and below
+function histOf(p, top) {
+  return ['a', 'b'].map(function (c, i) {
+    return { t: 'Kỳ ' + CYC[i], cells: [1, 2, 3, 4].filter(function (l) { return l <= top; }).map(function (l) {
+      var none = FIRST[p.id] || (l < 4 && !p.ev[l - 1]);
+      return { v: none ? '–' : fmt(totalOf(formOf(p), scoresOf(p, l === 4 && i === 1 ? 0 : (i ? 'prev' : 'k4x9') + l * 7))) };
+    }) };
+  });
+}
+function histHeads(top) { return [1, 2, 3, 4].filter(function (l) { return l <= top; }).map(function (l) { return { t: LV_NAME[l] }; }); }
+var WORKFIX = { p7: [96, 12], p1: [99, 20], p5: [98, 8], p10: [97, 31] };
+function workOf(p) {
+  var w = CYC.map(function (c, i) {
+    if (FIRST[p.id] && i < 2) return null;
+    var r = rnd(p.id + 'w' + i), x = i === 2 && WORKFIX[p.id] || [94 + r % 6, r % 36];
+    var days = i === 2 && FIRST[p.id] && FIRST[p.id] === '10/2026' ? 118 : [124, 128, 125][i];
+    return [x[0] + '%', String(Math.round(days * x[0] / 100)), String(x[1])];
+  });
+  return [['Tỷ lệ đi làm trong kỳ', '%'], ['Chấm công', 'lần'], ['Làm thêm giờ trong kỳ', 'giờ']].map(function (k, j) { return { t: k[0], u: k[1], cells: w.map(function (a) { return { v: a ? a[j].replace('%', '') : '–' }; }) }; });
+}
+var CYCHEADS = CYC.map(function (c) { return { t: 'Kỳ ' + c }; });
+// day each level sent the form, standing in for the signature on the paper form
+// forms already at the CEO on 15/04 were sent by levels 2 and 3 before that day
+function signOf(p, l) { var up = p.at === 4, r = rnd(p.id + 'sg' + l); return two(l === 1 ? 6 + r % 4 : l === 2 ? (up ? 10 + r % 2 : 12 + r % 3) : l === 3 ? (up ? 13 + r % 2 : 19 + r % 4) : 28 + r % 3) + '/04'; }
+var GEN7 = [
+  'Làm việc ổn định, giữ được tiến độ; nên nhận thêm việc khó hơn.', 'Chủ động trong công việc, cần trình bày ý kiến rõ hơn.', 'Kết quả đạt yêu cầu; cần lên kế hoạch tuần chi tiết hơn.',
+  'Có tiến bộ so với đầu kỳ, tiếp tục kèm thêm về chuyên môn.', 'Phối hợp tốt, cần chủ động báo khi việc có nguy cơ trễ.'
+];
+var GENFIX7 = { p1: { 1: 'Làm chắc tay, chủ động học; nên tập dẫn dắt một module nhỏ ở kỳ sau.', 2: 'Chuyên môn tiến bộ rõ; có thể nhận việc khó hơn.', 3: 'Đồng ý giao dẫn dắt một module.', 4: 'Đồng ý với các cấp. Kỳ tới giao dẫn dắt module Hợp đồng cùng một người mới.', 0: 'Hoàn thành việc được giao đúng hạn.' } };
+PEOPLE = PEOPLE.map(moved).concat(EXTRA); PBY = {}; PEOPLE.forEach(function (p) { PBY[p.id] = p; });
+function init7() { return { cur: 'p1', cyc: 'a', q: '', dept: '', open: {} }; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = init7(); }
+  renderVals() { var v = this.vals(); v.rootH = this.props.embedded ? '900px' : '100vh'; v.standalone = !this.props.embedded; return v; }
+  vals() {
+    var self = this, st = this.state, p = PBY[st.cur], form = formOf(p), crit = critOf(form), first = !!FIRST[p.id], apr = st.cyc === 'a';
+    var lv = [1, 2, 3].filter(function (l) { return p.ev[l - 1]; }), prev = first ? null : scoresOf(p, 0);
+    var cur = scoresOf(p, 4), S = {}; lv.forEach(function (l) { S[l] = scoresOf(p, l); });
+    var up = [], same = [], down = [];
+    if (prev) crit.forEach(function (c, i) { (cur[i] > prev[i] ? up : cur[i] < prev[i] ? down : same).push(c[1]); });
+    var cell = function (v, fw, color) { return { v: v, fw: fw || 400, color: color || '#323639', bg: fw === 700 ? '#eaf2fd' : 'transparent' }; };
+    var diff = function (d, f) { return Math.abs(d) < 0.001 ? cell('=', 400, '#5b5b63') : d > 0 ? cell('▲ ' + f(d), 600, '#1d6b3f') : cell('▼ ' + f(-d), 600, '#b4250d'); };
+    var hasPrev = !!prev, i = -1;
+    var heads = apr ? lv.map(function (l) { return { t: LV_NAME[l] }; }).concat([{ t: 'CEO' }]).concat(hasPrev ? [{ t: 'CEO 10/2026' }, { t: 'So kỳ trước' }] : []) : [{ t: 'CEO' }];
+    var line = function (get, f) { // get(level) -> number
+      if (!apr) return [cell(hasPrev ? f(get(0)) : '–', 600)];
+      var o = lv.map(function (l) { return cell(f(get(l))); }).concat([cell(f(get(4)), 700)]);
+      return hasPrev ? o.concat([cell(f(get(0)), 400, '#4a4a52'), diff(get(4) - get(0), f)]) : o;
+    };
+    var by = function (l) { return l === 4 ? cur : l === 0 ? prev : S[l]; }, str = function (x) { return String(x); };
+    var q = st.q.trim().toLowerCase();
+    var people = PEOPLE.filter(function (x) { return (!st.dept || x.dept === st.dept) && (!q || x.name.toLowerCase().indexOf(q) >= 0); });
+    var gen = function (l) { return (GENFIX7[p.id] && GENFIX7[p.id][l]) || GEN7[rnd(p.id + 'g' + l) % GEN7.length]; };
+    return {
+      p: { init: initials(p.name), name: p.name, meta: apr ? 'Biểu đánh giá nhân sự · Kỳ 4/2027 (10/2026–03/2027)' : 'Biểu đánh giá nhân sự · Kỳ 10/2026 (04/2026–09/2026)' },
+      fx: { hist: histOf(p, 4), hHeads: histHeads(4), hCols: 'minmax(0, 1fr) repeat(4, 56px)', hNote: '', work: workOf(p), wHeads: CYCHEADS, info: infoOf(p) },
+      people: people.map(function (x) { var on = x.id === st.cur; return { name: x.name, role: x.role + ' · ' + DEPT[x.dept], on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : '#ffffff', bar: on ? '#006BE6' : 'transparent', go: function () { self.setState({ cur: x.id, cyc: 'a', open: {} }); } }; }), none: !people.length,
+      q: st.q, setQ: function (ev) { self.setState({ q: ev.target.value }); }, dept: st.dept, setDept: function (ev) { self.setState({ dept: ev.target.value }); },
+      cyc: st.cyc, setCyc: function (ev) { self.setState({ cyc: ev.target.value, open: {} }); },
+      foot: apr && hasPrev ? 'So từng người với chính họ ở kỳ trước, theo điểm CEO. Không xếp hạng giữa người với người.' : 'Không xếp hạng giữa người với người.',
+      isApr: apr, hasCmp: apr && hasPrev, noCmp: !apr || !hasPrev, noCmpText: apr ? 'Đây là kỳ đánh giá đầu tiên của người này, chưa có kỳ trước để so. Kết quả kỳ này là mốc cho các kỳ sau.' : hasPrev ? 'Đang xem điểm CEO của kỳ 10/2026. Chọn kỳ tháng 4/2027 để xem tiêu chí nào tốt lên, đi xuống.' : 'Người này chưa tham gia kỳ 10/2026.',
+      cmp: [[up, 'tiêu chí tốt lên', '#1d6b3f', '0'], [same, 'giữ nguyên', '#323639', '1px solid #E4E4E7'], [down, 'đi xuống', '#b4250d', '1px solid #E4E4E7']].map(function (k) { return { n: k[0].length, t: k[1], list: k[0].join(', ') || 'Không có', color: k[0].length ? k[2] : '#5b5b63', bl: k[3] }; }),
+      cols: 'minmax(0, 1fr) ' + heads.map(function (h) { return h.t.length > 6 ? '84px' : '52px'; }).join(' '), heads: heads,
+      groups: form.map(function (g) { return { name: g.name, rows: g.items.map(function (c) { i++; var n = i; var op = !!st.open[c[0]]; return { name: c[1], w: c[2], open: op, arrow: op ? '▾' : apr ? '▸' : '', toggle: function () { if (!apr) return; var o = Object.assign({}, self.state.open); o[c[0]] = !op; self.setState({ open: o }); }, notes: lv.map(function (l) { return { who: p.ev[l - 1], v: S[l][n], t: noteOf(c[0], S[l][n]) || 'không ghi lý do.' }; }).concat([{ who: 'CEO', v: cur[n], t: noteOf(c[0], cur[n]) || 'không ghi lý do.' }]), cells: line(function (l) { return by(l)[n]; }, str) }; }) }; }),
+      tots: line(function (l) { return totalOf(form, by(l)); }, fmt),
+      gens: apr ? lv.map(function (l) { return { who: p.ev[l - 1] + ' · ' + LV_NAME[l].toLowerCase() + ' · gửi ' + signOf(p, l), t: gen(l) }; }).concat([{ who: 'CEO · gửi ' + signOf(p, 4), t: gen(4) }]) : [{ who: 'CEO', t: hasPrev ? gen(0) : 'Chưa tham gia kỳ này.' }],
+      resetDemo: function () { self.setState(init7()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

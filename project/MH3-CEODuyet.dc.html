@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>MH3 · CEO duyệt kế hoạch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#006BE6}a:hover{color:#0052b0}
+.ob-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:6px;font-size:14px;font-family:inherit;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;border:1px solid #d4d4d8;background:#ffffff;color:#323639}
+.ob-card{background:#ffffff;border:1px solid #E4E4E7;border-radius:8px;box-sizing:border-box}
+.ob-tag{display:inline-block;padding:0 8px;border-radius:4px;font-size:12px;line-height:22px;font-weight:500;white-space:nowrap}
+.ob-cap{font-size:12px;font-weight:600;letter-spacing:0.04em;color:#5b5b63}
+.ob-in{height:32px;padding:0 10px;border:1px solid #d4d4d8;border-radius:6px;font-family:inherit;font-size:14px;box-sizing:border-box;width:100%}
+.ob-bar{height:8px;border-radius:4px;background:#006BE6}
+.ob-menu summary{list-style:none}
+.ob-menu summary::-webkit-details-marker{display:none}
+.ob-ni{cursor:default}.ob-ni,.ob-menu summary{padding:0 9px !important}
+.mh3-rules > summary::-webkit-details-marker { display: none }
+.mh3-rules[open] > summary { border-bottom: 1px solid #F0F0F2; margin-bottom: 12px }
+</style>
+</helmet>
+<div style="height: {{ rootH }}; display: flex; flex-direction: column; overflow: hidden; background: #F1F3F6; font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #323639; font-size: 14px">
+
+<dc-import name="OBeeHeader" active="m2" uname="Đào Hải" urole="CEO" uinit="ĐH" hint-size="100%,50px"></dc-import>
+<div style="flex: none; display: flex; align-items: flex-end; gap: 2px; min-height: 38px; padding: 0 8px; box-sizing: border-box; background: #ffffff; border-bottom: 1px solid #E4E4E7; overflow-x: auto">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; color: #52525b; font-size: 13px; text-decoration: none; white-space: nowrap">Tổng quan</span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; color: #52525b; font-size: 13px; text-decoration: none; white-space: nowrap">Kế hoạch đánh giá<span style="display: inline-flex; color: #a1a1aa"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; background: #F1F3F6; color: #0066E6; font-size: 13px; font-weight: 500; white-space: nowrap">Kỳ tháng 4/2027<span style="display: inline-flex; color: #a1a1aa"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></span>
+<sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}"><a href="QuyTrinh.dc.html" style="margin-left: auto; align-self: center; padding: 0 8px; font-size: 12px; color: #71717A; text-decoration: none; white-space: nowrap">‹ Về sơ đồ quy trình</a></sc-if>
+</div>
+<div class="ob-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start">
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Kỳ đánh giá tháng 4/2027</h1>
+<span class="ob-tag" style="background: {{ stBg }}; color: {{ stColor }}">{{ stText }}</span>
+<span style="color: #5b5b63">HR1 gửi lúc 10:05, 25/03/2027</span>
+</div>
+
+<sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><b>Đã duyệt và mở kỳ.</b> Hệ thống đã mở {{ nP }} phiếu và báo 13 người đánh giá. Bạn vẫn sửa được hạn và thêm người trong khi kỳ chạy.</div>
+</sc-if>
+<sc-if value="{{ returned }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 16px; border-radius: 8px; background: #fff1f0; border: 1px solid #f3cfc6; color: #b4250d; line-height: 20px"><b>Đã trả về HR.</b> Kế hoạch về trạng thái Nháp; HR nhận thông báo kèm lý do của bạn.</div>
+</sc-if>
+
+<div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="ob-card" style="padding: 16px 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #5b5b63">Người được đánh giá</span><b style="font-size: 24px; line-height: 32px">{{ nP }}</b></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #5b5b63">Đơn vị</span><b style="font-size: 24px; line-height: 32px">5</b></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #5b5b63">Người đánh giá</span><b style="font-size: 24px; line-height: 32px">13</b></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #5b5b63">Giai đoạn đánh giá</span><b style="font-size: 16px; line-height: 32px">01/10/2026 – 31/03/2027</b></div>
+</section>
+
+<section class="ob-card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; border-color: {{ askCardBd }}; background: {{ askCardBg }}">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px; font-weight: 600">HR cần bạn quyết</b><span class="ob-tag" style="background: {{ askBg }}; color: {{ askColor }}">{{ askLabel }}</span><span style="font-size: 13px; color: #5b5b63">Ý kiến HR gửi kèm kế hoạch</span></div>
+<sc-for list="{{ asks }}" as="a" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #ffffff; border: 1px solid #E4E4E7">
+<div style="display: flex; gap: 12px; align-items: flex-start"><span class="ob-tag" style="flex: none; width: 118px; box-sizing: border-box; text-align: center; background: #F1F3F6; color: #3f3f46">{{ a.tag }}</span><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 20px"><b style="font-weight: 600">{{ a.title }}</b><span style="color: #3f3f46"><b style="font-weight: 600">HR đề xuất:</b> {{ a.body }}</span></span></div>
+<sc-if value="{{ a.open }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; margin-left: 130px"><button type="button" class="ob-btn" onClick="{{ a.yes }}" style="background: #eef4fd; border-color: #b9d3f5; color: #0052b0">Đồng ý với HR</button><button type="button" class="ob-btn" onClick="{{ a.no }}">{{ a.alt }}</button></div></sc-if>
+<sc-if value="{{ a.done }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; align-items: center; margin-left: 130px"><span class="ob-tag" style="background: #e8f7ee; color: #1d6b3f">Đã quyết · {{ a.result }}</span><sc-if value="{{ isPending }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ a.undo }}" style="padding: 0; border: 0; background: none; color: #006BE6; font: inherit; font-size: 13px; cursor: pointer">Đổi lựa chọn</button></sc-if></div></sc-if>
+</div></sc-for>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #fafafa; border: 1px solid #E4E4E7"><span style="font-size: 13px; color: #5b5b63">HR báo để bạn biết, đã xử lý theo quy tắc</span><sc-for list="{{ info }}" as="a" hint-placeholder-count="2"><div style="display: flex; gap: 12px; align-items: flex-start"><span class="ob-tag" style="flex: none; width: 118px; box-sizing: border-box; text-align: center; background: #F1F3F6; color: #3f3f46">{{ a.tag }}</span><span style="line-height: 20px">{{ a.title }}: {{ a.body }}</span></div></sc-for></div>
+</section>
+
+<section class="ob-card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px; font-weight: 600">Hạn từng cấp</b><span style="font-size: 13px; color: #5b5b63">Bạn sửa thẳng ở đây, không cần trả về HR. Hạn có hiệu lực khi duyệt.</span></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 1</span><input class="ob-in" type="text" value="{{ f.d1 }}" onChange="{{ on.d1 }}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 2</span><input class="ob-in" type="text" value="{{ f.d2 }}" onChange="{{ on.d2 }}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 3</span><input class="ob-in" type="text" value="{{ f.d3 }}" onChange="{{ on.d3 }}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CEO</span><input class="ob-in" type="text" value="{{ f.ceo }}" onChange="{{ on.ceo }}" style="border-color: {{ ceoBd }}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">HẠN CHỐT KẾT QUẢ</span><input class="ob-in" type="text" value="{{ f.d5 }}" onChange="{{ on.d5 }}"></label>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border-radius: 6px; background: #fff7e0; color: #6b4a00; font-size: 13px; line-height: 19px"><span style="flex: 1 1 300px">Gợi ý: nới hạn CEO đến 13/05 để còn thời gian đánh giá lại khi cần.</span><button type="button" class="ob-btn" onClick="{{ extend }}" style="height: 30px; font-size: 13px">{{ extendLabel }}</button></div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #1d6b3f">{{ toastText }}</div></sc-if>
+<sc-if value="{{ dateErr }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #b4250d">Hãy nhập đủ 5 hạn trước khi duyệt (dạng dd/mm/yyyy).</div></sc-if>
+</section>
+
+<a href="MH2-LapKeHoach.dc.html" style="font-size: 13px; color: #006BE6">Xem kế hoạch HR gửi ›</a>
+
+
+
+
+</div>
+
+<aside style="position: sticky; top: 16px; align-self: flex-start; max-height: 780px; overflow-y: auto; flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section class="ob-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ isPending }}" hint-placeholder-val="{{ true }}">
+<b style="font-size: 16px; font-weight: 600">Quyết định của bạn</b>
+<sc-if value="{{ canApprove }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ approve }}" style="height: 40px; background: #006BE6; border-color: #006BE6; color: #ffffff">Duyệt và mở kỳ</button></sc-if>
+<sc-if value="{{ blocked }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" aria-disabled="true" style="height: 40px; background: #e4e4e7; border-color: #e4e4e7; color: #3f3f46; cursor: not-allowed">{{ blockText }}</button></sc-if>
+<sc-if value="{{ notReason }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" onClick="{{ askReturn }}">Trả về HR</button></sc-if>
+<sc-if value="{{ showReason }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid #F0F0F2">
+<label for="lydo" style="font-weight: 600">Lý do trả về HR <span style="color: #b4250d">*</span></label>
+<textarea id="lydo" rows="3" value="{{ reasonText }}" onChange="{{ onReason }}" style="padding: 8px 10px; border: 1px solid {{ reasonBd }}; border-radius: 6px; font-family: inherit; font-size: 14px; line-height: 20px; resize: vertical"></textarea>
+<sc-if value="{{ reasonErr }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #b4250d">Cần nhập lý do trước khi trả về HR.</div></sc-if>
+<div style="font-size: 12px; color: #5b5b63">{{ reasonLen }} ký tự</div>
+<div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="ob-btn" onClick="{{ cancelReturn }}">Hủy</button><button type="button" class="ob-btn" onClick="{{ doReturn }}" style="background: #d4380d; border-color: #d4380d; color: #ffffff">Gửi trả về</button></div>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ notPending }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ undo }}">Hoàn tác</button></sc-if>
+<button type="button" onClick="{{ resetDemo }}" style="align-self: flex-end; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; color: #71717A; cursor: pointer">↺ Làm lại demo</button>
+</section>
+
+<section class="ob-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div class="ob-cap">KHỐI LƯỢNG ĐÁNH GIÁ CỦA BẠN</div>
+<div><b style="font-size: 24px; line-height: 32px">{{ nP }} phiếu</b> <span style="color: #5b5b63">trong {{ ceoDays }} ngày</span></div>
+<div style="font-size: 13px; color: #5b5b63">Khoảng {{ perDay }} phiếu mỗi ngày làm việc.</div>
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 28px; gap: 8px 10px; align-items: center; font-size: 13px">
+<span>Tech</span><span class="ob-bar" style="width: 100%"></span><b>15</b>
+<span>Finance</span><span class="ob-bar" style="width: 47%"></span><b>7</b>
+<span>VCN</span><span class="ob-bar" style="width: 40%"></span><b>{{ nV }}</b>
+<span>AIX</span><span class="ob-bar" style="width: 27%"></span><b>4</b>
+<span>HCM</span><span class="ob-bar" style="width: 7%"></span><b>1</b>
+</div>
+</section>
+<section class="ob-card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px">
+<div class="ob-cap">LỊCH SỬ</div>
+<sc-for list="{{ hist }}" as="h" hint-placeholder-count="1">
+<span><b>{{ h.t }}</b> · {{ h.x }}</span>
+</sc-for>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+var ALL = [
+  { id: 'o1', tag: 'Không có cấp 2', title: 'AIX không có người ở cấp 2', body: '4 phiếu lên thẳng cấp 3. CEO xem có cần chỉ định người cấp 2 không.', alt: 'Gán Trần Văn Hữu ở cấp 2 cho AIX', res: 'Trần Văn Hữu đánh giá ở cấp 2 cho 4 phiếu AIX' },
+  { id: 'o5', tag: 'Không có cấp 2', title: 'Nhóm Bùi Thị Hà Thu và 3 Internship trực thuộc CTO không có người ở cấp 2', body: '5 phiếu lên thẳng cấp 3.' },
+  { id: 'o2', tag: 'Kiêm nhiệm', title: 'Ngô Thị Cảnh kiêm cấp 1 và cấp 2 của Nguyễn Thị Thao, Lê Bảo Ngọc', body: 'chỉ đánh giá một lần ở cấp 2.' },
+  { id: 'o3', tag: 'Chưa đủ 4 tháng', title: '9 New Staff làm chưa đủ 4 tháng tính đến 31/03/2027', body: 'không tham gia kỳ này, đánh giá từ kỳ sau.' },
+  { id: 'o4', tag: 'Sắp nghỉ việc', title: 'Consultant 3 (VCN) báo nghỉ, nghỉ từ 20/04', body: 'đã làm đủ kỳ nên vẫn đánh giá kỳ này.' }
+];
+var ASKS = ALL.filter(function (a) { return a.alt; }), INFO = ALL.filter(function (a) { return !a.alt; });
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = this.initial(); }
+  initial() { return { dec: {}, mode: 'pending', reason: false, f: { d1: '10/04/2027', d2: '17/04/2027', d3: '24/04/2027', ceo: '08/05/2027', d5: '15/05/2027' }, reasonText: '', reasonErr: false, dateErr: false, hist: [], toast: '' }; }
+  stamp() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return '26/03 ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  addHist(text) { return [{ t: this.stamp(), x: text }].concat(this.state.hist); }
+  renderVals() { var v = this.renderValsBase(); v.rootH = this.props.embedded ? '900px' : '100vh'; v.standalone = !this.props.embedded; return v; }
+  renderValsBase() {
+    var self = this, st = this.state;
+    var map = { pending: ['Chờ CEO duyệt', '#fff7e0', '#6b4a00'], approved: ['Đang đánh giá', '#e8f1fd', '#0052b0'], returned: ['Nháp · đã trả về', '#F1F3F6', '#5b5b63'] };
+    var m = map[st.mode];
+    var nLeft = ASKS.filter(function (a) { return !st.dec[a.id]; }).length;
+    function decide(a, v) { return function () { var d = Object.assign({}, self.state.dec); if (v) d[a.id] = v; else delete d[a.id]; var o = { dec: d }; if (v) o.hist = self.addHist('CEO quyết ' + a.tag + ': ' + (v === 'yes' ? 'đồng ý với HR' : a.res)); self.setState(o); }; }
+    var ext = st.f.ceo === '13/05/2027';
+    function setF(key) { return function (ev) { var f = Object.assign({}, self.state.f); f[key] = ev.target.value; self.setState({ f: f, dateErr: false, toast: '' }); }; }
+    var hist = st.hist.concat([
+      { t: '25/03 10:05', x: 'HR1 gửi duyệt' },
+      { t: '24/03 16:20', x: 'HR1 ghi 5 ý kiến gửi CEO' },
+      { t: '01/03 08:00', x: 'HR1 tạo kế hoạch kỳ 4/2027' }
+    ]);
+    return {
+      stText: m[0], stBg: m[1], stColor: m[2],
+      asks: ASKS.map(function (a) { var d = st.dec[a.id]; return { tag: a.tag, title: a.title, body: a.body, alt: a.alt, open: !d && st.mode === 'pending', done: !!d, result: d === 'yes' ? 'theo đề xuất của HR' : a.res, yes: decide(a, 'yes'), no: decide(a, 'no'), undo: decide(a, '') }; }),
+      info: INFO, nP: 33, nV: 6,
+      askLabel: nLeft ? 'Còn ' + nLeft + ' ý kiến' : 'Đã quyết ' + ASKS.length + '/' + ASKS.length,
+      canApprove: st.mode === 'pending' && !nLeft, blocked: st.mode === 'pending' && nLeft > 0, notReason: !st.reason,
+      blockText: 'Còn ' + nLeft + ' ý kiến chưa quyết',
+      askCardBg: nLeft ? '#fffcf2' : '#ffffff', askCardBd: nLeft ? '#f0dfb0' : '#E4E4E7', askBg: nLeft ? '#fff7e0' : '#e8f7ee', askColor: nLeft ? '#6b4a00' : '#1d6b3f',
+      approved: st.mode === 'approved', returned: st.mode === 'returned', showReason: st.reason && st.mode === 'pending',
+      isPending: st.mode === 'pending', notPending: st.mode !== 'pending',
+      f: st.f,
+      on: { d1: setF('d1'), d2: setF('d2'), d3: setF('d3'), ceo: setF('ceo'), d5: setF('d5') },
+      ceoBd: ext ? '#006BE6' : '#d4d4d8',
+      ceoDays: ext ? 19 : 14, perDay: ext ? '2–3' : '3–4',
+      extendLabel: ext ? 'Đã nới hạn CEO đến 13/05 (bấm để hoàn lại 08/05)' : 'Nới hạn CEO đến 13/05',
+      dateErr: st.dateErr,
+      toast: !!st.toast, toastText: st.toast,
+      reasonText: st.reasonText, reasonErr: st.reasonErr, reasonLen: st.reasonText.length,
+      reasonBd: st.reasonErr ? '#b4250d' : '#d4d4d8',
+      onReason: function (ev) { self.setState({ reasonText: ev.target.value, reasonErr: false }); },
+      hist: hist,
+      extend: function () {
+        var f = Object.assign({}, self.state.f); var on = f.ceo !== '13/05/2027';
+        f.ceo = on ? '13/05/2027' : '08/05/2027';
+        self.setState({ f: f, toast: on ? 'Đã nới hạn CEO đến 13/05/2027.' : 'Đã hoàn lại hạn CEO 08/05/2027.', hist: self.addHist(on ? 'Hạn CEO nới đến 13/05/2027' : 'Hạn CEO hoàn lại 08/05/2027') });
+      },
+      approve: function () {
+        if (ASKS.some(function (a) { return !self.state.dec[a.id]; })) return; var f = self.state.f, ok = f.d1.trim() && f.d2.trim() && f.d3.trim() && f.ceo.trim() && f.d5.trim();
+        if (!ok) { self.setState({ dateErr: true }); return; }
+        self.setState({ mode: 'approved', reason: false, dateErr: false, toast: '', hist: self.addHist('CEO duyệt và mở kỳ (hạn CEO ' + f.ceo + ')') });
+      },
+      askReturn: function () { self.setState({ reason: true }); },
+      cancelReturn: function () { self.setState({ reason: false, reasonErr: false }); },
+      doReturn: function () {
+        var t = self.state.reasonText.trim();
+        if (!t) { self.setState({ reasonErr: true }); return; }
+        self.setState({ mode: 'returned', reason: false, reasonErr: false, hist: self.addHist('CEO trả về HR: ' + t) });
+      },
+      undo: function () { self.setState({ mode: 'pending', reason: false, toast: '', hist: self.addHist('CEO hoàn tác, kế hoạch về Chờ duyệt') }); },
+      resetDemo: function () { self.setState(self.initial()); }
+    };
+  }
+}
+</script>
+</body>
+</html>
