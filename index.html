@@ -6,22 +6,31 @@
 <title>E-Evaluation · Tổng quan và quy trình</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: #f1f2f4; color: #1c2230; font: 14px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
-  header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #dcdfe5; padding: 10px 20px 0; }
-  h1 { margin: 0 0 8px; font-size: 17px; font-weight: 650; }
-  nav { display: flex; gap: 4px; flex-wrap: wrap; }
-  nav button { font: inherit; border: 0; background: none; padding: 8px 14px; cursor: pointer; color: #4a5263; border-bottom: 3px solid transparent; }
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; background: #e9ebef; color: #1c2230; font: 14px/1.5 system-ui, "Segoe UI", Roboto, Arial, sans-serif; overflow: hidden; }
+  header { flex: none; background: #fff; border-bottom: 1px solid #d5d9e0; padding: 0 16px; display: flex; align-items: center; gap: 18px; min-height: 46px; }
+  h1 { margin: 0; font-size: 15px; font-weight: 650; white-space: nowrap; }
+  nav { display: flex; gap: 2px; flex-wrap: wrap; flex: 1; }
+  button { font: inherit; cursor: pointer; }
+  nav button { border: 0; background: none; padding: 12px 12px 9px; color: #4a5263; border-bottom: 3px solid transparent; }
   nav button:hover { color: #1c2230; }
   nav button[aria-selected="true"] { color: #1c2230; font-weight: 600; border-bottom-color: #e8a400; }
-  nav button:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
-  main { padding: 20px; }
-  section.board { margin: 0 auto 28px; }
-  .bar { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
-  .bar h2 { margin: 0; font-size: 14px; font-weight: 600; }
-  .bar a { color: #2563eb; font-size: 13px; }
-  .frame { background: #fff; border: 1px solid #dcdfe5; border-radius: 6px; overflow: hidden; }
-  .frame iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
-  footer { padding: 0 20px 24px; color: #5b6373; font-size: 13px; }
+  #sub { flex: none; display: flex; align-items: center; gap: 6px; padding: 7px 16px; background: #f7f8fa; border-bottom: 1px solid #d5d9e0; flex-wrap: wrap; }
+  #chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+  #chips button { border: 1px solid #cfd4dc; background: #fff; color: #333b4a; border-radius: 16px; padding: 3px 12px; font-size: 13px; }
+  #chips button:hover { border-color: #8d96a6; }
+  #chips button[aria-pressed="true"] { background: #1c2230; border-color: #1c2230; color: #fff; }
+  .tools { display: flex; align-items: center; gap: 4px; }
+  .tools button, .tools a { border: 1px solid #cfd4dc; background: #fff; color: #333b4a; border-radius: 6px; min-width: 30px; height: 28px; padding: 0 8px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .tools button:hover, .tools a:hover { border-color: #8d96a6; }
+  .tools button:disabled { opacity: .4; cursor: default; }
+  #pct { min-width: 44px; text-align: center; font-size: 12px; color: #5b6373; }
+  button:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
+  #stage { flex: 1; min-height: 0; overflow: auto; position: relative; }
+  #stage.pad { padding: 14px; }
+  #box { background: #fff; overflow: hidden; margin: 0 auto; }
+  #stage.pad #box { border: 1px solid #d5d9e0; border-radius: 6px; box-shadow: 0 1px 4px rgba(20,30,50,.08); }
+  #box iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
 </style>
 </head>
 <body>
@@ -29,56 +38,111 @@
   <h1 id="title">E-Evaluation</h1>
   <nav id="nav" role="tablist" aria-label="Các trang"></nav>
 </header>
-<main id="main"></main>
-<footer>Số liệu trong các màn hình là số liệu minh họa. Các tab và nút trong từng khung bấm được; "Mở riêng" mở khung ở kích thước thật.</footer>
+<div id="sub">
+  <div id="chips"></div>
+  <div class="tools">
+    <button id="prev" type="button" title="Khung trước (phím ←)" aria-label="Khung trước">‹</button>
+    <button id="next" type="button" title="Khung sau (phím →)" aria-label="Khung sau">›</button>
+    <span id="zoomtools" class="tools">
+      <button id="zout" type="button" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+      <span id="pct">100%</span>
+      <button id="zin" type="button" title="Phóng to" aria-label="Phóng to">+</button>
+      <button id="zfit" type="button" title="Vừa chiều ngang">Vừa khung</button>
+    </span>
+    <a id="solo" target="_blank" rel="noopener" title="Mở khung này ở tab riêng">Mở riêng ↗</a>
+  </div>
+</div>
+<div id="stage"><div id="box"></div></div>
 <script>
 (async function () {
-  var cv = await (await fetch('project/canvas.json', { cache: 'no-store' })).json();
-  document.getElementById('title').textContent = cv.title || 'E-Evaluation';
-  document.title = cv.title || document.title;
-  var nav = document.getElementById('nav'), main = document.getElementById('main');
-  var pages = cv.pages || [], frames = [];
-  function fit() {
-    var avail = main.clientWidth - 40;
-    frames.forEach(function (f) {
-      var s = Math.min(1, avail / f.w);
-      f.box.style.width = Math.round(f.w * s) + 'px';
-      f.box.style.height = Math.round(f.h * s) + 'px';
-      f.el.style.transform = 'scale(' + s + ')';
-      f.sec.style.width = Math.round(f.w * s) + 'px';
-    });
+  var cv = await (await fetch('project/canvas.json', { cache: 'no-cache' })).json();
+  var T = cv.title || 'E-Evaluation';
+  document.getElementById('title').textContent = T;
+  var $ = function (id) { return document.getElementById(id); };
+  var nav = $('nav'), chips = $('chips'), stage = $('stage'), box = $('box');
+  var pages = cv.pages || [], order = (cv.order || Object.keys(cv.boards)).filter(function (f) { return cv.boards[f]; });
+  var nameOf = function (f) { return f.replace(/\.dc\.html$/, ''); };
+  var pageOf = function (f) { return cv.boards[f].page || pages[0].id; };
+  // thứ tự xem: theo trang, trong trang theo order
+  var seq = [];
+  pages.forEach(function (p) { order.forEach(function (f) { if (pageOf(f) === p.id) seq.push(f); }); });
+  var cur = null, frame = null, zoom = null; // zoom = null nghĩa là vừa khung
+
+  function layout() {
+    if (!cur) return;
+    var b = cv.boards[cur], fill = b.expand === 'fill';
+    stage.classList.toggle('pad', !fill);
+    $('zoomtools').style.display = fill ? 'none' : '';
+    var aw = stage.clientWidth - (fill ? 0 : 28), ah = stage.clientHeight - (fill ? 0 : 28), s, w, h;
+    if (fill) {
+      s = Math.min(1, aw / 1280); w = aw / s; h = ah / s;
+      stage.style.overflow = 'hidden';
+    } else {
+      s = zoom || Math.min(1, aw / b.w); w = b.w; h = b.h;
+      stage.style.overflow = 'auto';
+      $('pct').textContent = Math.round(s * 100) + '%';
+    }
+    frame.style.width = w + 'px'; frame.style.height = h + 'px'; frame.style.transform = 'scale(' + s + ')';
+    box.style.width = Math.floor(w * s) + 'px'; box.style.height = Math.floor(h * s) + 'px';
   }
-  function show(id) {
-    Array.prototype.forEach.call(nav.children, function (b) { b.setAttribute('aria-selected', String(b.dataset.id === id)); });
-    main.textContent = ''; frames = [];
-    (cv.order || Object.keys(cv.boards)).forEach(function (file) {
-      var b = cv.boards[file];
-      if (!b || (b.page || pages[0].id) !== id) return;
-      var name = file.replace(/\.dc\.html$/, ''), src = 'board.html?f=' + encodeURIComponent(name);
-      var sec = document.createElement('section'); sec.className = 'board';
-      var bar = document.createElement('div'); bar.className = 'bar';
-      var h = document.createElement('h2'); h.textContent = b.title || name;
-      var a = document.createElement('a'); a.href = src; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Mở riêng';
-      bar.appendChild(h); bar.appendChild(a);
-      var box = document.createElement('div'); box.className = 'frame';
-      var el = document.createElement('iframe'); el.title = b.title || name; el.loading = 'lazy';
-      el.width = b.w; el.height = b.h; el.style.width = b.w + 'px'; el.style.height = b.h + 'px'; el.src = src;
-      box.appendChild(el); sec.appendChild(bar); sec.appendChild(box); main.appendChild(sec);
-      frames.push({ w: b.w, h: b.h, el: el, box: box, sec: sec });
+  function show(file, keepHash) {
+    if (!cv.boards[file]) return;
+    cur = file; zoom = null;
+    var b = cv.boards[file], pid = pageOf(file), name = nameOf(file);
+    Array.prototype.forEach.call(nav.children, function (x) { x.setAttribute('aria-selected', String(x.dataset.id === pid)); });
+    chips.textContent = '';
+    var inPage = seq.filter(function (f) { return pageOf(f) === pid; });
+    inPage.forEach(function (f) {
+      var c = document.createElement('button'); c.type = 'button';
+      c.textContent = cv.boards[f].title || nameOf(f);
+      c.setAttribute('aria-pressed', String(f === file));
+      c.addEventListener('click', function () { show(f); });
+      chips.appendChild(c);
     });
-    fit();
-    if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
-    window.scrollTo(0, 0);
+    var i = seq.indexOf(file);
+    $('prev').disabled = i <= 0; $('next').disabled = i >= seq.length - 1;
+    $('solo').href = 'board.html?f=' + encodeURIComponent(name);
+    box.textContent = '';
+    frame = document.createElement('iframe');
+    frame.title = b.title || name; frame.src = 'board.html?f=' + encodeURIComponent(name);
+    box.appendChild(frame);
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    layout();
+    document.title = (b.title || name) + ' · ' + T;
+    if (!keepHash && location.hash.slice(1) !== name) history.pushState(null, '', '#' + name);
+  }
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (cv.boards[h + '.dc.html']) return h + '.dc.html';
+    var first = seq.filter(function (f) { return pageOf(f) === h; })[0];
+    return first || null;
+  }
+  function step(d) { var i = seq.indexOf(cur) + d; if (i >= 0 && i < seq.length) show(seq[i]); }
+  function setZoom(f) {
+    var b = cv.boards[cur], fit = Math.min(1, (stage.clientWidth - 28) / b.w);
+    var z = (zoom || fit) * f; zoom = Math.max(0.25, Math.min(2, z)); layout();
   }
   pages.forEach(function (p) {
+    var first = seq.filter(function (f) { return pageOf(f) === p.id; })[0];
+    if (!first) return;
     var btn = document.createElement('button');
     btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.dataset.id = p.id; btn.textContent = p.name;
-    btn.addEventListener('click', function () { show(p.id); });
+    btn.addEventListener('click', function () { show(first); });
     nav.appendChild(btn);
   });
-  window.addEventListener('resize', fit);
-  var start = location.hash.slice(1);
-  show(pages.some(function (p) { return p.id === start; }) ? start : ((cv.launch && cv.launch.page) || pages[0].id));
+  $('prev').addEventListener('click', function () { step(-1); });
+  $('next').addEventListener('click', function () { step(1); });
+  $('zin').addEventListener('click', function () { setZoom(1.2); });
+  $('zout').addEventListener('click', function () { setZoom(1 / 1.2); });
+  $('zfit').addEventListener('click', function () { zoom = null; layout(); });
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', function () { var f = fromHash(); if (f && f !== cur) show(f, true); });
+  window.addEventListener('keydown', function (e) {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+  });
+  var start = fromHash() || seq.filter(function (f) { return pageOf(f) === (cv.launch && cv.launch.page); })[0] || seq[0];
+  show(start, true);
 })();
 </script>
 </body>

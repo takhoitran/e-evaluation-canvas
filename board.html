@@ -125,7 +125,7 @@ async function render(node, scope, svg, parent) {
     if (r.whole && r.v == null) return;
     if (BOOL[nm.toLowerCase()] && r.v === 'false') return;
     if (tag === 'textarea' && nm === 'value') { el.textContent = String(r.v); return; }
-    if (nm === 'href') { var lk = /^([A-Za-z0-9_-]+)\.dc\.html$/.exec(String(r.v)); if (lk) { el.setAttribute('href', 'board.html?f=' + lk[1]); if (window.top !== window) el.setAttribute('target', '_blank'); return; } }
+    if (nm === 'href') { var lk = /^([A-Za-z0-9_-]+)\.dc\.html$/.exec(String(r.v)); if (lk) { if (window.top !== window) { el.setAttribute('href', './#' + lk[1]); el.setAttribute('target', '_top'); } else el.setAttribute('href', 'board.html?f=' + lk[1]); return; } }
     el.setAttribute(nm, String(r.v));
   });
   for (i = 0; i < kids.length; i++) await render(kids[i], scope, inSvg, el);
