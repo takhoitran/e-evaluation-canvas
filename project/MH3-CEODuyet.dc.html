@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>MH3 · CEO duyệt kế hoạch</title>
+<title>MH3 · CFO duyệt kế hoạch</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -22,11 +22,19 @@ a{color:#006BE6}a:hover{color:#0052b0}
 .ob-ni{cursor:default}.ob-ni,.ob-menu summary{padding:0 9px !important}
 .mh3-rules > summary::-webkit-details-marker { display: none }
 .mh3-rules[open] > summary { border-bottom: 1px solid #F0F0F2; margin-bottom: 12px }
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.ta{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:6px;font-family:inherit;font-size:14px;line-height:20px;resize:vertical;border:1px solid #d4d4d8;color:#323639}
+.pri{background:#006BE6;border-color:#006BE6;color:#ffffff}
+.pri:hover{background:#005bc4}
+.ov{position:absolute;inset:0;z-index:30;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center}
+.dlg{width:520px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);overflow-y:auto;box-sizing:border-box;background:#fff;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(17,24,39,.25)}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:#1f2937;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;box-shadow:0 8px 24px rgba(17,24,39,.25)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
 </style>
 </helmet>
-<div style="height: {{ rootH }}; display: flex; flex-direction: column; overflow: hidden; background: #F1F3F6; font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #323639; font-size: 14px">
+<div style="position: relative; height: {{ rootH }}; display: flex; flex-direction: column; overflow: hidden; background: #F1F3F6; font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #323639; font-size: 14px">
 
-<dc-import name="OBeeHeader" active="m2" uname="Đào Hải" urole="CEO" uinit="ĐH" hint-size="100%,50px"></dc-import>
+<dc-import name="OBeeHeader" active="m2" uname="Lê Thị Thanh Xuân" urole="CFO" uinit="TX" hint-size="100%,50px"></dc-import>
 <div style="flex: none; display: flex; align-items: flex-end; gap: 2px; min-height: 38px; padding: 0 8px; box-sizing: border-box; background: #ffffff; border-bottom: 1px solid #E4E4E7; overflow-x: auto">
 <span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; color: #52525b; font-size: 13px; text-decoration: none; white-space: nowrap">Tổng quan</span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; color: #52525b; font-size: 13px; text-decoration: none; white-space: nowrap">Kế hoạch đánh giá<span style="display: inline-flex; color: #a1a1aa"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; background: #F1F3F6; color: #0066E6; font-size: 13px; font-weight: 500; white-space: nowrap">Kỳ tháng 4/2027<span style="display: inline-flex; color: #a1a1aa"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></span>
 <sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}"><a href="QuyTrinh.dc.html" style="margin-left: auto; align-self: center; padding: 0 8px; font-size: 12px; color: #71717A; text-decoration: none; white-space: nowrap">‹ Về sơ đồ quy trình</a></sc-if>
@@ -39,11 +47,16 @@ a{color:#006BE6}a:hover{color:#0052b0}
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
 <h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Kỳ đánh giá tháng 4/2027</h1>
 <span class="ob-tag" style="background: {{ stBg }}; color: {{ stColor }}">{{ stText }}</span>
-<span style="color: #5b5b63">HR1 gửi lúc 10:05, 25/03/2027</span>
+<span style="color: #5b5b63">{{ headSub }}</span>
+<div style="margin-left: auto; display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed #a1a1aa; background: #ffffff; font-size: 12px; color: #52525b">
+<b style="font-weight: 700; letter-spacing: 0.04em">DEMO</b><span>Tình huống:</span>
+<sc-for list="{{ scens }}" as="sc" hint-placeholder-count="2"><button type="button" onClick="{{ sc.go }}" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid {{ sc.bd }}; background: {{ sc.bg }}; color: {{ sc.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ sc.label }}</button></sc-for>
+<button type="button" onClick="{{ resetDemo }}" style="height: 28px; padding: 0 8px; border: 0; background: transparent; color: #52525b; font-family: inherit; font-size: 12px; cursor: pointer">↺ Làm lại</button>
+</div>
 </div>
 
 <sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><b>Đã duyệt và mở kỳ.</b> Hệ thống đã mở {{ nP }} phiếu và báo 13 người đánh giá. Bạn vẫn sửa được hạn và thêm người trong khi kỳ chạy.</div>
+<div style="padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><b>Đã duyệt và mở kỳ.</b> Hệ thống đã mở {{ nP }} phiếu và báo 13 người đánh giá. Trong kỳ, bạn vẫn sửa được hạn và duyệt đề nghị đổi người đánh giá, thêm người do HR gửi.</div>
 </sc-if>
 <sc-if value="{{ returned }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 12px 16px; border-radius: 8px; background: #fff1f0; border: 1px solid #f3cfc6; color: #b4250d; line-height: 20px"><b>Đã trả về HR.</b> Kế hoạch về trạng thái Nháp; HR nhận thông báo kèm lý do của bạn.</div>
@@ -51,6 +64,19 @@ a{color:#006BE6}a:hover{color:#0052b0}
 
 <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
 <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{ isReq }}" hint-placeholder-val="{{ false }}">
+<section class="ob-card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px; font-weight: 600">Đề nghị trong kỳ</b><span class="ob-tag" style="background: {{ reqBg }}; color: {{ reqColor }}">{{ reqLabel }}</span><span style="flex: 1 1 100%; font-size: 13px; line-height: 19px; color: #5b5b63">Danh sách kỳ đã khóa từ lúc bạn duyệt kế hoạch. Đổi người đánh giá hoặc thêm người vào kỳ đều do HR lập đề nghị và cần bạn duyệt.</span></div>
+<sc-for list="{{ props }}" as="x" hint-placeholder-count="3"><div style="border: 1px solid #E4E4E7; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><b style="font-size: 15px; font-weight: 600">{{ x.title }}</b><sc-if value="{{ x.st }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: {{ x.stBg }}; color: {{ x.stColor }}">{{ x.st }}</span></sc-if><span style="margin-left: auto; font-size: 13px; color: #4a4a52">{{ x.by }}</span></div>
+<div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 16px; line-height: 20px"><sc-for list="{{ x.facts }}" as="f" hint-placeholder-count="3"><div style="display: contents"><span style="color: #4a4a52">{{ f.k }}</span><span style="color: {{ f.color }}">{{ f.v }}</span></div></sc-for></div>
+<sc-if value="{{ x.rejecting }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px"><span style="font-weight: 600">Lý do từ chối <span style="color: #b4250d">*</span></span><textarea class="ta" rows="2" value="{{ rejText }}" onChange="{{ setRej }}" style="border-color: {{ rejBd }}"></textarea></label><sc-if value="{{ rejErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập lý do để HR và người báo biết vì sao từ chối.</span></sc-if></sc-if>
+<sc-if value="{{ x.open }}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 8px; justify-content: flex-end"><sc-if value="{{ x.idle }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" onClick="{{ x.askRej }}">Từ chối…</button><button type="button" class="ob-btn pri" onClick="{{ x.ok }}">{{ x.okLabel }}</button></sc-if><sc-if value="{{ x.rejecting }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ x.cancelRej }}">Quay lại</button><button type="button" class="ob-btn" onClick="{{ x.doRej }}" style="background: #b4250d; border-color: #b4250d; color: #fff">Từ chối đề nghị</button></sc-if></div></sc-if>
+</div></sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}">
 <section class="ob-card" style="padding: 16px 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #5b5b63">Người được đánh giá</span><b style="font-size: 24px; line-height: 32px">{{ nP }}</b></div>
 <div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #5b5b63">Đơn vị</span><b style="font-size: 24px; line-height: 32px">5</b></div>
@@ -67,9 +93,10 @@ a{color:#006BE6}a:hover{color:#0052b0}
 </div></sc-for>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 8px; background: #fafafa; border: 1px solid #E4E4E7"><span style="font-size: 13px; color: #5b5b63">HR báo để bạn biết, đã xử lý theo quy tắc</span><sc-for list="{{ info }}" as="a" hint-placeholder-count="2"><div style="display: flex; gap: 12px; align-items: flex-start"><span class="ob-tag" style="flex: none; width: 118px; box-sizing: border-box; text-align: center; background: #F1F3F6; color: #3f3f46">{{ a.tag }}</span><span style="line-height: 20px">{{ a.title }}: {{ a.body }}</span></div></sc-for></div>
 </section>
+</sc-if>
 
 <section class="ob-card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px; font-weight: 600">Hạn từng cấp</b><span style="font-size: 13px; color: #5b5b63">Bạn sửa thẳng ở đây, không cần trả về HR. Hạn có hiệu lực khi duyệt.</span></div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px; font-weight: 600">Hạn từng cấp</b><span style="font-size: 13px; color: #5b5b63">{{ dueNote }}</span></div>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
 <label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 1</span><input class="ob-in" type="text" value="{{ f.d1 }}" onChange="{{ on.d1 }}"></label>
 <label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 2</span><input class="ob-in" type="text" value="{{ f.d2 }}" onChange="{{ on.d2 }}"></label>
@@ -90,7 +117,7 @@ a{color:#006BE6}a:hover{color:#0052b0}
 </div>
 
 <aside style="position: sticky; top: 16px; align-self: flex-start; max-height: 780px; overflow-y: auto; flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<section class="ob-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{ isPending }}" hint-placeholder-val="{{ true }}">
 <b style="font-size: 16px; font-weight: 600">Quyết định của bạn</b>
 <sc-if value="{{ canApprove }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ approve }}" style="height: 40px; background: #006BE6; border-color: #006BE6; color: #ffffff">Duyệt và mở kỳ</button></sc-if>
@@ -107,11 +134,10 @@ a{color:#006BE6}a:hover{color:#0052b0}
 </sc-if>
 </sc-if>
 <sc-if value="{{ notPending }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ undo }}">Hoàn tác</button></sc-if>
-<button type="button" onClick="{{ resetDemo }}" style="align-self: flex-end; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; color: #71717A; cursor: pointer">↺ Làm lại demo</button>
-</section>
+</section></sc-if>
 
 <section class="ob-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div class="ob-cap">KHỐI LƯỢNG ĐÁNH GIÁ CỦA BẠN</div>
+<div class="ob-cap">KHỐI LƯỢNG ĐÁNH GIÁ CỦA CEO</div>
 <div><b style="font-size: 24px; line-height: 32px">{{ nP }} phiếu</b> <span style="color: #5b5b63">trong {{ ceoDays }} ngày</span></div>
 <div style="font-size: 13px; color: #5b5b63">Khoảng {{ perDay }} phiếu mỗi ngày làm việc.</div>
 <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 28px; gap: 8px 10px; align-items: center; font-size: 13px">
@@ -133,37 +159,68 @@ a{color:#006BE6}a:hover{color:#0052b0}
 </main>
 </div>
 </div>
+<sc-if value="{{ dProp }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Duyệt đề nghị của HR" class="dlg"><b style="font-size: 18px; font-weight: 600">{{ pr.ask }}</b><span style="line-height: 21px">{{ pr.askText }}</span><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doProp }}">{{ pr.askOk }}</button></div></div></div></sc-if>
+<sc-if value="{{ say }}" hint-placeholder-val="{{ false }}"><div role="status" class="toast">{{ say }}</div></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 var ALL = [
-  { id: 'o1', tag: 'Không có cấp 2', title: 'AIX không có người ở cấp 2', body: '4 phiếu lên thẳng cấp 3. CEO xem có cần chỉ định người cấp 2 không.', alt: 'Gán Trần Văn Hữu ở cấp 2 cho AIX', res: 'Trần Văn Hữu đánh giá ở cấp 2 cho 4 phiếu AIX' },
+  { id: 'o1', tag: 'Không có cấp 2', title: 'AIX không có người ở cấp 2', body: '4 phiếu lên thẳng cấp 3. CFO xem có cần chỉ định người cấp 2 không.', alt: 'Gán Trần Văn Hữu ở cấp 2 cho AIX', res: 'Trần Văn Hữu đánh giá ở cấp 2 cho 4 phiếu AIX' },
   { id: 'o5', tag: 'Không có cấp 2', title: 'Nhóm Bùi Thị Hà Thu và 3 Internship trực thuộc CTO không có người ở cấp 2', body: '5 phiếu lên thẳng cấp 3.' },
   { id: 'o2', tag: 'Kiêm nhiệm', title: 'Ngô Thị Cảnh kiêm cấp 1 và cấp 2 của Nguyễn Thị Thao, Lê Bảo Ngọc', body: 'chỉ đánh giá một lần ở cấp 2.' },
   { id: 'o3', tag: 'Chưa đủ 4 tháng', title: '9 New Staff làm chưa đủ 4 tháng tính đến 31/03/2027', body: 'không tham gia kỳ này, đánh giá từ kỳ sau.' },
   { id: 'o4', tag: 'Sắp nghỉ việc', title: 'Consultant 3 (VCN) báo nghỉ, nghỉ từ 20/04', body: 'đã làm đủ kỳ nên vẫn đánh giá kỳ này.' }
 ];
+var XUAN = 'Lê Thị Thanh Xuân', LOAN = 'Lê Thị Loan', OANH = 'Hà Lâm Oanh', TRIET = 'Ngô Dương Minh Triết', DXUAN = 'Đồng Thị Xuân', CUONG = 'Trần Đình Cường';
+// Requests HR sends while the period is open (change an evaluator, add a person): the CFO approves or rejects
+var PROPS = [
+  { id: 'a', title: 'Đổi người đánh giá cho Internship (AIX)', by: 'HR1 gửi 10:15, 15/04', ok: 'Duyệt đổi…', facts: [['Thay đổi', 'Cấp 1: ' + CUONG + ' → ' + DXUAN], ['Lý do', 'Làm ở nhóm ' + DXUAN + ', hồ sơ xếp nhầm nhóm'], ['Khi duyệt', 'Điểm và nhận xét ' + CUONG + ' đã nhập cho phiếu này bị xóa; ' + DXUAN + ' đánh giá từ đầu', '#9a3412'], ['Hạn', 'Cấp 1 hạn 10/04, đã qua 5 ngày. Duyệt xong nên nới hạn cấp 1 ở phần Hạn từng cấp bên dưới.', '#9a3412']],
+    ask: 'Duyệt đổi người đánh giá cho Internship (AIX)?', askText: 'Phiếu chuyển sang ' + DXUAN + '. Điểm và nhận xét ' + CUONG + ' đã nhập cho phiếu này bị xóa, không khôi phục được. Hạn cấp 1 là 10/04, đã qua 5 ngày: nên nới hạn cấp 1 sau khi duyệt.', askOk: 'Duyệt và xóa điểm đã nhập', done: 'Phiếu đã chuyển cho ' + DXUAN + '.', no: 'Giữ nguyên người đánh giá; phiếu chạy tiếp ở ' + CUONG },
+  { id: 'b', title: 'Thêm Consultant 3 (VCN) vào kỳ', by: 'HR1 gửi 10:20, 15/04', ok: 'Thêm vào kỳ…', facts: [['Các cấp', 'Cấp 1 ' + TRIET + ' › cấp 2 ' + LOAN + ' › cấp 3 ' + XUAN + ' › CEO'], ['Lý do', 'Làm ở VCN từ 06/2026, hồ sơ chưa gán nhóm nên bị sót'], ['Khi duyệt', 'Mở phiếu ngay cho ' + TRIET], ['Hạn', 'Cấp 1 hạn 10/04, đã qua 5 ngày. Duyệt xong nên nới hạn cấp 1 ở phần Hạn từng cấp bên dưới.', '#9a3412']],
+    ask: 'Thêm Consultant 3 (VCN) vào kỳ?', askText: 'Mở phiếu ngay cho ' + TRIET + ' (cấp 1). Hạn cấp 1 là 10/04, đã qua 5 ngày: phiếu mở ra là quá hạn, nên nới hạn cấp 1 sau khi duyệt.', askOk: 'Thêm vào kỳ', done: 'Đã mở phiếu cho ' + TRIET + '.', no: 'Giữ nguyên danh sách, không mở phiếu' },
+  { id: 'c', title: 'Thêm Internship (HCM) vào kỳ', by: 'HR1 gửi 16:00, 14/04', ok: 'Thêm vào kỳ…', facts: [['Các cấp', 'Cấp 2 ' + OANH + ' › cấp 3 ' + XUAN + ' › CEO'], ['Lý do', 'Làm ở HCM từ 09/2026, hồ sơ vừa bổ sung'], ['Khi duyệt', 'Mở phiếu ngay cho ' + OANH], ['Hạn', 'Cấp 2 hạn 17/04, còn 2 ngày.']],
+    ask: 'Thêm Internship (HCM) vào kỳ?', askText: 'Mở phiếu ngay cho ' + OANH + ' (cấp 2). Hạn cấp 2 là 17/04, còn 2 ngày.', askOk: 'Thêm vào kỳ', done: 'Đã mở phiếu cho ' + OANH + '.', no: 'Giữ nguyên danh sách, không mở phiếu' }
+];
 var ASKS = ALL.filter(function (a) { return a.alt; }), INFO = ALL.filter(function (a) { return !a.alt; });
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = this.initial(); }
-  initial() { return { dec: {}, mode: 'pending', reason: false, f: { d1: '10/04/2027', d2: '17/04/2027', d3: '24/04/2027', ceo: '08/05/2027', d5: '15/05/2027' }, reasonText: '', reasonErr: false, dateErr: false, hist: [], toast: '' }; }
-  stamp() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return '26/03 ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  sayMsg(msg) { var self = this; this.setState({ say: msg }); if (this._t) clearTimeout(this._t); this._t = setTimeout(function () { self.setState({ say: '' }); }, 3200); }
+  initial(scen) { scen = scen || 'plan'; return { scen: scen, prop: {}, rej: '', rejText: '', rejErr: false, dlg: '', propId: 'a', say: '', dec: {}, mode: scen === 'req' ? 'approved' : 'pending', reason: false, f: { d1: '10/04/2027', d2: '17/04/2027', d3: '24/04/2027', ceo: '08/05/2027', d5: '15/05/2027' }, reasonText: '', reasonErr: false, dateErr: false, hist: [], toast: '' }; }
+  stamp() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return (this.state.scen === 'req' ? '15/04 ' : '26/03 ') + p(d.getHours()) + ':' + p(d.getMinutes()); }
   addHist(text) { return [{ t: this.stamp(), x: text }].concat(this.state.hist); }
   renderVals() { var v = this.renderValsBase(); v.rootH = this.props.embedded ? '900px' : '100vh'; v.standalone = !this.props.embedded; return v; }
   renderValsBase() {
     var self = this, st = this.state;
-    var map = { pending: ['Chờ CEO duyệt', '#fff7e0', '#6b4a00'], approved: ['Đang đánh giá', '#e8f1fd', '#0052b0'], returned: ['Nháp · đã trả về', '#F1F3F6', '#5b5b63'] };
+    var map = { pending: ['Chờ CFO duyệt', '#fff7e0', '#6b4a00'], approved: ['Đang đánh giá', '#e8f1fd', '#0052b0'], returned: ['Nháp · đã trả về', '#F1F3F6', '#5b5b63'] };
     var m = map[st.mode];
     var nLeft = ASKS.filter(function (a) { return !st.dec[a.id]; }).length;
-    function decide(a, v) { return function () { var d = Object.assign({}, self.state.dec); if (v) d[a.id] = v; else delete d[a.id]; var o = { dec: d }; if (v) o.hist = self.addHist('CEO quyết ' + a.tag + ': ' + (v === 'yes' ? 'đồng ý với HR' : a.res)); self.setState(o); }; }
+    function decide(a, v) { return function () { var d = Object.assign({}, self.state.dec); if (v) d[a.id] = v; else delete d[a.id]; var o = { dec: d }; if (v) o.hist = self.addHist('CFO quyết ' + a.tag + ': ' + (v === 'yes' ? 'đồng ý với HR' : a.res)); self.setState(o); }; }
     var ext = st.f.ceo === '13/05/2027';
     function setF(key) { return function (ev) { var f = Object.assign({}, self.state.f); f[key] = ev.target.value; self.setState({ f: f, dateErr: false, toast: '' }); }; }
-    var hist = st.hist.concat([
+    var isReq = st.scen === 'req', nProp = PROPS.filter(function (x) { return !st.prop[x.id]; }).length;
+    var hist = st.hist.concat(isReq ? [{ t: '31/03 09:30', x: 'CFO duyệt và mở kỳ (hạn CEO 08/05/2027)' }] : []).concat([
       { t: '25/03 10:05', x: 'HR1 gửi duyệt' },
-      { t: '24/03 16:20', x: 'HR1 ghi 5 ý kiến gửi CEO' },
+      { t: '24/03 16:20', x: 'HR1 ghi 5 ý kiến gửi CFO' },
       { t: '01/03 08:00', x: 'HR1 tạo kế hoạch kỳ 4/2027' }
     ]);
     return {
+      isReq: isReq, isPlan: !isReq, headSub: isReq ? 'Kỳ mở từ 01/04/2027 · hôm nay 15/04' : 'HR1 gửi lúc 10:05, 25/03/2027',
+      dueNote: isReq ? 'Kỳ đang chạy: hạn sửa ở đây có hiệu lực ngay, người đánh giá nhận thông báo hạn mới.' : 'Bạn sửa thẳng ở đây, không cần trả về HR. Hạn có hiệu lực khi duyệt.',
+      scens: [['plan', 'Duyệt kế hoạch'], ['req', 'Đề nghị trong kỳ']].map(function (y) { var on = y[0] === st.scen; return { label: y[1], bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e8f1fd' : '#ffffff', color: on ? '#0052b0' : '#3f3f46', go: function () { if (self._t) clearTimeout(self._t); self.setState(self.initial(y[0])); } }; }),
+      reqLabel: nProp ? nProp + ' đề nghị chờ bạn' : 'Đã xử lý hết', reqBg: nProp ? '#fff7e0' : '#e8f7ee', reqColor: nProp ? '#6b4a00' : '#1d6b3f',
+      props: PROPS.map(function (x) {
+        var r = st.prop[x.id], rj = st.rej === x.id;
+        var facts = x.facts.map(function (f) { return { k: f[0], v: f[1], color: f[2] || '#323639' }; });
+        if (r) facts = facts.slice(0, 2).concat([{ k: 'Kết quả', v: r.ok ? x.done : 'Từ chối: ' + r.why, color: '#323639' }, { k: 'Sau đó', v: x.no, color: '#323639' }].slice(0, r.ok ? 1 : 2));
+        return { title: x.title, by: x.by, facts: facts, okLabel: x.ok, open: !r, idle: !r && !rj, rejecting: !r && rj, st: r ? (r.ok ? 'Đã duyệt' : 'Đã từ chối') : '', stBg: r && r.ok ? '#e8f7ee' : '#F1F3F6', stColor: r && r.ok ? '#1d6b3f' : '#4a4a52',
+          ok: function () { self.setState({ dlg: 'prop', propId: x.id }); },
+          askRej: function () { self.setState({ rej: x.id, rejText: '', rejErr: false }); }, cancelRej: function () { self.setState({ rej: '' }); },
+          doRej: function () { var t = self.state.rejText.trim(); if (!t) { self.setState({ rejErr: true }); return; } var o = Object.assign({}, self.state.prop); o[x.id] = { ok: false, why: t }; self.setState({ prop: o, rej: '', hist: self.addHist('CFO từ chối: ' + x.title) }); self.sayMsg('Đã từ chối. HR và người báo nhận được lý do.'); } };
+      }),
+      rejText: st.rejText, rejErr: st.rejErr, rejBd: st.rejErr ? '#b4250d' : '#d4d4d8', setRej: function (ev) { self.setState({ rejText: ev.target.value, rejErr: false }); },
+      dProp: st.dlg === 'prop' && isReq, pr: PROPS.filter(function (x) { return x.id === st.propId; })[0] || PROPS[0], closeDlg: function () { self.setState({ dlg: '' }); },
+      doProp: function () { var x = PROPS.filter(function (y) { return y.id === self.state.propId; })[0], o = Object.assign({}, self.state.prop); o[x.id] = { ok: true }; self.setState({ prop: o, rej: '', dlg: '', hist: self.addHist('CFO duyệt: ' + x.title) }); self.sayMsg(x.done); },
+      say: st.say,
       stText: m[0], stBg: m[1], stColor: m[2],
       asks: ASKS.map(function (a) { var d = st.dec[a.id]; return { tag: a.tag, title: a.title, body: a.body, alt: a.alt, open: !d && st.mode === 'pending', done: !!d, result: d === 'yes' ? 'theo đề xuất của HR' : a.res, yes: decide(a, 'yes'), no: decide(a, 'no'), undo: decide(a, '') }; }),
       info: INFO, nP: 33, nV: 6,
@@ -171,7 +228,7 @@ class Component extends DCLogic {
       canApprove: st.mode === 'pending' && !nLeft, blocked: st.mode === 'pending' && nLeft > 0, notReason: !st.reason,
       blockText: 'Còn ' + nLeft + ' ý kiến chưa quyết',
       askCardBg: nLeft ? '#fffcf2' : '#ffffff', askCardBd: nLeft ? '#f0dfb0' : '#E4E4E7', askBg: nLeft ? '#fff7e0' : '#e8f7ee', askColor: nLeft ? '#6b4a00' : '#1d6b3f',
-      approved: st.mode === 'approved', returned: st.mode === 'returned', showReason: st.reason && st.mode === 'pending',
+      approved: st.mode === 'approved' && !isReq, returned: st.mode === 'returned', showReason: st.reason && st.mode === 'pending',
       isPending: st.mode === 'pending', notPending: st.mode !== 'pending',
       f: st.f,
       on: { d1: setF('d1'), d2: setF('d2'), d3: setF('d3'), ceo: setF('ceo'), d5: setF('d5') },
@@ -192,17 +249,17 @@ class Component extends DCLogic {
       approve: function () {
         if (ASKS.some(function (a) { return !self.state.dec[a.id]; })) return; var f = self.state.f, ok = f.d1.trim() && f.d2.trim() && f.d3.trim() && f.ceo.trim() && f.d5.trim();
         if (!ok) { self.setState({ dateErr: true }); return; }
-        self.setState({ mode: 'approved', reason: false, dateErr: false, toast: '', hist: self.addHist('CEO duyệt và mở kỳ (hạn CEO ' + f.ceo + ')') });
+        self.setState({ mode: 'approved', reason: false, dateErr: false, toast: '', hist: self.addHist('CFO duyệt và mở kỳ (hạn CEO ' + f.ceo + ')') });
       },
       askReturn: function () { self.setState({ reason: true }); },
       cancelReturn: function () { self.setState({ reason: false, reasonErr: false }); },
       doReturn: function () {
         var t = self.state.reasonText.trim();
         if (!t) { self.setState({ reasonErr: true }); return; }
-        self.setState({ mode: 'returned', reason: false, reasonErr: false, hist: self.addHist('CEO trả về HR: ' + t) });
+        self.setState({ mode: 'returned', reason: false, reasonErr: false, hist: self.addHist('CFO trả về HR: ' + t) });
       },
-      undo: function () { self.setState({ mode: 'pending', reason: false, toast: '', hist: self.addHist('CEO hoàn tác, kế hoạch về Chờ duyệt') }); },
-      resetDemo: function () { self.setState(self.initial()); }
+      undo: function () { self.setState({ mode: 'pending', reason: false, toast: '', hist: self.addHist('CFO hoàn tác, kế hoạch về Chờ duyệt') }); },
+      resetDemo: function () { if (self._t) clearTimeout(self._t); self.setState(self.initial(self.state.scen)); }
     };
   }
 }
