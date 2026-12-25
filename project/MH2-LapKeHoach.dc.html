@@ -192,7 +192,7 @@ var OPS = [
   { id: 'o5', tag: TAGS[0], title: 'Nhóm Bùi Thị Hà Thu và 3 Internship trực thuộc CTO không có người ở cấp 2', body: '5 phiếu lên thẳng cấp 3.' },
   { id: 'o2', tag: TAGS[1], title: 'Ngô Thị Cảnh kiêm cấp 1 và cấp 2 của Nguyễn Thị Thao, Lê Bảo Ngọc', body: 'chỉ đánh giá một lần ở cấp 2.' },
   { id: 'o3', tag: TAGS[2], title: '9 New Staff làm chưa đủ 4 tháng tính đến 31/03/2027', body: 'không tham gia kỳ này, đánh giá từ kỳ sau.' },
-  { id: 'o4', tag: TAGS[3], title: 'Consultant 3 (VCN) báo nghỉ, nghỉ từ 20/04', body: 'đã làm đủ kỳ nên vẫn đánh giá kỳ này.' }
+  { id: 'o4', tag: TAGS[3], title: 'Consultant 1 (VCN) báo nghỉ, nghỉ từ 20/04', body: 'đã làm đủ kỳ nên vẫn đánh giá kỳ này.' }
 ];
 var TAG_ASK = { 'Không có cấp 2': true, 'Kiêm nhiệm': false, 'Chưa đủ 4 tháng': false, 'Sắp nghỉ việc': false };
 var BACK = { at: '16:40 hôm qua', why: 'AIX: HR ghi rõ đề xuất ai đánh giá ở cấp 2 rồi gửi lại.' };
@@ -202,11 +202,11 @@ var NHA = 'Vũ Ngân Hà', TRIET = 'Ngô Dương Minh Triết', VINH = 'Ngô Qua
 // Reports from evaluators while the period is open: wrong person on my list / someone missing from my list
 var REPS = [
   { id: 'a', kind: 'move', name: 'Internship (AIX)', by: CUONG + ' (cấp 1) báo · 15/04 08:50', title: 'Internship (AIX) không thuộc nhóm của người báo',
-    facts: [['Lý do báo', 'Không thuộc nhóm tôi (xếp nhầm)'], ['Ghi chú', '“Bạn thực tập này làm ở nhóm ' + DXUAN + '.”'], ['Hồ sơ đang ghi', 'AIX · nhóm ' + CUONG], ['Phiếu', 'Đang ở cấp 1, có bản nháp; tạm dừng từ lúc báo']],
+    facts: [['Lý do báo', 'Không thuộc nhóm tôi (xếp nhầm)'], ['Ghi chú', '“Bạn thực tập này làm ở nhóm ' + DXUAN + '.”'], ['Hồ sơ đang ghi', 'AIX · nhóm ' + CUONG], ['Trong kỳ này', 'Phiếu tạm dừng từ lúc báo, chờ xử lý']],
     formTitle: 'Đề nghị đổi người đánh giá', pickLabel: 'Người đánh giá đúng',
     opts: [{ v: 'xuan', t: DXUAN + ' · MG, AIX' }, { v: 'vinh', t: VINH + ' · LD, Tech' }] },
   { id: 'b', kind: 'add', name: 'Consultant 3 (VCN)', by: TRIET + ' (cấp 1) báo · 15/04 09:20', title: 'Thiếu Consultant 3 (VCN) trong danh sách của người báo',
-    facts: [['Ghi chú', '“Làm ở nhóm tôi từ 06/2026.”'], ['Trong kỳ này', 'Chưa có phiếu'], ['Hồ sơ đang ghi', 'VCN, chưa gán nhóm nên chưa có người đánh giá'], ['Thâm niên', 'Vào làm 06/2026, đủ 4 tháng']],
+    facts: [['Ghi chú', '“Làm ở nhóm tôi từ 06/2026.”'], ['Trong kỳ này', 'Chưa có phiếu'], ['Hồ sơ đang ghi', 'VCN, chưa gán nhóm. Lúc CFO duyệt kế hoạch (31/03) chưa có người đánh giá nên không vào danh sách'], ['Thâm niên', 'Vào làm 06/2026, đủ 4 tháng']],
     formTitle: 'Đề nghị CFO thêm vào kỳ', pickLabel: 'Xếp vào nhóm',
     opts: [{ v: 'triet', t: 'Nhóm ' + TRIET }, { v: 'nha', t: 'Nhóm ' + NHA }] },
   { id: 'c', kind: 'add', name: 'Internship (HCM)', by: OANH + ' (cấp 2) báo · 14/04 15:10', title: 'Thiếu Internship (HCM) trong danh sách của người báo',
@@ -285,7 +285,7 @@ class Component extends DCLogic {
       reps: REPS.map(function (r) { var dd = r.sent || st.rDone[r.id], on = r.id === st.rep; return { title: r.name, by: (r.kind === 'move' ? 'Báo sai người · ' : 'Báo thiếu người · ') + r.by.replace(' báo', ''), st: dd && dd.rej ? 'Giữ nguyên' : dd ? 'Chờ CFO duyệt' : 'Chờ bạn', stBg: dd ? '#F1F3F6' : '#fdeee0', stColor: dd ? '#4a4a52' : '#9a3412', on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : '#ffffff', bar: on ? '#006BE6' : 'transparent', go: function () { self.setState({ rep: r.id, rErr: '' }); } }; }),
       rd: { title: R.title, sub: R.by, facts: R.facts.map(function (f) { return { k: f[0], v: f[1] }; }), open: !rIsDone, done: rIsDone, isMove: R.kind === 'move', formTitle: R.formTitle || '', pickLabel: R.pickLabel || '', opts: R.opts || [], sentText: R.sentText || (dn ? dn.text : ''),
         doneTitle: dn && dn.rej ? 'Đã giữ nguyên lúc ' + dn.at + ', người báo nhận được lý do' : 'Đã gửi CFO ' + (R.sent || (dn ? 'lúc ' + dn.at : '')) + ', đang chờ duyệt',
-        rejLabel: R.kind === 'move' ? 'Không đúng, giữ nguyên…' : 'Không thêm, giữ nguyên…', rejTitle: R.kind === 'move' ? 'Giữ nguyên người đánh giá của ' + R.name + '?' : 'Không thêm ' + R.name + ' vào kỳ?', rejText: R.kind === 'move' ? 'Phiếu chạy tiếp ở ' + CUONG + ', điểm đã nhập còn nguyên. Không cần CFO duyệt.' : 'Danh sách kỳ giữ nguyên. Không cần CFO duyệt.' },
+        rejLabel: R.kind === 'move' ? 'Không đúng, giữ nguyên…' : 'Không thêm, giữ nguyên…', rejTitle: R.kind === 'move' ? 'Giữ nguyên người đánh giá của ' + R.name + '?' : 'Không thêm ' + R.name + ' vào kỳ?', rejText: R.kind === 'move' ? 'Phiếu chạy tiếp ở ' + CUONG + ', nội dung đã nhập còn nguyên. Không cần CFO duyệt.' : 'Danh sách kỳ giữ nguyên. Không cần CFO duyệt.' },
       rOld: CUONG, rPick: rPick, rSetPick: rMk('rPick'), rWhy: rWhy, rSetWhy: rMk('rWhy'), rRoute: rRoute, rErr: st.rErr, rPickBd: st.rErr && !rPick ? '#b4250d' : '#d4d4d8', rWhyBd: st.rErr && !rWhy.trim() ? '#b4250d' : '#d4d4d8',
       rSend: function () {
         if (!rPick || !rWhy.trim()) { self.setState({ rErr: !rPick ? 'Chọn ' + R.pickLabel.toLowerCase() + ' trước khi gửi.' : 'Nhập lý do để CFO có căn cứ duyệt.' }); return; }
@@ -297,7 +297,7 @@ class Component extends DCLogic {
         var t = self.state.rRejWhy.trim(); if (!t) { self.setState({ rRejErr: true }); return; }
         var o = Object.assign({}, self.state.rDone); o[R.id] = { at: REP_AT[R.id], rej: true, text: (R.kind === 'move' ? 'Phiếu chạy tiếp ở ' + CUONG + '. ' : 'Danh sách kỳ không đổi. ') + 'Lý do: ' + t }; self.setState({ rDone: o, rRej: false, rErr: '' }); self.say('Đã giữ nguyên. Người báo nhận được lý do.');
       },
-      rOpenMd: function () { self.say('Bản thật mở hồ sơ ' + R.name + ' trong Masterdata.'); },
+      rOpenMd: function () { self.say('Mở hồ sơ ' + R.name + ' trong Masterdata.'); },
       extras: extras, noExtras: !extras.length && !st.adding, cntText: extras.length + ' ý kiến',
       nKErr: st.nKErr, kindOpts: [{ v: false, label: 'Báo để biết' }, { v: true, label: 'Cần CFO quyết' }].map(function (k) { var on = st.nAsk === k.v; return { label: k.label, on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e6f0fd' : '#ffffff', co: on ? '#0052b0' : '#323639', fw: on ? '600' : '400', dot: on ? '4px solid #006BE6' : '1.5px solid #8a8a93', pick: function () { self.setState({ nAsk: k.v, nKErr: false }); } }; }),
       nTag: st.nTag, tagOpts: TAGS.map(function (t) { return { v: t }; }), onNTag: function (ev) { var t = ev.target.value; self.setState({ nTag: t, nAsk: t in TAG_ASK ? TAG_ASK[t] : null, nKErr: false }); },
@@ -311,7 +311,7 @@ class Component extends DCLogic {
       saveAdd: function () { var tt = self.state.nTitle.trim(), noK = self.state.nAsk === null; if (!tt || noK) { self.setState({ nErr: !tt, nKErr: noK }); return; }
         var id = self.state.editId, x = { id: id || 'x' + Date.now(), tag: self.state.nTag, ask: self.state.nAsk, edited: !!id, title: tt, body: self.state.nBody.trim() || 'chưa ghi đề xuất.' };
         self.setState({ extra: id ? self.state.extra.map(function (y) { return y.id === id ? x : y; }) : self.state.extra.concat([x]), adding: false, editId: '' }); self.say(id ? 'Đã sửa ý kiến.' : 'Đã thêm ý kiến, gửi kèm kế hoạch.'); },
-      openOrg: function () { self.say('Bản thật mở Masterdata › Tổ chức ở tab mới.'); },
+      openOrg: function () { self.say('Mở Masterdata › Tổ chức ở tab mới.'); },
       checks: checks.map(function (c) { return { text: c.text, mark: c.ok ? '✓' : '', dotBg: c.ok ? '#1d7a46' : '#ffffff', dotBd: c.ok ? '#1d7a46' : '#a1a1aa', arrow: c.ok ? '' : '›', go: function () { jump(c.id); } }; }),
       leftChecks: left.length, ceoCount: ceoItems.length, ceoLine: ceoItems.length ? 'CFO sẽ quyết ' + ceoItems.length + ' ý kiến khi duyệt.' : 'Không có ý kiến nào cần CFO quyết.',
       blockText: 'Sửa hạn báo đỏ để gửi',

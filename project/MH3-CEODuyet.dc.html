@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 
 <sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><b>Đã duyệt và mở kỳ.</b> Hệ thống đã mở {{ nP }} phiếu và báo 13 người đánh giá. Trong kỳ, bạn vẫn sửa được hạn và duyệt đề nghị đổi người đánh giá, thêm người do HR gửi.</div>
+<div style="padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><b>Đã duyệt kế hoạch.</b> Kỳ mở từ 01/04/2027: hệ thống mở {{ nP }} phiếu và báo 13 người đánh giá. Trong kỳ, bạn vẫn sửa được hạn và duyệt đề nghị đổi người đánh giá, thêm người do HR gửi.</div>
 </sc-if>
 <sc-if value="{{ returned }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 12px 16px; border-radius: 8px; background: #fff1f0; border: 1px solid #f3cfc6; color: #b4250d; line-height: 20px"><b>Đã trả về HR.</b> Kế hoạch về trạng thái Nháp; HR nhận thông báo kèm lý do của bạn.</div>
@@ -98,15 +98,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <section class="ob-card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><b style="font-size: 16px; font-weight: 600">Hạn từng cấp</b><span style="font-size: 13px; color: #5b5b63">{{ dueNote }}</span></div>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 1</span><input class="ob-in" type="text" value="{{ f.d1 }}" onChange="{{ on.d1 }}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 2</span><input class="ob-in" type="text" value="{{ f.d2 }}" onChange="{{ on.d2 }}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 3</span><input class="ob-in" type="text" value="{{ f.d3 }}" onChange="{{ on.d3 }}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CEO</span><input class="ob-in" type="text" value="{{ f.ceo }}" onChange="{{ on.ceo }}" style="border-color: {{ ceoBd }}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">HẠN CHỐT KẾT QUẢ</span><input class="ob-in" type="text" value="{{ f.d5 }}" onChange="{{ on.d5 }}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 1</span><input class="ob-in" type="text" value="{{ f.d1 }}" onChange="{{ on.d1 }}" aria-invalid="{{ bad.d1 }}" style="border-color: {{ bd.d1 }}"><sc-if value="{{ bad.d1 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d1 }}</span></sc-if></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 2</span><input class="ob-in" type="text" value="{{ f.d2 }}" onChange="{{ on.d2 }}" aria-invalid="{{ bad.d2 }}" style="border-color: {{ bd.d2 }}"><sc-if value="{{ bad.d2 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d2 }}</span></sc-if></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 3</span><input class="ob-in" type="text" value="{{ f.d3 }}" onChange="{{ on.d3 }}" aria-invalid="{{ bad.d3 }}" style="border-color: {{ bd.d3 }}"><sc-if value="{{ bad.d3 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d3 }}</span></sc-if></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CEO</span><input class="ob-in" type="text" value="{{ f.ceo }}" onChange="{{ on.ceo }}" aria-invalid="{{ bad.ceo }}" style="border-color: {{ bd.ceo }}"><sc-if value="{{ bad.ceo }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.ceo }}</span></sc-if></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">HẠN CHỐT KẾT QUẢ</span><input class="ob-in" type="text" value="{{ f.d5 }}" onChange="{{ on.d5 }}" aria-invalid="{{ bad.d5 }}" style="border-color: {{ bd.d5 }}"><sc-if value="{{ bad.d5 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d5 }}</span></sc-if></label>
 </div>
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border-radius: 6px; background: #fff7e0; color: #6b4a00; font-size: 13px; line-height: 19px"><span style="flex: 1 1 300px">Gợi ý: nới hạn CEO đến 13/05 để còn thời gian đánh giá lại khi cần.</span><button type="button" class="ob-btn" onClick="{{ extend }}" style="height: 30px; font-size: 13px">{{ extendLabel }}</button></div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="flex: 1 1 240px; font-size: 13px; line-height: 19px; color: {{ saveColor }}">{{ saveNote }}</span><sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ cancelDue }}">Hủy thay đổi</button></sc-if><button type="button" class="ob-btn" disabled="{{ cantSave }}" onClick="{{ saveDue }}" style="background: {{ saveBg }}; border-color: {{ saveBg }}; color: {{ saveCo }}; cursor: {{ saveCur }}">Lưu hạn mới</button></div>
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #1d6b3f">{{ toastText }}</div></sc-if>
-<sc-if value="{{ dateErr }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #b4250d">Hãy nhập đủ 5 hạn trước khi duyệt (dạng dd/mm/yyyy).</div></sc-if>
+<sc-if value="{{ dateErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 13px; color: #b4250d">Sửa các hạn đang báo đỏ rồi lưu trước khi duyệt.</div></sc-if>
 </section>
 
 <a href="MH2-LapKeHoach.dc.html" style="font-size: 13px; color: #006BE6">Xem kế hoạch HR gửi ›</a>
@@ -169,24 +170,44 @@ var ALL = [
   { id: 'o5', tag: 'Không có cấp 2', title: 'Nhóm Bùi Thị Hà Thu và 3 Internship trực thuộc CTO không có người ở cấp 2', body: '5 phiếu lên thẳng cấp 3.' },
   { id: 'o2', tag: 'Kiêm nhiệm', title: 'Ngô Thị Cảnh kiêm cấp 1 và cấp 2 của Nguyễn Thị Thao, Lê Bảo Ngọc', body: 'chỉ đánh giá một lần ở cấp 2.' },
   { id: 'o3', tag: 'Chưa đủ 4 tháng', title: '9 New Staff làm chưa đủ 4 tháng tính đến 31/03/2027', body: 'không tham gia kỳ này, đánh giá từ kỳ sau.' },
-  { id: 'o4', tag: 'Sắp nghỉ việc', title: 'Consultant 3 (VCN) báo nghỉ, nghỉ từ 20/04', body: 'đã làm đủ kỳ nên vẫn đánh giá kỳ này.' }
+  { id: 'o4', tag: 'Sắp nghỉ việc', title: 'Consultant 1 (VCN) báo nghỉ, nghỉ từ 20/04', body: 'đã làm đủ kỳ nên vẫn đánh giá kỳ này.' }
 ];
 var XUAN = 'Lê Thị Thanh Xuân', LOAN = 'Lê Thị Loan', OANH = 'Hà Lâm Oanh', TRIET = 'Ngô Dương Minh Triết', DXUAN = 'Đồng Thị Xuân', CUONG = 'Trần Đình Cường';
 // Requests HR sends while the period is open (change an evaluator, add a person): the CFO approves or rejects
 var PROPS = [
   { id: 'a', title: 'Đổi người đánh giá cho Internship (AIX)', by: 'HR1 gửi 10:15, 15/04', ok: 'Duyệt đổi…', facts: [['Thay đổi', 'Cấp 1: ' + CUONG + ' → ' + DXUAN], ['Lý do', 'Làm ở nhóm ' + DXUAN + ', hồ sơ xếp nhầm nhóm'], ['Khi duyệt', 'Điểm và nhận xét ' + CUONG + ' đã nhập cho phiếu này bị xóa; ' + DXUAN + ' đánh giá từ đầu', '#9a3412'], ['Hạn', 'Cấp 1 hạn 10/04, đã qua 5 ngày. Duyệt xong nên nới hạn cấp 1 ở phần Hạn từng cấp bên dưới.', '#9a3412']],
     ask: 'Duyệt đổi người đánh giá cho Internship (AIX)?', askText: 'Phiếu chuyển sang ' + DXUAN + '. Điểm và nhận xét ' + CUONG + ' đã nhập cho phiếu này bị xóa, không khôi phục được. Hạn cấp 1 là 10/04, đã qua 5 ngày: nên nới hạn cấp 1 sau khi duyệt.', askOk: 'Duyệt và xóa điểm đã nhập', done: 'Phiếu đã chuyển cho ' + DXUAN + '.', no: 'Giữ nguyên người đánh giá; phiếu chạy tiếp ở ' + CUONG },
-  { id: 'b', title: 'Thêm Consultant 3 (VCN) vào kỳ', by: 'HR1 gửi 10:20, 15/04', ok: 'Thêm vào kỳ…', facts: [['Các cấp', 'Cấp 1 ' + TRIET + ' › cấp 2 ' + LOAN + ' › cấp 3 ' + XUAN + ' › CEO'], ['Lý do', 'Làm ở VCN từ 06/2026, hồ sơ chưa gán nhóm nên bị sót'], ['Khi duyệt', 'Mở phiếu ngay cho ' + TRIET], ['Hạn', 'Cấp 1 hạn 10/04, đã qua 5 ngày. Duyệt xong nên nới hạn cấp 1 ở phần Hạn từng cấp bên dưới.', '#9a3412']],
+  { id: 'b', title: 'Thêm Consultant 3 (VCN) vào kỳ', by: 'HR1 gửi 10:20, 15/04', ok: 'Thêm vào kỳ…', facts: [['Các cấp', 'Cấp 1 ' + TRIET + ' › cấp 2 ' + LOAN + ' › cấp 3 ' + XUAN + ' › CEO'], ['Lý do', 'Làm ở VCN từ 06/2026. Lúc duyệt kế hoạch (31/03) hồ sơ chưa gán nhóm, chưa có người đánh giá nên không vào danh sách'], ['Khi duyệt', 'Mở phiếu ngay cho ' + TRIET], ['Hạn', 'Cấp 1 hạn 10/04, đã qua 5 ngày. Duyệt xong nên nới hạn cấp 1 ở phần Hạn từng cấp bên dưới.', '#9a3412']],
     ask: 'Thêm Consultant 3 (VCN) vào kỳ?', askText: 'Mở phiếu ngay cho ' + TRIET + ' (cấp 1). Hạn cấp 1 là 10/04, đã qua 5 ngày: phiếu mở ra là quá hạn, nên nới hạn cấp 1 sau khi duyệt.', askOk: 'Thêm vào kỳ', done: 'Đã mở phiếu cho ' + TRIET + '.', no: 'Giữ nguyên danh sách, không mở phiếu' },
   { id: 'c', title: 'Thêm Internship (HCM) vào kỳ', by: 'HR1 gửi 16:00, 14/04', ok: 'Thêm vào kỳ…', facts: [['Các cấp', 'Cấp 2 ' + OANH + ' › cấp 3 ' + XUAN + ' › CEO'], ['Lý do', 'Làm ở HCM từ 09/2026, hồ sơ vừa bổ sung'], ['Khi duyệt', 'Mở phiếu ngay cho ' + OANH], ['Hạn', 'Cấp 2 hạn 17/04, còn 2 ngày.']],
     ask: 'Thêm Internship (HCM) vào kỳ?', askText: 'Mở phiếu ngay cho ' + OANH + ' (cấp 2). Hạn cấp 2 là 17/04, còn 2 ngày.', askOk: 'Thêm vào kỳ', done: 'Đã mở phiếu cho ' + OANH + '.', no: 'Giữ nguyên danh sách, không mở phiếu' }
 ];
+var F0 = { d1: '10/04/2027', d2: '17/04/2027', d3: '24/04/2027', ceo: '08/05/2027', d5: '15/05/2027' };
+var FK = ['d1', 'd2', 'd3', 'ceo', 'd5'], FN = { d1: 'Cấp 1', d2: 'Cấp 2', d3: 'Cấp 3', ceo: 'CEO', d5: 'Chốt kết quả' };
+function pd(str) {
+  var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(str || '').trim());
+  if (!m) return null;
+  var d = +m[1], mo = +m[2], y = +m[3], dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return dt.getTime();
+}
+function dueErrs(f) {
+  var e = {}, t = {};
+  FK.forEach(function (k) { t[k] = pd(f[k]); if (t[k] === null) e[k] = 'Nhập ngày dạng dd/mm/yyyy'; });
+  FK.forEach(function (k, i) {
+    if (e[k]) return;
+    if (t[k] < pd('01/04/2027')) { e[k] = 'Không được trước ngày mở kỳ 01/04'; return; }
+    if (i > 0) { var p = FK[i - 1]; if (t[p] !== null && t[k] < t[p]) { e[k] = 'Không được trước hạn ' + FN[p]; return; } }
+    if (i < 3 && t.ceo !== null && t[k] > t.ceo) e[k] = 'Không được sau hạn CEO';
+  });
+  return e;
+}
 var ASKS = ALL.filter(function (a) { return a.alt; }), INFO = ALL.filter(function (a) { return !a.alt; });
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = this.initial(); }
   sayMsg(msg) { var self = this; this.setState({ say: msg }); if (this._t) clearTimeout(this._t); this._t = setTimeout(function () { self.setState({ say: '' }); }, 3200); }
-  initial(scen) { scen = scen || 'plan'; return { scen: scen, prop: {}, rej: '', rejText: '', rejErr: false, dlg: '', propId: 'a', say: '', dec: {}, mode: scen === 'req' ? 'approved' : 'pending', reason: false, f: { d1: '10/04/2027', d2: '17/04/2027', d3: '24/04/2027', ceo: '08/05/2027', d5: '15/05/2027' }, reasonText: '', reasonErr: false, dateErr: false, hist: [], toast: '' }; }
-  stamp() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return (this.state.scen === 'req' ? '15/04 ' : '26/03 ') + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  initial(scen) { scen = scen || 'plan'; return { scen: scen, prop: {}, rej: '', rejText: '', rejErr: false, dlg: '', propId: 'a', say: '', dec: {}, mode: scen === 'req' ? 'approved' : 'pending', reason: false, f: Object.assign({}, F0), saved: Object.assign({}, F0), reasonText: '', reasonErr: false, dateErr: false, hist: [], toast: '' }; }
+  stamp() { var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; if (this.state.scen !== 'req') return '31/03 09:' + p(this.state.mode === 'pending' ? d.getMinutes() % 30 : 30 + d.getMinutes() % 30); return '15/04 ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   addHist(text) { return [{ t: this.stamp(), x: text }].concat(this.state.hist); }
   renderVals() { var v = this.renderValsBase(); v.rootH = this.props.embedded ? '900px' : '100vh'; v.standalone = !this.props.embedded; return v; }
   renderValsBase() {
@@ -195,7 +216,9 @@ class Component extends DCLogic {
     var m = map[st.mode];
     var nLeft = ASKS.filter(function (a) { return !st.dec[a.id]; }).length;
     function decide(a, v) { return function () { var d = Object.assign({}, self.state.dec); if (v) d[a.id] = v; else delete d[a.id]; var o = { dec: d }; if (v) o.hist = self.addHist('CFO quyết ' + a.tag + ': ' + (v === 'yes' ? 'đồng ý với HR' : a.res)); self.setState(o); }; }
-    var ext = st.f.ceo === '13/05/2027';
+    var ext = st.saved.ceo === '13/05/2027';
+    var errs = dueErrs(st.f), hasErr = FK.some(function (k) { return !!errs[k]; }), changed = FK.filter(function (k) { return st.f[k].trim() !== st.saved[k]; }), dirty = changed.length > 0;
+    var bad = {}, bd = {}; FK.forEach(function (k) { bad[k] = !!errs[k]; bd[k] = errs[k] ? '#b4250d' : st.f[k].trim() !== st.saved[k] ? '#006BE6' : '#d4d4d8'; });
     function setF(key) { return function (ev) { var f = Object.assign({}, self.state.f); f[key] = ev.target.value; self.setState({ f: f, dateErr: false, toast: '' }); }; }
     var isReq = st.scen === 'req', nProp = PROPS.filter(function (x) { return !st.prop[x.id]; }).length;
     var hist = st.hist.concat(isReq ? [{ t: '31/03 09:30', x: 'CFO duyệt và mở kỳ (hạn CEO 08/05/2027)' }] : []).concat([
@@ -204,8 +227,8 @@ class Component extends DCLogic {
       { t: '01/03 08:00', x: 'HR1 tạo kế hoạch kỳ 4/2027' }
     ]);
     return {
-      isReq: isReq, isPlan: !isReq, headSub: isReq ? 'Kỳ mở từ 01/04/2027 · hôm nay 15/04' : 'HR1 gửi lúc 10:05, 25/03/2027',
-      dueNote: isReq ? 'Kỳ đang chạy: hạn sửa ở đây có hiệu lực ngay, người đánh giá nhận thông báo hạn mới.' : 'Bạn sửa thẳng ở đây, không cần trả về HR. Hạn có hiệu lực khi duyệt.',
+      isReq: isReq, isPlan: !isReq, headSub: isReq ? 'Kỳ mở từ 01/04/2027 · hôm nay 15/04' : 'HR1 gửi lúc 10:05, 25/03/2027 · hôm nay 31/03',
+      dueNote: isReq || st.mode === 'approved' ? 'Kỳ đang chạy: sửa rồi bấm Lưu hạn mới. Hạn có hiệu lực ngay khi lưu, người đánh giá ở cấp đó nhận thông báo. Cấp đã quá hạn cũng nới ở đây.' : 'Bạn sửa thẳng ở đây rồi lưu, không cần trả về HR. Hạn có hiệu lực khi duyệt.',
       scens: [['plan', 'Duyệt kế hoạch'], ['req', 'Đề nghị trong kỳ']].map(function (y) { var on = y[0] === st.scen; return { label: y[1], bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e8f1fd' : '#ffffff', color: on ? '#0052b0' : '#3f3f46', go: function () { if (self._t) clearTimeout(self._t); self.setState(self.initial(y[0])); } }; }),
       reqLabel: nProp ? nProp + ' đề nghị chờ bạn' : 'Đã xử lý hết', reqBg: nProp ? '#fff7e0' : '#e8f7ee', reqColor: nProp ? '#6b4a00' : '#1d6b3f',
       props: PROPS.map(function (x) {
@@ -232,7 +255,19 @@ class Component extends DCLogic {
       isPending: st.mode === 'pending', notPending: st.mode !== 'pending',
       f: st.f,
       on: { d1: setF('d1'), d2: setF('d2'), d3: setF('d3'), ceo: setF('ceo'), d5: setF('d5') },
-      ceoBd: ext ? '#006BE6' : '#d4d4d8',
+      bad: bad, bd: bd, err: errs, dirty: dirty, cantSave: !dirty || hasErr,
+      saveBg: dirty && !hasErr ? '#006BE6' : '#e4e4e7', saveCo: dirty && !hasErr ? '#ffffff' : '#3f3f46', saveCur: dirty && !hasErr ? 'pointer' : 'not-allowed',
+      saveNote: hasErr ? 'Sửa các hạn đang báo đỏ để lưu.' : dirty ? 'Có ' + changed.length + ' hạn đã sửa, chưa lưu.' : 'Hạn đang áp dụng. Sửa một ô để đổi hạn.', saveColor: hasErr ? '#b4250d' : dirty ? '#0052b0' : '#5b5b63',
+      cancelDue: function () { self.setState({ f: Object.assign({}, self.state.saved), dateErr: false, toast: '' }); },
+      saveDue: function () {
+        var s0 = self.state, e = dueErrs(s0.f), ch = FK.filter(function (k) { return s0.f[k].trim() !== s0.saved[k]; });
+        if (!ch.length || FK.some(function (k) { return !!e[k]; })) return;
+        var nf = {}; FK.forEach(function (k) { nf[k] = s0.f[k].trim(); });
+        var line = 'CFO sửa hạn: ' + ch.map(function (k) { return FN[k] + ' ' + s0.saved[k].slice(0, 5) + ' → ' + nf[k].slice(0, 5); }).join(', ');
+        var open = s0.scen === 'req' || s0.mode === 'approved';
+        self.setState({ f: nf, saved: Object.assign({}, nf), dateErr: false, toast: open ? 'Đã lưu. Hệ thống báo cho những người đánh giá ở cấp đó.' : 'Đã lưu. Hạn mới có hiệu lực khi bạn duyệt kế hoạch.', hist: self.addHist(line) });
+        self.sayMsg(open ? 'Đã lưu. Hệ thống báo cho những người đánh giá ở cấp đó.' : 'Đã lưu hạn mới.');
+      },
       ceoDays: ext ? 19 : 14, perDay: ext ? '2–3' : '3–4',
       extendLabel: ext ? 'Đã nới hạn CEO đến 13/05 (bấm để hoàn lại 08/05)' : 'Nới hạn CEO đến 13/05',
       dateErr: st.dateErr,
@@ -242,14 +277,14 @@ class Component extends DCLogic {
       onReason: function (ev) { self.setState({ reasonText: ev.target.value, reasonErr: false }); },
       hist: hist,
       extend: function () {
-        var f = Object.assign({}, self.state.f); var on = f.ceo !== '13/05/2027';
-        f.ceo = on ? '13/05/2027' : '08/05/2027';
-        self.setState({ f: f, toast: on ? 'Đã nới hạn CEO đến 13/05/2027.' : 'Đã hoàn lại hạn CEO 08/05/2027.', hist: self.addHist(on ? 'Hạn CEO nới đến 13/05/2027' : 'Hạn CEO hoàn lại 08/05/2027') });
+        var f = Object.assign({}, self.state.f), sv = Object.assign({}, self.state.saved); var on = sv.ceo !== '13/05/2027';
+        f.ceo = sv.ceo = on ? '13/05/2027' : '08/05/2027';
+        self.setState({ f: f, saved: sv, toast: on ? 'Đã nới hạn CEO đến 13/05/2027.' : 'Đã hoàn lại hạn CEO 08/05/2027.', hist: self.addHist(on ? 'Hạn CEO nới đến 13/05/2027' : 'Hạn CEO hoàn lại 08/05/2027') });
       },
       approve: function () {
-        if (ASKS.some(function (a) { return !self.state.dec[a.id]; })) return; var f = self.state.f, ok = f.d1.trim() && f.d2.trim() && f.d3.trim() && f.ceo.trim() && f.d5.trim();
+        if (ASKS.some(function (a) { return !self.state.dec[a.id]; })) return; var f = self.state.f, e = dueErrs(f), ok = !FK.some(function (k) { return !!e[k] || f[k].trim() !== self.state.saved[k]; });
         if (!ok) { self.setState({ dateErr: true }); return; }
-        self.setState({ mode: 'approved', reason: false, dateErr: false, toast: '', hist: self.addHist('CFO duyệt và mở kỳ (hạn CEO ' + f.ceo + ')') });
+        self.setState({ mode: 'approved', reason: false, dateErr: false, toast: '', hist: [{ t: '31/03 09:30', x: 'CFO duyệt và mở kỳ (hạn CEO ' + f.ceo + ')' }].concat(self.state.hist) });
       },
       askReturn: function () { self.setState({ reason: true }); },
       cancelReturn: function () { self.setState({ reason: false, reasonErr: false }); },

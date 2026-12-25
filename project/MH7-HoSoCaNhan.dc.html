@@ -63,7 +63,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 </div>
 <div class="ob-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
 <main style="box-sizing: border-box; padding: 14px 16px 24px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 14px 16px; align-items: start">
-<div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span role="status" style="flex: 1 1 420px; font-size: 13px; line-height: 19px; color: #3f3f46"><b style="font-weight: 600">{{ roleName }}:</b> {{ roleDesc }}</span><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border: 1px dashed #a1a1aa; border-radius: 8px; background: #ffffff; font-size: 12px"><b>DEMO · số liệu minh họa</b><span>Xem với vai</span><sc-for list="{{ roles }}" as="y" hint-placeholder-count="6"><button type="button" aria-pressed="{{ y.on }}" onClick="{{ y.go }}" style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid {{ y.bd }}; background: {{ y.bg }}; color: {{ y.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ y.label }}</button></sc-for><button type="button" class="lk lk-mute" onClick="{{ resetDemo }}" style="margin: 0; font-size: 12px; min-height: 26px">↺ Làm lại</button></div></div>
+<div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span role="status" style="flex: 1 1 420px; font-size: 13px; line-height: 19px; color: #3f3f46"><b style="font-weight: 600">{{ roleName }}:</b> {{ roleDesc }}</span><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border: 1px dashed #a1a1aa; border-radius: 8px; background: #ffffff; font-size: 12px"><b>DEMO · số liệu minh họa</b><span>Thời điểm xem: sau khi kỳ 4/2027 đã chốt (06/05/2027) · Xem với vai</span><sc-for list="{{ roles }}" as="y" hint-placeholder-count="6"><button type="button" aria-pressed="{{ y.on }}" onClick="{{ y.go }}" style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid {{ y.bd }}; background: {{ y.bg }}; color: {{ y.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ y.label }}</button></sc-for><button type="button" class="lk lk-mute" onClick="{{ resetDemo }}" style="margin: 0; font-size: 12px; min-height: 26px">↺ Làm lại</button></div></div>
 <section class="ob-card" style="position: sticky; top: 14px; overflow: hidden">
 <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #E4E4E7"><h1 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">Hồ sơ đánh giá</h1><sc-if value="{{ hasList }}" hint-placeholder-val="{{ true }}"><input class="in" type="text" value="{{ q }}" onChange="{{ setQ }}" placeholder="Tìm theo tên" aria-label="Tìm theo tên"></sc-if><sc-if value="{{ hasDeptF }}" hint-placeholder-val="{{ true }}"><select class="in" aria-label="Đơn vị" value="{{ dept }}" onChange="{{ setDept }}"><option value="">Tất cả đơn vị</option><option value="cf">Finance</option><option value="vc">VCN</option><option value="hc">HCM</option><option value="ct">Tech</option><option value="ax">AIX</option></select></sc-if></div>
 <div style="max-height: 600px; overflow-y: auto; padding-bottom: 8px"><sc-for list="{{ people }}" as="r" hint-placeholder-count="10"><button type="button" class="row" aria-pressed="{{ r.on }}" onClick="{{ r.go }}" style="width: 100%; padding: 8px 14px; display: flex; flex-direction: column; background: {{ r.bg }}; box-shadow: inset 3px 0 0 {{ r.bar }}"><b style="font-weight: 600">{{ r.name }}</b><span style="font-size: 13px; color: #5b5b63">{{ r.role }}</span></button></sc-for>
@@ -72,7 +72,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 </section>
 
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<sc-if value="{{ hasP }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="padding: 12px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap"><span aria-hidden="true" style="flex: none; display: inline-flex; width: 44px; height: 44px; border-radius: 22px; background: #e8f1fd; color: #0052b0; align-items: center; justify-content: center; font-weight: 700">{{ p.init }}</span><div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 20px; line-height: 28px; font-weight: 600">{{ p.name }}</b><span style="font-size: 13px; color: #4a4a52">{{ p.meta }}</span></div><span class="pill" style="background: {{ pillBg }}; color: {{ pillColor }}">{{ pillText }}</span><label style="display: flex; align-items: center; gap: 8px; font-size: 13px">Kỳ<select class="in" value="{{ cyc }}" onChange="{{ setCyc }}"><option value="n">Tháng 10/2027 · đang đánh giá</option><option value="a">Tháng 4/2027 · đã chốt</option><option value="o">Tháng 10/2026 · đã chốt</option></select></label><div style="flex: 1 1 100%; padding-top: 10px; border-top: 1px solid #F0F0F2"><dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 13px; line-height: 19px"><sc-for list="{{ fx.info }}" as="i" hint-placeholder-count="5"><div style="display: flex; flex-direction: column"><dt style="color: #5b5b63; font-size: 12px; line-height: 16px">{{ i.k }}</dt><dd style="margin: 0">{{ i.v }}</dd></div></sc-for></dl></div></section></sc-if>
+<sc-if value="{{ hasP }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="padding: 12px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap"><span aria-hidden="true" style="flex: none; display: inline-flex; width: 44px; height: 44px; border-radius: 22px; background: #e8f1fd; color: #0052b0; align-items: center; justify-content: center; font-weight: 700">{{ p.init }}</span><div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 20px; line-height: 28px; font-weight: 600">{{ p.name }}</b><span style="font-size: 13px; color: #4a4a52">{{ p.meta }}</span></div><span class="pill" style="background: {{ pillBg }}; color: {{ pillColor }}">{{ pillText }}</span><label style="display: flex; align-items: center; gap: 8px; font-size: 13px">Kỳ<select class="in" value="{{ cyc }}" onChange="{{ setCyc }}"><option value="n">Tháng 10/2027 · kỳ kế tiếp, đang đánh giá</option><option value="a">Tháng 4/2027 · đã chốt 06/05/2027</option><option value="o">Tháng 10/2026 · đã chốt</option></select></label><div style="flex: 1 1 100%; padding-top: 10px; border-top: 1px solid #F0F0F2"><dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 13px; line-height: 19px"><sc-for list="{{ fx.info }}" as="i" hint-placeholder-count="5"><div style="display: flex; flex-direction: column"><dt style="color: #5b5b63; font-size: 12px; line-height: 16px">{{ i.k }}</dt><dd style="margin: 0">{{ i.v }}</dd></div></sc-for></dl></div></section></sc-if>
 
 <sc-if value="{{ blocked }}" hint-placeholder-val="{{ false }}"><section class="ob-card" role="status" style="padding: 20px 20px; display: flex; flex-direction: column; gap: 6px; line-height: 21px"><b style="font-size: 16px; font-weight: 600">{{ blockTitle }}</b><span style="color: #3f3f46">{{ blockText }}</span></section></sc-if>
 
@@ -115,19 +115,19 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 // Shared demo data (org = Ma trận ĐGNS, ORS codes): 33 people at the start, one form for everyone (criteria and weights from the O-Bee form, weights sum to 20)
 var F1 = [
-  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4, 'Đúng yêu cầu, ít lỗi, ít phải làm lại'], ['v', 'Số lượng công việc', 4, 'Lượng việc hoàn thành so với kế hoạch'], ['g', 'Chỉ dẫn và truyền đạt', 2, 'Hướng dẫn, trao đổi rõ ràng với đồng nghiệp'], ['m', 'Điển hình (hình mẫu)', 2, 'Làm gương trong công việc hằng ngày']] },
-  { name: 'Năng lực', items: [['k', 'Hiểu biết kỹ năng', 2, 'Kiến thức nghề, xử lý vấn đề chuyên môn'], ['j', 'Khả năng phán đoán', 2, 'Nhận ra vấn đề, chọn cách làm hợp lý'], ['s', 'Khả năng tự phát triển', 2, 'Tự học, nhận góp ý và thay đổi'], ['x', 'Khả năng ngoại giao', 2, 'Làm việc với khách và nhóm khác']] }
+  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4], ['v', 'Số lượng công việc', 4], ['g', 'Chỉ dẫn và truyền đạt', 2], ['m', 'Điển hình (hình mẫu)', 2]] },
+  { name: 'Năng lực', items: [['k', 'Hiểu biết kỹ năng', 2], ['j', 'Khả năng phán đoán', 2], ['s', 'Khả năng tự phát triển', 2], ['x', 'Khả năng ngoại giao', 2]] }
 ];
 // three forms of the paper sheet (intro deck p.23). Which staff gets which: cell colours of the matrix on p.22
 var F2 = [
-  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4, 'Đúng yêu cầu, ít lỗi, ít phải làm lại'], ['v', 'Số lượng công việc', 4, 'Lượng việc hoàn thành so với kế hoạch']] },
-  { name: 'Năng lực', items: [['k', 'Hiểu biết - Kỹ năng', 2, 'Kiến thức nghề, xử lý vấn đề chuyên môn'], ['d', 'Khả năng ra quyết định', 2, 'Quyết đúng lúc, chịu trách nhiệm về quyết định'], ['p', 'Khả năng lập kế hoạch', 2, 'Chia việc, đặt mốc, lường trước rủi ro'], ['i', 'Khả năng chỉ dẫn', 2, 'Hướng dẫn, kèm cặp người trong nhóm']] },
-  { name: 'Thái độ', items: [['c', 'Tính kỉ luật', 1, 'Giữ giờ giấc, nội quy, quy trình'], ['h', 'Tinh thần hợp tác', 1, 'Phối hợp với đồng nghiệp và nhóm khác'], ['t', 'Tính tích cực', 1, 'Chủ động nhận việc, đề xuất cải tiến'], ['r', 'Tinh thần trách nhiệm', 1, 'Theo việc đến cùng, báo sớm khi vướng']] }
+  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4], ['v', 'Số lượng công việc', 4]] },
+  { name: 'Năng lực', items: [['k', 'Hiểu biết - Kỹ năng', 2], ['d', 'Khả năng ra quyết định', 2], ['p', 'Khả năng lập kế hoạch', 2], ['i', 'Khả năng chỉ dẫn', 2]] },
+  { name: 'Thái độ', items: [['c', 'Tính kỉ luật', 1], ['h', 'Tinh thần hợp tác', 1], ['t', 'Tính tích cực', 1], ['r', 'Tinh thần trách nhiệm', 1]] }
 ];
 var F3 = [
-  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4, 'Đúng yêu cầu, ít lỗi, ít phải làm lại'], ['v', 'Số lượng công việc', 4, 'Lượng việc hoàn thành so với kế hoạch']] },
-  { name: 'Năng lực', items: [['k', 'Hiểu biết - Kỹ năng', 3, 'Kiến thức nghề, xử lý vấn đề chuyên môn'], ['l', 'Khả năng lĩnh hội kiến thức', 2, 'Tiếp thu nhanh việc mới, kiến thức mới'], ['p', 'Khả năng lập kế hoạch', 2, 'Sắp xếp việc của mình, giữ đúng mốc'], ['b', 'Khả năng biểu hiện', 1, 'Trình bày ý kiến rõ ràng, dễ hiểu']] },
-  { name: 'Thái độ', items: [['c', 'Tính kỉ luật', 1, 'Giữ giờ giấc, nội quy, quy trình'], ['h', 'Tinh thần hợp tác', 1, 'Phối hợp với đồng nghiệp và nhóm khác'], ['t', 'Tính tích cực', 1, 'Chủ động nhận việc, đề xuất cải tiến'], ['r', 'Tinh thần trách nhiệm', 1, 'Theo việc đến cùng, báo sớm khi vướng']] }
+  { name: 'Thành tích', items: [['q', 'Chất lượng công việc', 4], ['v', 'Số lượng công việc', 4]] },
+  { name: 'Năng lực', items: [['k', 'Hiểu biết - Kỹ năng', 3], ['l', 'Khả năng lĩnh hội kiến thức', 2], ['p', 'Khả năng lập kế hoạch', 2], ['b', 'Khả năng biểu hiện', 1]] },
+  { name: 'Thái độ', items: [['c', 'Tính kỉ luật', 1], ['h', 'Tinh thần hợp tác', 1], ['t', 'Tính tích cực', 1], ['r', 'Tinh thần trách nhiệm', 1]] }
 ];
 var FORMS = { 1: { f: F1, name: 'Biểu lãnh đạo đơn vị', lv: 'mẫu Level 1', who: 'lãnh đạo đơn vị, khối' }, 2: { f: F2, name: 'Biểu quản lý nhóm', lv: 'mẫu Level 2', who: 'quản lý nhóm (MG, LD, AMG)' }, 3: { f: F3, name: 'Biểu nhân viên', lv: 'mẫu Level 3', who: 'nhân viên, thực tập, tư vấn' } };
 function formNo(p) { return ['CFO', 'CTO', 'CEO', 'CNO', 'GM'].indexOf(p.role) >= 0 ? 1 : ['MG', 'LD', 'AMG'].indexOf(p.role) >= 0 ? 2 : 3; }
@@ -213,7 +213,7 @@ var FIX = {
   p3: { 1: [4, 3, 3, 3, 5, 3, 4, 3], 2: [4, 3, 3, 3, 4, 3, 4, 3], 3: [4, 4, 3, 3, 4, 3, 3, 3] },
   p4: { 1: [3, 3, 3, 3, 3, 3, 4, 3], 2: [3, 3, 3, 3, 3, 3, 4, 3], 3: [3, 4, 3, 3, 3, 3, 3, 3] },
   p5: { 1: [4, 3, 3, 3, 3, 3, 4, 3], 2: [4, 3, 3, 3, 3, 4, 4, 3], 3: [4, 3, 3, 3, 3, 3, 4, 3], 4: [4, 3, 3, 3, 3, 3, 4, 3], 0: [3, 3, 3, 3, 3, 3, 4, 4] },
-  p7: { 1: [4, 2, 3, 3, 3, 3, 3, 3] },
+  p7: { 1: [4, 2, 3, 3, 3, 3, 3, 3], 2: [4, 5, 3, 3, 3, 3, 3, 3] },
   p8: { 1: [3, 3, 3, 3, 3, 3, 3, 3], 2: [2, 3, 3, 3, 3, 3, 3, 3], 3: [5, 3, 3, 3, 3, 3, 3, 3] },
   p9: { 1: [4, 3, 3, 3, 4, 3, 4, 3] },
   p11: { 1: [3, 3, 3, 3, 3, 3, 3, 3] }
@@ -236,39 +236,43 @@ function initials(n) { if (n.indexOf('(') > 0) return n.charAt(0) + (n.match(/\d
 var FIRST = { p4: '08/2026', p11: '08/2026', q1: '10/2026', q3: '10/2026', k8: '10/2026', x1: '06/2026', x2: '09/2026' };
 var CYC = ['4/2026', '10/2026', '4/2027'];
 function two(n) { return (n < 10 ? '0' : '') + n; }
+// illustrative start date: the month in FIRST when there is one, otherwise spread by staff code
+function startOf(p) {
+  if (FIRST[p.id]) return '01/' + FIRST[p.id];
+  var r = rnd(p.id + 'sd'), n = +(p.code.replace(/\D/g, '') || 0), y = p.role === 'Internship' || !p.code ? 2025 : 2019 + Math.min(5, Math.floor(n / 11));
+  return (r % 2 ? '15/' : '01/') + two(1 + r % (y === 2025 ? 9 : 12)) + '/' + y;
+}
 function infoOf(p) {
   var title = p.role === 'CEO' ? 'CEO ' + DEPT[p.dept] : p.role, cfo = p.dept === 'cf' || p.dept === 'vc' || p.dept === 'hc';
-  return [['Mã NV', p.code || 'Chưa có'], ['Chức vụ', title], ['Bộ phận', cfo ? 'Khối CFO' : 'Khối CTO'], ['Phòng ban', DEPT[p.dept]], ['Ngày vào công ty', 'Theo Masterdata']].map(function (a) { return { k: a[0], v: a[1] }; });
+  return [['Mã NV', p.code || 'Chưa có'], ['Chức vụ', title], ['Bộ phận', cfo ? 'Khối CFO' : 'Khối CTO'], ['Phòng ban', DEPT[p.dept]], ['Ngày vào công ty', startOf(p)]].map(function (a) { return { k: a[0], v: a[1] }; });
 }
-// totals by level for the two previous cycles; a viewer sees own level and below
-function histOf(p, top) {
-  return ['a', 'b'].map(function (c, i) {
-    return { t: 'Kỳ ' + CYC[i], cells: [1, 2, 3, 4].filter(function (l) { return l <= top; }).map(function (l) {
-      var none = FIRST[p.id] || (l < 4 && !p.ev[l - 1]);
-      return { v: none ? '–' : fmt(totalOf(formOf(p), scoresOf(p, l === 4 && i === 1 ? 0 : (i ? 'prev' : 'k4x9') + l * 7))) };
-    }) };
-  });
-}
-function histHeads(top) { return [1, 2, 3, 4].filter(function (l) { return l <= top; }).map(function (l) { return { t: LV_NAME[l] }; }); }
-var WORKFIX = { p7: [96, 12], p1: [99, 20], p5: [98, 8], p10: [97, 31] };
-function workOf(p) {
-  var w = CYC.map(function (c, i) {
-    if (FIRST[p.id] && i < 2) return null;
-    var r = rnd(p.id + 'w' + i), x = i === 2 && WORKFIX[p.id] || [94 + r % 6, r % 36];
-    var days = i === 2 && FIRST[p.id] && FIRST[p.id] === '10/2026' ? 118 : [124, 128, 125][i];
-    return [x[0] + '%', String(Math.round(days * x[0] / 100)), String(x[1])];
-  });
-  return [['Tỷ lệ đi làm trong kỳ', '%'], ['Chấm công', 'lần'], ['Làm thêm giờ trong kỳ', 'giờ']].map(function (k, j) { return { t: k[0], u: k[1], cells: w.map(function (a) { return { v: a ? a[j].replace('%', '') : '–' }; }) }; });
-}
-var CYCHEADS = CYC.map(function (c) { return { t: 'Kỳ ' + c }; });
+function workMonths(p) { return [0, 1, 2, 3, 4, 5].map(function (i) { var r = function (t) { return rnd(i + t + p.id + i * 7); }; return [Math.min(100, 93 + r('a') % 8), r('b') % 3, r('o') % 13]; }); }
 // day each level sent the form, standing in for the signature on the paper form
-// forms already at the CEO on 15/04 were sent by levels 2 and 3 before that day
-function signOf(p, l) { var up = p.at === 4, r = rnd(p.id + 'sg' + l); return two(l === 1 ? 6 + r % 4 : l === 2 ? (up ? 10 + r % 2 : 12 + r % 3) : l === 3 ? (up ? 13 + r % 2 : 19 + r % 4) : 28 + r % 3) + '/04'; }
-var GEN7 = [
+// a level that had sent by 15/04 (p.at is above it) has a date before that day, the other levels a date after it
+// LATER: forms that on 06/05 were still below the CEO (from that level up) or still waiting for the CEO (4)
+var LATER = { k1: 2, k8: 3, p1: 4, p5: 4 };
+function signOf(p, l) {
+  if (LATER[p.id] && l >= LATER[p.id]) return '06/05';
+  var r = rnd(p.id + 'sg' + l), was = p.at > l;
+  return two(l === 1 ? (was ? 6 + r % 4 : 16 + r % 2) : l === 2 ? (was ? 10 + r % 3 : p.at === 2 ? 16 + r % 2 : 19 + r % 2) : l === 3 ? (was ? 13 + r % 2 : p.at === 3 ? 20 + r % 4 : 22 + r % 3) : 28 + r % 3) + '/04';
+}
+function crs(p) { return critOf(formOf(p)); }
+var GEN = [
   'Làm việc ổn định, giữ được tiến độ; nên nhận thêm việc khó hơn.', 'Chủ động trong công việc, cần trình bày ý kiến rõ hơn.', 'Kết quả đạt yêu cầu; cần lên kế hoạch tuần chi tiết hơn.',
   'Có tiến bộ so với đầu kỳ, tiếp tục kèm thêm về chuyên môn.', 'Phối hợp tốt, cần chủ động báo khi việc có nguy cơ trễ.'
 ];
-var GENFIX7 = { p1: { 1: 'Làm chắc tay, chủ động học; nên tập dẫn dắt một module nhỏ ở kỳ sau.', 2: 'Chuyên môn tiến bộ rõ; có thể nhận việc khó hơn.', 3: 'Đồng ý giao dẫn dắt một module.', 4: 'Đồng ý với các cấp. Kỳ tới giao dẫn dắt module Hợp đồng cùng một người mới.', 0: 'Hoàn thành việc được giao đúng hạn.' } };
+var GENFIX = {
+  p5: { 1: 'Cẩn thận, ít bỏ sót; có thể nhận thêm việc ở kỳ sau.' },
+  p7: { 1: 'Chịu khó, giao tiếp tốt; nên tự quyết nhiều hơn khi chọn cách làm.', 2: 'Nên giao thêm việc cần tự quyết trong 3 tháng tới.' },
+  p1: { 1: 'Làm chắc tay, chủ động học; nên tập dẫn dắt một module nhỏ ở kỳ sau.', 2: 'Chuyên môn tiến bộ rõ; có thể nhận việc khó hơn.', 3: 'Đồng ý giao dẫn dắt một module.', 4: 'Đồng ý với các cấp. Kỳ tới giao dẫn dắt module Hợp đồng cùng một người mới.', 0: 'Hoàn thành việc được giao đúng hạn.' },
+  p8: { 1: 'Hoàn thành việc được giao, ít ý kiến.', 2: 'Bản giao đầu tháng 2 còn nhiều lỗi, đã nhắc.', 3: 'Đợt tháng 3 khách khen trực tiếp; lỗi tháng 2 do yêu cầu đổi giữa chừng.' }
+};
+function genOf(p, lv) { return (GENFIX[p.id] && GENFIX[p.id][lv]) || GEN[rnd(p.id + 'g' + lv) % GEN.length]; }
+var NOTEFIX = {
+  p7: { 1: { v: 'Hai việc trễ hạn trong quý 1.' }, 2: { q: 'Ít lỗi; ba bản giao gần nhất khách duyệt ngay lần đầu.', v: 'Hai việc trễ là do khách đổi yêu cầu giữa chừng; tính đúng thì vượt kế hoạch.' } },
+  p1: { 2: { q: 'Đồng ý với cấp 1; sửa lỗi sau phản hồi khách rất nhanh.', k: 'Nắm chắc module Báo giá, tự xử lý được lỗi khó.' } }
+};
+function seedNote(p, l, i) { var f = NOTEFIX[p.id] && NOTEFIX[p.id][l] && NOTEFIX[p.id][l][crs(p)[i][0]]; return f || noteOf(crs(p)[i][0], scoresOf(p, l)[i]); }
 PEOPLE = PEOPLE.map(moved).concat(EXTRA); PBY = {}; PEOPLE.forEach(function (p) { PBY[p.id] = p; });
 // who looks at the record. Only the head of HR sees every score, and only for closed cycles
 var ROLES7 = {
@@ -283,17 +287,12 @@ var ROLES7 = {
 var MOVE = { k1: { dept: 'hc', ev: [null, OANH, XUAN], when: '11/2026' } };
 function evAt(p, cyc) { return cyc !== 'a' && MOVE[p.id] ? MOVE[p.id].ev : p.ev; }
 var MONTHS = { a: ['10/26', '11/26', '12/26', '01/27', '02/27', '03/27'], o: ['04/26', '05/26', '06/26', '07/26', '08/26', '09/26'] };
-// monthly attendance of the chosen cycle; the cycle column keeps the totals used on the evaluation form
+// monthly attendance of the chosen cycle; cycle 4/2027 uses the same generator as the evaluation form (MH4, MH6)
 function monthsOf(p, cyc) {
-  var i = cyc === 'a' ? 2 : 1, r = rnd(p.id + 'w' + i), x = i === 2 && WORKFIX[p.id] || [94 + r % 6, r % 36];
-  var rate = [], add = [], ot = [], sa = 0;
-  MONTHS[cyc].forEach(function (m, k) {
-    rate.push(Math.min(100, x[0] + [0, 1, -1, 1, 0, -1][(r + k) % 6]));
-    var a = [0, 1, 0, 2, 0, 1, 0, 0, 3][rnd(p.id + 'b' + cyc + k) % 9]; add.push(a); sa += a;
-    ot.push(Math.floor(x[1] / 6) + (k < x[1] % 6 ? 1 : 0));
-  });
   var row = function (t, u, arr, tot) { return { t: t, u: u, cells: arr.map(function (v) { return { v: String(v), fw: 400, color: '#323639' }; }).concat([{ v: String(tot), fw: 600, color: '#323639' }]) }; };
-  return [row('Tỷ lệ đi làm', '%', rate, x[0]), row('Bổ sung chấm công', 'lần', add, sa), row('Làm thêm giờ', 'giờ', ot, x[1])];
+  var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); }, col = function (w, j) { return w.map(function (a) { return a[j]; }); };
+  var w = cyc === 'a' ? workMonths(p) : [0, 1, 2, 3, 4, 5].map(function (k) { var r = function (t) { return rnd(k + t + p.id + 'o' + k * 5); }; return [Math.min(100, 93 + r('a') % 8), r('b') % 3, r('o') % 13]; });
+  return [row('Tỷ lệ đi làm', '%', col(w, 0), Math.round(sum(col(w, 0)) / 6)), row('Bổ sung chấm công', 'lần', col(w, 1), sum(col(w, 1))), row('Làm thêm giờ', 'giờ', col(w, 2), sum(col(w, 2)))];
 }
 function init7(role) { role = role || 'ceo'; return { role: role, cur: ROLES7[role].cur, cyc: 'a', q: '', dept: '', open: {}, work: true }; }
 class Component extends DCLogic {
@@ -346,7 +345,7 @@ class Component extends DCLogic {
     var line = function (get, f) { var o = COL.map(function (c) { return cell(c, c.see ? f(get(c.sc)) : '', c === lastSeen && top === 4); }); if (prev) o.push(diff(get(cur) - get(prev), f)); return o; };
     var up = [], same = [], down = [];
     if (prev) crit.forEach(function (c, i) { (cur[i] > prev[i] ? up : cur[i] < prev[i] ? down : same).push(c[1]); });
-    var gen = function (l) { return apr ? (GENFIX7[p.id] && GENFIX7[p.id][l]) || GEN7[rnd(p.id + 'g' + l) % GEN7.length] : l === 4 && GENFIX7[p.id] && GENFIX7[p.id][0] || GEN7[rnd(p.id + 'go' + l) % GEN7.length]; };
+    var gen = function (l) { return apr ? genOf(p, l) : l === 4 && GENFIX[p.id] && GENFIX[p.id][0] || GEN[rnd(p.id + 'go' + l) % GEN.length]; };
     var i = -1, seen = COL.filter(function (c) { return c.see; });
     base.open = true;
     base.moveNote = mv ? (apr ? 'Kỳ này người này thuộc ' + DEPT[p.dept] + ' (chuyển từ ' + DEPT[mv.dept] + ' sang từ ' + mv.when + ').' : 'Ở kỳ này người này thuộc ' + DEPT[mv.dept] + ', do ' + mv.ev.filter(Boolean).join(' và ') + ' đánh giá. Chuyển sang ' + DEPT[p.dept] + ' từ ' + mv.when + '.') : '';
@@ -358,7 +357,7 @@ class Component extends DCLogic {
     base.heads = COL.map(function (c) { return { t: String(c.l), s: !c.has ? 'không có cấp này' : c.l === 4 ? 'CEO' : c.who, color: c.see ? '#4a4a52' : '#71717A' }; }).concat(prev ? [{ t: 'So kỳ trước', s: 'theo điểm CEO', color: '#4a4a52' }] : []);
     base.groups = form.map(function (g) { return { name: g.name.toUpperCase(), rows: g.items.map(function (c) { i++; var n = i, op = !!st.open[c[0]];
       return { name: c[1], w: c[2], open: op, arrow: op ? '▾' : '▸', toggle: function () { var o = Object.assign({}, self.state.open); o[c[0]] = !op; self.setState({ open: o }); },
-        notes: seen.map(function (x) { return { who: x.l === 4 ? 'CEO' : LV_NAME[x.l] + ' · ' + x.who, v: x.sc[n], t: noteOf(c[0], x.sc[n]) || 'không ghi lý do.' }; }), cells: line(function (a) { return a[n]; }, str) }; }) }; });
+        notes: seen.map(function (x) { return { who: x.l === 4 ? 'CEO' : LV_NAME[x.l] + ' · ' + x.who, v: x.sc[n], t: (apr ? seedNote(p, x.l, n) : noteOf(c[0], x.sc[n])) || 'không ghi lý do.' }; }), cells: line(function (a) { return a[n]; }, str) }; }) }; });
     base.tots = line(function (a) { return totalOf(form, a); }, fmt);
     base.signs = COL.map(function (c) { return { v: !c.see ? '' : apr ? 'gửi ' + signOf(p, c.l) : 'gửi 10/2026', bg: c.see ? 'transparent' : GREYC }; }).concat(prev ? [{ v: '', bg: 'transparent' }] : []);
     base.tableNote = 'Cột 1, 2, 3, 4 là điểm của cấp 1, cấp 2, cấp 3 và CEO. Ô xám: người này không có cấp đó' + (top < 4 ? ', hoặc là cấp cao hơn bạn nên không hiển thị.' : '.') + ' Dòng "Người đánh giá" ghi ngày gửi phiếu thay cho chữ ký.';
