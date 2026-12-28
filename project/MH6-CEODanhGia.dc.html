@@ -59,7 +59,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <div class="ob-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
 <main style="box-sizing: border-box; padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Kỳ đánh giá tháng 4/2027</h1><span class="pill" style="background: {{ plan.bg }}; color: {{ plan.color }}">{{ plan.t }}</span><span style="font-size: 13px; color: #4a4a52">{{ plan.sub }}</span>
-<div style="margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px dashed #a1a1aa; border-radius: 8px; font-size: 12px"><b>DEMO · số liệu minh họa</b><sc-for list="{{ days }}" as="y" hint-placeholder-count="2"><button type="button" aria-pressed="{{ y.on }}" onClick="{{ y.go }}" style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid {{ y.bd }}; background: {{ y.bg }}; color: {{ y.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ y.label }}</button></sc-for><sc-if value="{{ canSim }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk lk-mute" onClick="{{ sim }}" style="margin: 0; font-size: 12px; min-height: 26px">Cấp dưới gửi nốt</button></sc-if><button type="button" class="lk lk-mute" onClick="{{ resetDemo }}" style="margin: 0; font-size: 12px; min-height: 26px">↺ Làm lại</button></div></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px dashed #a1a1aa; border-radius: 8px; font-size: 12px"><b>DEMO · số liệu minh họa</b><sc-for list="{{ days }}" as="y" hint-placeholder-count="2"><button type="button" aria-pressed="{{ y.on }}" onClick="{{ y.go }}" style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid {{ y.bd }}; background: {{ y.bg }}; color: {{ y.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ y.label }}</button></sc-for><sc-if value="{{ canSim }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk lk-mute" onClick="{{ sim }}" style="margin: 0; font-size: 12px; min-height: 26px">Cấp dưới gửi nốt</button></sc-if><button type="button" class="lk lk-mute" disabled="{{ noFill }}" title="{{ fillTip }}" onClick="{{ fill }}" style="margin: 0; font-size: 12px; min-height: 26px; opacity: {{ fillOp }}; cursor: {{ fillCur }}">Điền mẫu cho phiếu này</button><button type="button" class="lk lk-mute" onClick="{{ resetDemo }}" style="margin: 0; font-size: 12px; min-height: 26px">↺ Làm lại</button></div></div>
 
 <sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><span style="flex: 1 1 400px"><b style="font-weight: 600">Đã chốt kỳ.</b> {{ total }} phiếu đã khóa, kết quả đã ghi vào Hồ sơ nhân sự. Hệ thống đã báo cho CFO và CTO. Việc tiếp theo là buổi định hướng, làm ngoài hệ thống.</span><a class="ob-btn" href="MH7-HoSoCaNhan.dc.html">Xem hồ sơ qua các kỳ ›</a></div></sc-if>
 
@@ -446,6 +446,44 @@ function evDlg(ctx) {
     warns: d.warns, hasWarn: d.warns.length > 0, note: 'Gửi rồi thì không sửa được' + (ctx.final ? '.' : ', trừ khi cấp trên yêu cầu đánh giá lại.'), okLabel: d.warns.length ? 'Vẫn gửi' : 'Gửi',
     ok: function () { self.setState({ edlg: null }); ctx.onSent(ps); }, cancel: function () { self.setState({ edlg: null }); } };
 }
+// DEMO helper "Điền mẫu cho phiếu này": sample entries for the viewer's own column of one form; lower levels are only read
+var NOTE2 = {
+  d: ['Việc gấp vẫn phải hỏi lại mới quyết.', 'Tự quyết được việc trong phạm vi nhóm, ít phải hỏi lại.'],
+  i: ['Hướng dẫn còn sơ sài, người mới phải hỏi lại nhiều.', 'Hướng dẫn từng bước, người mới làm được sau một tuần.'],
+  l: ['Cần nhắc lại nhiều lần mới nắm được việc mới.', 'Nhận việc mới sau hai tuần đã tự làm được.'],
+  b: ['Báo cáo còn dài, người nghe khó nắm ý chính.', 'Báo cáo ngắn gọn, nêu đúng trọng tâm.'],
+  t: ['Thường chờ giao việc, ít đề xuất.', 'Tự đề xuất cách làm mới cho nhóm.'],
+  q: ['Bản giao tháng 2 phải sửa lại hai lần.', 'Ba bản giao gần nhất không phải sửa.'],
+  v: ['Chậm một việc so với kế hoạch quý.', 'Nhận thêm việc của đồng nghiệp nghỉ phép mà vẫn kịp hạn.'],
+  g: ['Giao việc chưa nêu rõ kết quả cần đạt.', 'Giao việc rõ ràng, có mốc kiểm tra.'],
+  m: ['Đôi lúc chưa làm đúng quy định chung của nhóm.', 'Là người nhóm thường hỏi khi gặp việc khó.'],
+  k: ['Còn hổng kiến thức ở phần nghiệp vụ mới.', 'Xử lý được việc khó mà không cần hỗ trợ.'],
+  j: ['Đánh giá tình huống còn thiếu thông tin.', 'Phát hiện rủi ro sớm và báo kịp thời.'],
+  s: ['Chưa có kế hoạch tự học trong kỳ.', 'Tự học thêm ngoài giờ và chia sẻ lại cho nhóm.'],
+  x: ['Trả lời khách còn chậm.', 'Giữ quan hệ tốt với khách, được khách khen.'],
+  p: ['Kế hoạch tuần chưa sát, hay dồn việc cuối tuần.', 'Lập kế hoạch tuần rõ ràng, ít phải điều chỉnh.'],
+  c: ['Hai lần nộp báo cáo tuần muộn.', 'Luôn đúng giờ, báo cáo tuần đầy đủ.'],
+  h: ['Ít chia sẻ thông tin với nhóm khác.', 'Sẵn sàng hỗ trợ khi nhóm khác cần.'],
+  a: ['Cần nhắc mới nhận việc phát sinh.', 'Nhận việc phát sinh mà không cần nhắc.'],
+  r: ['Chưa theo sát việc đến khi xong.', 'Báo sớm khi có nguy cơ trễ và tự tìm cách xử lý.']
+};
+var GEN_FIRST = 'Làm việc chắc tay, giữ tiến độ tốt; kỳ tới nên nhận thêm một việc khó hơn và tập trình bày ngắn gọn hơn.';
+var GEN_UP = { 2: 'Đồng ý với nhận xét của cấp dưới. Chuyên môn tiến bộ rõ; cần chủ động báo sớm khi việc có nguy cơ trễ.', 3: 'Kết quả ổn định cả kỳ. Đề nghị giao thêm việc cần tự quyết trong 6 tháng tới.', 4: 'Đồng ý với các cấp. Kỳ tới giao thêm việc khó hơn và kèm thêm về lập kế hoạch.' };
+function evSample(ctx, p) {
+  var CR = crs(p), NC = CR.length, me = ctx.me, L = ctx.lows(p), base = [4, 3, 4, 3, 3, 4, 3, 3, 4, 3];
+  var s = CR.map(function (c, i) { return base[(i + me - 1) % 10]; }), hot = (me * 3) % NC, hi = -1;
+  s[hot] = me % 2 ? 5 : 2;
+  // the last level disagrees with a 5 from below when there is one, so the "more than 2 apart" warning can be shown
+  if (me === 4) CR.forEach(function (c, i) { if (hi < 0 && L.some(function (l) { return ctx.ls(p, l)[i] === 5; })) hi = i; });
+  if (hi >= 0) { s[hot] = base[(hot + me - 1) % 10]; s[hi] = 2; }
+  var n = CR.map(function (c, i) {
+    if (s[i] === 3) return '';
+    var k = s[i] > 3 ? 1 : 0, used = L.map(function (l) { return ctx.ln(p, l, i); }), a = (me % 2 ? NOTE : NOTE2)[c[0]][k], b = (me % 2 ? NOTE2 : NOTE)[c[0]][k];
+    return used.indexOf(a) < 0 ? a : used.indexOf(b) < 0 ? b : 'Đồng ý với các cấp dưới: ' + a.charAt(0).toLowerCase() + a.slice(1);
+  });
+  return { s: s, n: n, gen: L.length ? GEN_UP[me] : GEN_FIRST };
+}
+function evFill(ctx, p) { if (!p || ctx.mode(p) !== 'edit') return; evPut(ctx, p, evSample(ctx, p)); ctx.say('Đã điền mẫu cho phiếu của ' + p.name + '. Bạn sửa lại được trước khi gửi.'); }
 var SC_ON = ['#006BE6', '#ffffff', '#006BE6'], SC_OFF = ['#ffffff', '#323639', '#c9ccd3'];
 // ---- one form, laid out like the company's sheet: criteria in rows, four score columns (level 1, 2, 3, CEO), comments on the right ----
 // a column is: mine (the viewer's level), low (a lower level that has sent), pend (a lower level that has not sent yet),
@@ -635,6 +673,7 @@ class Component extends DCLogic {
       dRet: st.dlg === 'ret', retWhy: st.retWhy, retErr: st.retErr, retBd: st.retErr ? '#b4250d' : '#d4d4d8', setRet: function (ev) { self.setState({ retWhy: ev.target.value, retErr: false }); },
       doRet: function () { var t = self.state.retWhy.trim(); if (!t) { self.setState({ retErr: true }); return; } var o = Object.assign({}, self.state.ret); var cs = crs(P).filter(function (cr) { return self.state.retC[cr[0]]; }).map(function (cr) { return cr[1]; }); o[P.id] = (/[.!?]$/.test(t) ? t : t + '.') + (cs.length ? ' Tiêu chí cần xem lại: ' + cs.join(', ') + '.' : ''); self.setState({ ret: o, dlg: '' }); self.say('Đã gửi yêu cầu đến ' + c.retWho + '.'); },
       canUndo: !!st.undo, undo: function () { var ids = [].concat(self.state.undo), id = ids[0], o = Object.assign({}, self.state.sent); ids.forEach(function (k) { delete o[k]; }); self.setState({ sent: o, undo: '', toast: '', tab: 'eval', lf: '', dept: '', q: '', gap: '', cur: id }); },
+      noFill: !P || ctx.mode(P) !== 'edit', fillOp: P && ctx.mode(P) === 'edit' ? 1 : 0.45, fillCur: P && ctx.mode(P) === 'edit' ? 'pointer' : 'not-allowed', fillTip: P && ctx.mode(P) === 'edit' ? 'Điền điểm, lý do và nhận xét chung mẫu vào cột của bạn' : 'Phiếu đang chọn không ở lượt của bạn', fill: function () { evFill(ctx, P); },
       toast: st.toast
     };
   }
