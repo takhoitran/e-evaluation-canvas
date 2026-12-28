@@ -59,7 +59,11 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <div class="ob-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
 <main style="box-sizing: border-box; padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Đánh giá kỳ tháng 4/2027</h1><span class="pill" style="background: {{ dueBg }}; color: {{ dueColor }}">{{ due }}</span><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px">{{ prog }}<span aria-hidden="true" style="width: 96px; height: 6px; border-radius: 3px; background: #E4E4E7; overflow: hidden"><span style="display: block; height: 6px; width: {{ progPct }}; background: #1d7a46"></span></span></span>
-<div style="margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px dashed #a1a1aa; border-radius: 8px; font-size: 12px"><b>DEMO · số liệu minh họa</b><span>Xem với vai</span><sc-for list="{{ roles }}" as="y" hint-placeholder-count="3"><button type="button" aria-pressed="{{ y.on }}" onClick="{{ y.go }}" style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid {{ y.bd }}; background: {{ y.bg }}; color: {{ y.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ y.label }}</button></sc-for><a class="lk" href="MH6-CEODanhGia.dc.html" style="margin: 0; font-size: 12px; min-height: 26px">CEO ›</a><button type="button" class="lk lk-mute" onClick="{{ resetDemo }}" style="margin: 0; font-size: 12px; min-height: 26px">↺ Làm lại</button></div></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px dashed #a1a1aa; border-radius: 8px; font-size: 12px"><b>DEMO · số liệu minh họa</b><span>Xem với vai</span><sc-for list="{{ roles }}" as="y" hint-placeholder-count="3"><button type="button" aria-pressed="{{ y.on }}" onClick="{{ y.go }}" style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid {{ y.bd }}; background: {{ y.bg }}; color: {{ y.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ y.label }}</button></sc-for><a class="lk" href="MH6-CEODanhGia.dc.html" style="margin: 0; font-size: 12px; min-height: 26px">CEO ›</a><button type="button" aria-pressed="{{ w.on }}" onClick="{{ w.enter }}" style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid {{ w.bd }}; background: {{ w.bg }}; color: {{ w.color }}; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer">1 phiếu: cấp 1 → CEO</button><sc-if value="{{ w.canFill }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ w.fill }}" style="height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid #a1a1aa; background: #ffffff; color: #323639; font-family: inherit; font-size: 12px; cursor: pointer">Điền mẫu cho cấp này</button></sc-if><button type="button" class="lk lk-mute" onClick="{{ resetDemo }}" style="margin: 0; font-size: 12px; min-height: 26px">↺ Làm lại</button></div></div>
+<sc-if value="{{ w.show }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px dashed #a1a1aa; border-radius: 8px; background: #ffffff">
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><b style="font-size: 12px; margin-right: 4px">DEMO · một phiếu đi từ cấp 1 đến CEO</b><sc-for list="{{ w.steps }}" as="s" hint-placeholder-count="4"><sc-if value="{{ s.arrow }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: #71717A">→</span></sc-if><button type="button" aria-pressed="{{ s.on }}" disabled="{{ s.off }}" onClick="{{ s.go }}" title="{{ s.tip }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 3px 12px 3px 6px; border-radius: 20px; border: 1.5px solid {{ s.bd }}; background: {{ s.bg }}; color: {{ s.color }}; font-family: inherit; text-align: left; cursor: {{ s.cur }}"><span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 13px; background: {{ s.nbg }}; color: #ffffff; font-size: 13px; font-weight: 700">{{ s.n }}</span><span style="display: flex; flex-direction: column"><b style="font-size: 13px; line-height: 17px; font-weight: 600; white-space: nowrap">{{ s.label }}</b><span style="font-size: 12px; line-height: 15px; white-space: nowrap">{{ s.sub }}</span></span></button></sc-for></div>
+<div role="status" style="display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; font-size: 14px; line-height: 20px"><span>Bạn đang xem với vai: <b style="font-weight: 600">{{ w.role }}</b></span><span style="color: {{ w.resColor }}; font-weight: {{ w.resFw }}">{{ w.res }}</span><sc-if value="{{ w.hasNext }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn pri" onClick="{{ w.next }}">{{ w.nextLabel }}</button></sc-if><sc-if value="{{ w.done }}" hint-placeholder-val="{{ false }}"><a class="lk" href="MH6-CEODanhGia.dc.html" style="margin: 0; font-size: 14px">Mở màn hình của CEO để chốt kỳ ›</a></sc-if></div>
+</div></sc-if>
 
 <section class="ob-card" style="overflow: clip">
 <sc-if value="{{ canFilter }}" hint-placeholder-val="{{ true }}"><div role="search" aria-label="Bộ lọc" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid #E4E4E7"><input class="in" type="text" value="{{ q }}" onChange="{{ setQ }}" placeholder="Tìm tên" aria-label="Tìm tên người được đánh giá" style="width: 180px"><select class="in" aria-label="Lọc theo trạng thái" value="{{ flt }}" onChange="{{ setFlt }}"><sc-for list="{{ fltOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><sc-if value="{{ hasDept }}" hint-placeholder-val="{{ false }}"><select class="in" aria-label="Lọc theo đơn vị" value="{{ dept }}" onChange="{{ setDept }}"><sc-for list="{{ deptOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></sc-if><select class="in" aria-label="Chênh lệch điểm" value="{{ gap }}" onChange="{{ setGap }}"><sc-for list="{{ gapOpts }}" as="o" hint-placeholder-count="2"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><span role="status" style="font-size: 13px; color: #4a4a52">{{ fCount }}</span><sc-if value="{{ fOn }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk" onClick="{{ clearF }}" style="margin: 0">Bỏ lọc</button></sc-if></div></sc-if>
@@ -514,13 +518,24 @@ var SEED4 = {
 };
 var GRN = ['#e8f7ee', '#bfe3cc', '#1d6b3f'], YEL = ['#fff7e0', '#FFB81C', '#6b4a00'], GREY = ['#F4F5F7', '#E4E4E7', '#4a4a52'];
 // levels 2 and 3 open on the forms that need them; level 1 has no filters
-function init4(v, as, cur) { v = v || 2; return { v: v, as: as || '', cur: cur || (v === 2 ? 'p1' : ''), q: '', flt: v > 1 ? 'todo' : '', dept: '', gap: '', more: true, D: {}, at: {}, ret: {}, sent: {}, edlg: null, dlg: '', retP: '', retC: {}, reason: '', reasonErr: false, toast: '', undo: null }; }
+// walkthrough of one form (Nguyễn Ngọc Trung) from level 1 to the CEO: st.w = { view: level whose seat is shown, keep: state of the normal demo }
+var WME = { 1: VW[1], 2: VW[2], 3: VW[3], 4: { who: 'Đào Hải', role: 'CEO', init: 'ĐH' } };
+var WS = {
+  1: { s: [4, 3, 4, 4, 3, 5, 4, 3, 3, 3], n: { q: 'Ít lỗi, ba bản giao gần nhất khách duyệt ngay lần đầu.', k: 'Nắm chắc module Báo giá, tự xử lý được lỗi khó.', l: 'Nhận module mới giữa tháng 1, hai tuần đã tự làm được.', b: 'Trình bày trong họp nhóm gọn, rõ ý.', c: 'Giữ giờ giấc, báo cáo tuần đều.' }, gen: 'Làm chắc tay, chủ động học; nên tập dẫn dắt một module nhỏ ở kỳ sau.' },
+  2: { s: [4, 3, 4, 3, 4, 4, 4, 3, 3, 3], n: { q: 'Đồng ý với cấp 1; sửa lỗi sau phản hồi của khách rất nhanh.', k: 'Chuyên môn tiến bộ rõ so với kỳ trước.', p: 'Kế hoạch quý 1 sát thực tế, có dự phòng cho việc phát sinh.', b: 'Trình bày tốt trong nhóm, với khách còn hơi dài.', c: 'Tuân thủ quy trình bàn giao.' }, gen: 'Chuyên môn tiến bộ rõ; có thể nhận việc khó hơn trong 6 tháng tới.' },
+  3: { s: [4, 4, 4, 3, 4, 3, 4, 3, 3, 3], n: { q: 'Chất lượng ổn định cả kỳ.', v: 'Nhận thêm phần việc của người nghỉ phép trong tháng 2 mà vẫn kịp hạn.', k: 'Đồng ý với cấp 1 và cấp 2.', p: 'Lập kế hoạch tốt, ít phải điều chỉnh.', c: 'Không có vi phạm trong kỳ.' }, gen: 'Đồng ý giao dẫn dắt một module nhỏ ở kỳ sau.' },
+  4: { s: [4, 4, 4, 3, 4, 2, 3, 3, 3, 3], n: { q: 'Đồng ý với các cấp.', v: 'Khối lượng công việc trong kỳ cao hơn kế hoạch.', k: 'Nền tảng chuyên môn tốt.', p: 'Kế hoạch rõ ràng, bám sát mục tiêu quý.', b: 'Buổi báo cáo quý 1 với khách trình bày còn dài, khó nắm ý chính; cần luyện thêm.' }, gen: 'Đồng ý với các cấp. Kỳ tới giao dẫn dắt module Hợp đồng và luyện thêm kỹ năng trình bày với khách.' }
+};
+function wSample(l) { var CR = critOf(F3), o = WS[l]; return { s: o.s.slice(), n: CR.map(function (c) { return o.n[c[0]] || ''; }), gen: o.gen, saved: evClock() }; }
+function wName(l) { return (l === 4 ? 'CEO' : LV_NAME[l]) + ' · ' + WME[l].who; }
+function initW(keep) { return Object.assign(init4(1, '', 'p1'), { at: { p1: 1 }, w: { view: 1, keep: keep || {} } }); }
+function init4(v, as, cur) { v = v || 2; return { w: null, v: v, as: as || '', cur: cur || (v === 2 ? 'p1' : ''), q: '', flt: v > 1 ? 'todo' : '', dept: '', gap: '', more: true, D: {}, at: {}, ret: {}, sent: {}, edlg: null, dlg: '', retP: '', retC: {}, reason: '', reasonErr: false, toast: '', undo: null }; }
 class Component extends DCLogic {
   constructor(props) { super(props); var o = from1(); this.state = o ? init4(o.v, o.as === 'cfo' && o.v === 3 ? 'cfo' : '', o.cur) : init4(2); this._u = []; }
   say(msg, undo) { var self = this; this.setState({ toast: msg, undo: undo || null }); if (this._t) clearTimeout(this._t); this._t = setTimeout(function () { self.setState({ toast: '', undo: null }); }, undo ? 9000 : 3200); }
   renderVals() { var v = this.vals(); v.rootH = this.props.embedded ? '900px' : '100vh'; v.standalone = !this.props.embedded; return v; }
   vals() {
-    var self = this, st = this.state, v = st.v, me = VW[st.as || v];
+    var self = this, st = this.state, W = st.w, v = W ? W.view : st.v, me = W ? WME[v] : VW[st.as || v];
     var at = function (p) { return st.at[p.id] != null ? st.at[p.id] : p.at; };
     var back = function (p, l) { var r = st.ret[p.id]; return r ? r.to === l : st.at[p.id] == null && p.at === l && /^r/.test(p.s); };
     var dat = function (p, l) {
@@ -531,11 +546,11 @@ class Component extends DCLogic {
       if (a === l && st.at[p.id] == null && p.s === 'n') { var F = evSeed(p, l); F.s[5] = F.s[6] = F.s[7] = null; F.n[5] = F.n[6] = F.n[7] = ''; F.gen = ''; return F; }
       return evBlank(p);
     };
-    var ALL = PEOPLE.filter(function (p) { return p.ev[v - 1] === me.who; });
+    var ALL = W ? [PBY.p1] : PEOPLE.filter(function (p) { return p.ev[v - 1] === me.who; });
     var mode = function (p) { var a = at(p); return a < v ? 'wait' : a > v ? 'view' : 'edit'; };
     var lows = function (p) { var a = at(p); return [1, 2, 3].filter(function (l) { return l < v && p.ev[l - 1] && a > l; }); };
-    var nextLv = function (p) { for (var l = v + 1; l < 4; l++) if (p.ev[l - 1]) return l; return 4; };
-    var ctx = { self: self, me: v, final: false, all: ALL, lows: lows, mode: mode,
+    var nextLv = function (p) { if (W) return v + 1; for (var l = v + 1; l < 4; l++) if (p.ev[l - 1]) return l; return 4; };
+    var ctx = { self: self, me: v, final: v === 4, all: ALL, lows: lows, mode: mode,
       ls: function (p, l) { return dat(p, l).s; }, ln: function (p, l, i) { return dat(p, l).n[i]; }, lg: function (p, l) { return dat(p, l).gen; },
       lday: function (p, l) { return st.sent[p.id + '|' + l] ? '15/04' : signOf(p, l); }, lwho: function (p, l) { return p.ev[l - 1]; },
       get: function (p) { return dat(p, v); }, put: function (p, F) { self.setState(function (s0) { var D = Object.assign({}, s0.D); D[p.id + '|' + v] = F; return { D: D }; }); },
@@ -544,9 +559,10 @@ class Component extends DCLogic {
       viewText: function (p) {
         var a = at(p), r = st.ret[p.id];
         if (a < v) return r && r.by === v ? holderOf(p, a) + ' (' + LV_NAME[a].toLowerCase() + ') đang đánh giá lại theo yêu cầu của bạn: “' + r.why + '” Gửi lại xong, phiếu quay về bạn.' : 'Phiếu chưa đến bạn. Đang ở ' + holderOf(p, a) + ' (' + LV_NAME[a].toLowerCase() + '), hạn ' + DUE[a] + '.';
+        if (W && a === 5) return (v === 4 ? 'Bạn đã gửi lúc ' + st.sent[p.id + '|4'] + '. ' : '') + 'Phiếu đã hoàn thành: cả bốn cấp đã gửi, điểm và nhận xét không sửa được nữa.';
         return (st.sent[p.id + '|' + v] ? 'Bạn đã gửi lúc ' + st.sent[p.id + '|' + v] + '.' : 'Bạn đã gửi ngày ' + signOf(p, v) + '.') + ' Phiếu đang ở ' + (a === 4 ? 'CEO' : holderOf(p, a) + ' (' + LV_NAME[a].toLowerCase() + ')') + '. Muốn sửa thì nhờ cấp trên yêu cầu đánh giá lại.';
       },
-      sendLabel: 'Gửi và sang phiếu tiếp', say: function (m) { self.say(m); },
+      sendLabel: W ? (v === 4 ? 'Gửi, hoàn thành phiếu' : 'Gửi lên ' + (v === 3 ? 'CEO' : LV_NAME[v + 1].toLowerCase())) : 'Gửi và sang phiếu tiếp', say: function (m) { self.say(m); },
       backLabel: function (p) { var u = nextLv(p); return 'Gửi lại cho ' + (u === 4 ? 'CEO' : LV_NAME[u].toLowerCase()); },
       retInfo: function (p) { var r = st.ret[p.id]; if (r) return r.to === v ? { cs: r.cs || [], base: r.base } : null; return back(p, v) ? { cs: ['q'], base: SEED4[p.id + '|' + v] || evSeed(p, v) } : null; },
       open: function (p) { self.setState({ cur: p.id }); var el = document.querySelector('.ob-scroll'); if (el) el.scrollTop = 0; },
@@ -557,7 +573,7 @@ class Component extends DCLogic {
         var rest = list.filter(function (p) { return ids.indexOf(p.id) < 0 && mode(p) === 'edit'; }), up = nextLv(ps[0]);
         var undo = { at: self.state.at, ret: self.state.ret, sent: self.state.sent, cur: ps[0].id };
         self._u = []; self.setState({ at: a, ret: r, sent: s, D: D, cur: rest[0] ? rest[0].id : ps[0].id });
-        self.say('Đã gửi phiếu của ' + ps[0].name + ' lên ' + (up === 4 ? 'CEO' : LV_NAME[up].toLowerCase()) + '.', undo);
+        self.say(up === 5 ? 'Đã gửi. Phiếu của ' + ps[0].name + ' đã hoàn thành.' : 'Đã gửi phiếu của ' + ps[0].name + ' lên ' + (up === 4 ? 'CEO' : LV_NAME[up].toLowerCase()) + '.', undo);
         var el = document.querySelector('.ob-scroll'); if (el) el.scrollTop = 0;
       } };
     var rank = function (p) { var m = mode(p); return m === 'edit' ? (back(p, v) ? 0 : 1) : m === 'wait' ? 2 : 3; };
@@ -569,34 +585,53 @@ class Component extends DCLogic {
     var P = list.filter(function (p) { return p.id === st.cur; })[0] || list[0] || null;
     ctx.cur = P;
     var cnt = { todo: 0, wait: 0, sent: 0 }; ALL.forEach(function (p) { cnt[kind(p)]++; });
-    var f = evForm(ctx), left = +DUE[v].slice(0, 2) - 15, dueC = !cnt.todo ? ['#e8f1fd', '#0052b0'] : left < 0 ? ['#fff1f0', '#9c2a0c'] : left <= 2 ? ['#fff7e0', '#6b4a00'] : ['#e8f1fd', '#0052b0'];
+    var f = evForm(ctx), left = W ? 0 : +DUE[v].slice(0, 2) - 15, dueC = !cnt.todo ? ['#e8f1fd', '#0052b0'] : left < 0 ? ['#fff1f0', '#9c2a0c'] : left <= 2 ? ['#fff7e0', '#6b4a00'] : ['#e8f1fd', '#0052b0'];
+    var WDONE = { t: 'Phiếu hoàn thành', bg: '#e8f7ee', color: '#1d6b3f', tip: '' }, stOf = function (p) { return W && at(p) === 5 ? WDONE : evStat(ctx, p); };
+    if (W && P && at(P) === 5) f.st = WDONE;
+    if (W) dueC = ['#e8f1fd', '#0052b0'];
     f.bn = { on: false }; f.chain = [];
     if (P) {
       var a = at(P), r = st.ret[P.id];
-      if (mode(P) === 'edit' && r && r.to === v) f.bn = { on: true, title: holderOf(P, r.by) + ' (' + LV_NAME[r.by].toLowerCase() + ') yêu cầu đánh giá lại:', text: '“' + r.why + '” ' + (r.cs && r.cs.length ? 'Tiêu chí cần xem lại: ' + crs(P).filter(function (c) { return r.cs.indexOf(c[0]) >= 0; }).map(function (c) { return c[1]; }).join(', ') + '. ' : '') + 'Điểm cũ của bạn được giữ để sửa.', bg: '#fff1f0', bd: '#f3cfc6', color: '#9c2a0c' };
+      if (mode(P) === 'edit' && r && r.to === v) f.bn = { on: true, title: (r.by === 4 ? WME[4].who + ' (CEO)' : holderOf(P, r.by) + ' (' + LV_NAME[r.by].toLowerCase() + ')') + ' yêu cầu đánh giá lại:', text: '“' + r.why + '” ' + (r.cs && r.cs.length ? 'Tiêu chí cần xem lại: ' + crs(P).filter(function (c) { return r.cs.indexOf(c[0]) >= 0; }).map(function (c) { return c[1]; }).join(', ') + '. ' : '') + 'Điểm cũ của bạn được giữ để sửa.', bg: '#fff1f0', bd: '#f3cfc6', color: '#9c2a0c' };
       else if (mode(P) === 'edit' && back(P, v)) f.bn = { on: true, title: holderOf(P, nextLv(P)) + ' (' + LV_NAME[nextLv(P)].toLowerCase() + ') yêu cầu đánh giá lại, lần ' + P.s.charAt(1) + ':', text: '“Chưa có dẫn chứng.” Tiêu chí cần xem lại: Chất lượng công việc. Điểm cũ của bạn được giữ để sửa.', bg: '#fff1f0', bd: '#f3cfc6', color: '#9c2a0c' };
       f.chain = [1, 2, 3, 4].filter(function (l) { return l === 4 || P.ev[l - 1]; }).map(function (l) {
-        var c = a > l ? GRN : a === l ? YEL : GREY, who = l === 4 ? 'CEO' : LV_NAME[l] + ' · ' + (l === v ? 'Bạn' : P.ev[l - 1]);
+        var c = a > l ? GRN : a === l ? YEL : GREY, who = l === 4 ? (v === 4 ? 'CEO · Bạn' : 'CEO') : LV_NAME[l] + ' · ' + (l === v ? 'Bạn' : P.ev[l - 1]);
         return { who: who, note: a > l ? 'Đã gửi' : a === l ? (l === v ? 'Đến lượt bạn · ' + (left < 0 ? 'quá hạn ' + -left + ' ngày' : 'hạn ' + DUE[l]) : 'Đang đánh giá · hạn ' + DUE[l]) : 'Hạn ' + DUE[l], bg: c[0], bd: c[1], color: c[2] };
       });
+    }
+    var wv = { show: false, on: 'false', bd: '#d4d4d8', bg: '#ffffff', color: '#3f3f46', canFill: false, fill: function () {}, steps: [], role: '', res: '', resColor: '#4a4a52', resFw: 400, hasNext: false, next: function () {}, nextLabel: '', done: false,
+      enter: function () { self._u = []; self.setState(initW({ D: st.D, at: st.at, ret: st.ret, sent: st.sent })); } };
+    if (W) {
+      var wa = at(PBY.p1), wr = st.ret.p1, goSeat = function (l) { return function () { self._u = []; self.setState({ w: Object.assign({}, W, { view: l }), cur: 'p1', toast: '', undo: null }); var el = document.querySelector('.ob-scroll'); if (el) el.scrollTop = 0; }; };
+      wv = Object.assign(wv, { show: true, on: 'true', bd: '#006BE6', bg: '#e8f1fd', color: '#0052b0', enter: function () {}, canFill: mode(PBY.p1) === 'edit', role: wName(v), done: wa === 5,
+        fill: function () { self._u = []; self.setState(function (s0) { var D = Object.assign({}, s0.D); D['p1|' + v] = wSample(v); return { D: D }; }); self.say('Đã điền mẫu cho ' + (v === 4 ? 'CEO' : LV_NAME[v].toLowerCase()) + '. Bạn có thể sửa trước khi gửi.'); },
+        steps: [1, 2, 3, 4].map(function (l) {
+          var done = wa > l, cur = wa === l, on = l === v, can = l <= wa, c = on ? ['#e8f1fd', '#006BE6', '#0052b0'] : done ? GRN : cur ? YEL : GREY;
+          return { arrow: l > 1, n: done ? '✓' : l, label: wName(l), sub: done ? 'Đã gửi lúc ' + (st.sent['p1|' + l] || '') : cur ? (wr && wr.to === l ? 'Đang đánh giá lại' : 'Đang đánh giá') : wr && wr.by === l ? 'Chờ cấp dưới đánh giá lại' : 'Chưa đến lượt',
+            on: on ? 'true' : 'false', off: !can, cur: can ? 'pointer' : 'default', bg: c[0], bd: c[1], color: c[2], nbg: done ? '#1d7a46' : on ? '#006BE6' : cur ? '#b7791f' : '#a1a1aa', tip: can ? 'Xem với vai ' + wName(l) : 'Phiếu chưa đến cấp này', go: goSeat(l) };
+        }) });
+      if (wa === 5) { wv.res = 'Phiếu hoàn thành. Khi đủ phiếu của cả công ty, CEO chốt kỳ ở màn hình của CEO.'; wv.resColor = '#1d6b3f'; wv.resFw = 600; }
+      else if (wa !== v) { wv.res = wa > v ? 'Đã gửi lên ' + wName(wa) + '.' : 'Đã yêu cầu ' + wName(wa) + ' đánh giá lại.'; wv.resColor = wa > v ? '#1d6b3f' : '#9c2a0c'; wv.resFw = 600; wv.hasNext = true; wv.nextLabel = 'Tiếp tục với vai ' + (wa === 4 ? 'CEO' : LV_NAME[wa].toLowerCase()); wv.next = goSeat(wa); }
+      else wv.res = 'Nhập điểm rồi bấm Gửi, hoặc bấm “Điền mẫu cho cấp này” ở thanh DEMO.';
     }
     var retP = PBY[st.retP], retTop = retP ? lows(retP)[lows(retP).length - 1] : 0;
     return {
       uName: me.who, uRole: me.role, uInit: me.init,
-      roles: [1, 2, 3].map(function (l) { var on = l === v; return { label: LV_NAME[l], on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e8f1fd' : '#ffffff', color: on ? '#0052b0' : '#3f3f46',
-        go: function () { self._u = []; self.setState(Object.assign(init4(l), { D: self.state.D, at: self.state.at, ret: self.state.ret, sent: self.state.sent })); } }; }),
-      resetDemo: function () { self._u = []; self.setState(init4(self.state.v, self.state.as)); },
-      due: (!cnt.todo ? 'Hôm nay 15/04' : left < 0 ? 'Quá hạn ' + -left + ' ngày' : 'Còn ' + left + ' ngày') + ' · hạn của bạn ' + DUE[v] + '/2027', dueBg: dueC[0], dueColor: dueC[1], prog: 'Đã gửi ' + cnt.sent + '/' + ALL.length + ' phiếu', progPct: Math.round(cnt.sent / ALL.length * 100) + '%',
-      canFilter: v > 1,
+      w: wv,
+      roles: [1, 2, 3].map(function (l) { var on = l === v && !W; return { label: LV_NAME[l], on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e8f1fd' : '#ffffff', color: on ? '#0052b0' : '#3f3f46',
+        go: function () { self._u = []; var k = W ? W.keep : self.state; self.setState(Object.assign(init4(l), { D: k.D || {}, at: k.at || {}, ret: k.ret || {}, sent: k.sent || {} })); } }; }),
+      resetDemo: function () { self._u = []; self.setState(W ? initW(W.keep) : init4(self.state.v, self.state.as)); },
+      due: W ? 'Hạn của ' + (v === 4 ? 'CEO' : LV_NAME[v].toLowerCase()) + ': ' + DUE[v] + '/2027' : (!cnt.todo ? 'Hôm nay 15/04' : left < 0 ? 'Quá hạn ' + -left + ' ngày' : 'Còn ' + left + ' ngày') + ' · hạn của bạn ' + DUE[v] + '/2027', dueBg: dueC[0], dueColor: dueC[1], prog: 'Đã gửi ' + cnt.sent + '/' + ALL.length + ' phiếu', progPct: Math.round(cnt.sent / ALL.length * 100) + '%',
+      canFilter: v > 1 && !W,
       q: st.q, setQ: function (ev) { self.setState({ q: ev.target.value }); }, flt: st.flt, setFlt: function (ev) { self.setState({ flt: ev.target.value }); },
       fltOpts: [['', 'Tất cả phiếu (' + ALL.length + ')'], ['todo', 'Cần đánh giá (' + cnt.todo + ')'], ['wait', 'Chưa đến lượt (' + cnt.wait + ')'], ['sent', 'Đã gửi (' + cnt.sent + ')']].map(function (o) { return { v: o[0], t: o[1] }; }),
       fOn: !!((st.flt && st.flt !== 'todo') || qq || st.dept || st.gap), clearF: function () { self.setState({ flt: 'todo', q: '', dept: '', gap: '' }); }, fCount: list.length + '/' + ALL.length + ' phiếu',
       hasDept: dKeys.length > 1, dept: st.dept, setDept: function (ev) { self.setState({ dept: ev.target.value }); }, deptOpts: [{ v: '', t: 'Tất cả đơn vị' }].concat(dKeys.map(function (k) { return { v: k, t: DEPT[k] + ' (' + ALL.filter(function (p) { return p.dept === k; }).length + ')' }; })),
       gap: st.gap, setGap: function (ev) { self.setState({ gap: ev.target.value }); }, gapOpts: [{ v: '', t: 'Độ lệch: tất cả' }, { v: '1', t: 'Lệch quá 2 điểm (' + ALL.filter(gapP).length + ')' }],
-      list: list.map(function (p) { var on = P && p.id === P.id, s = evStat(ctx, p); return { name: p.name, role: p.role + ' · ' + DEPT[p.dept], st: s, flag: mode(p) !== 'wait' && evHasGap(ctx, p) ? 'Có điểm lệch quá 2' : '', on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : '#ffffff', bar: on ? '#006BE6' : 'transparent', go: function () { ctx.open(p); } }; }),
+      list: list.map(function (p) { var on = P && p.id === P.id, s = stOf(p); return { name: p.name, role: p.role + ' · ' + DEPT[p.dept], st: s, flag: mode(p) !== 'wait' && evHasGap(ctx, p) ? 'Có điểm lệch quá 2' : '', on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : '#ffffff', bar: on ? '#006BE6' : 'transparent', go: function () { ctx.open(p); } }; }),
       listEmpty: !list.length, hasCur: !!P, noCur: !P, emptyText: st.flt === 'todo' && !cnt.todo ? 'Không còn phiếu nào cần bạn đánh giá. Chọn “Tất cả phiếu” để xem lại.' : 'Không có phiếu nào khớp bộ lọc. Bấm Bỏ lọc để xem lại tất cả.',
       f: f, x: evDlg(ctx),
-      seeText: (v > 1 ? 'Cấp dưới không thấy điểm của bạn. ' : '') + 'Cấp trên và CEO thấy điểm của bạn sau khi bạn gửi. HR không xem điểm trong kỳ. Người được đánh giá không thấy phiếu.',
+      seeText: (v > 1 ? 'Cấp dưới không thấy điểm của bạn. ' : '') + (v === 4 ? '' : 'Cấp trên và CEO thấy điểm của bạn sau khi bạn gửi. ') + 'HR không xem điểm trong kỳ. Người được đánh giá không thấy phiếu.',
       dRet: st.dlg === 'ret', retWho: retP && retTop ? retP.ev[retTop - 1] + ' (' + LV_NAME[retTop].toLowerCase() + ')' : '', retName: retP ? retP.name : '',
       retCrits: retP && retTop ? crs(retP).map(function (c, i) { var on = !!st.retC[c[0]]; return { label: c[1], sub: LV_NAME[retTop].toLowerCase() + ' cho ' + dat(retP, retTop).s[i], on: on, toggle: function () { var o = Object.assign({}, self.state.retC); o[c[0]] = !on; self.setState({ retC: o }); } }; }) : [], closeDlg: function () { self.setState({ dlg: '', reasonErr: false }); },
       reason: st.reason, reasonErr: st.reasonErr, reasonBd: st.reasonErr ? '#b4250d' : '#d4d4d8', onReason: function (ev) { self.setState({ reason: ev.target.value, reasonErr: false }); },
