@@ -68,7 +68,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <section class="ob-card" style="overflow: clip">
 <div style="display: flex; align-items: center; gap: 4px; padding: 0 16px 0 8px; border-bottom: 1px solid #E4E4E7">
 <div role="tablist" style="display: flex; gap: 4px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}" style="height: 44px; padding: 0 12px; border: 0; border-bottom: 2px solid {{ t.bd }}; background: transparent; font-family: inherit; font-size: 14px; font-weight: 600; color: {{ t.color }}; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">{{ t.label }}<sc-if value="{{ t.n }}" hint-placeholder-val="{{ true }}"><span class="pill" style="height: 20px; padding: 0 7px; background: {{ t.nBg }}; color: {{ t.nColor }}">{{ t.n }}</span></sc-if></button></sc-for></div>
-<div style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px"><span>Hoàn thành {{ done }}/{{ total }} phiếu</span><div aria-hidden="true" style="width: 140px; height: 6px; border-radius: 3px; background: #E4E4E7; overflow: hidden"><div style="height: 6px; width: {{ donePct }}; background: #1d7a46"></div></div></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px"><span>Đã gửi {{ done }}/{{ total }} phiếu</span><div aria-hidden="true" style="width: 140px; height: 6px; border-radius: 3px; background: #E4E4E7; overflow: hidden"><div style="height: 6px; width: {{ donePct }}; background: #1d7a46"></div></div></div>
 </div>
 
 <sc-if value="{{ isEval }}" hint-placeholder-val="{{ true }}">
@@ -77,7 +77,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <div style="min-width: 0">
 <div class="cap" style="display: flex; justify-content: space-between; gap: 8px; padding: 7px 14px; background: #fafafa; border-bottom: 1px solid #E4E4E7"><span>Theo phân cấp</span><span>Tiến độ từng nhánh lúc đang xem</span></div>
 <div style="max-height: 640px; overflow-y: auto">
-<sc-for list="{{ list }}" as="r" hint-placeholder-count="9"><button type="button" class="row" aria-pressed="{{ r.on }}" onClick="{{ r.go }}" style="width: 100%; padding: 5px 12px 5px {{ r.pad }}; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: center; background: {{ r.bg }}; box-shadow: inset 3px 0 0 {{ r.bar }}; opacity: {{ r.op }}"><b style="font-weight: {{ r.fw }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.name }}</b><span class="pill" style="justify-self: end; height: 20px; padding: 0 8px; background: {{ r.fBg }}; color: {{ r.fColor }}">{{ r.flag }}</span><span style="font-size: 13px; color: #5b5b63; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.role }}</span><span style="justify-self: end; font-size: 12px; white-space: nowrap; color: {{ r.brColor }}">{{ r.br }}</span></button></sc-for>
+<sc-for list="{{ list }}" as="r" hint-placeholder-count="9"><button type="button" class="row" aria-pressed="{{ r.on }}" onClick="{{ r.go }}" style="width: 100%; padding: 5px 12px 5px {{ r.pad }}; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: center; background: {{ r.bg }}; box-shadow: inset 3px 0 0 {{ r.bar }}; opacity: {{ r.op }}"><b title="{{ r.name }}" style="font-weight: {{ r.fw }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.name }}</b><span class="pill" title="{{ r.tip }}" style="justify-self: end; height: 20px; padding: 0 8px; background: {{ r.fBg }}; color: {{ r.fColor }}">{{ r.flag }}</span><span style="font-size: 13px; color: #5b5b63; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.role }}</span><span style="justify-self: end; font-size: 12px; white-space: nowrap; color: {{ r.brColor }}">{{ r.br }}</span></button></sc-for>
 <sc-if value="{{ listEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px 16px; color: #4a4a52; line-height: 20px">{{ emptyText }}</div></sc-if>
 </div>
 </div>
@@ -87,6 +87,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <div style="display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid #E4E4E7">
 <b style="font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: .02em">BIỂU ĐÁNH GIÁ NHÂN SỰ</b><span class="ob-tag" title="{{ f.formTip }}" style="background: #323639; color: #ffffff; font-weight: 700; letter-spacing: .04em">{{ f.lvTag }}</span><span style="font-size: 13px; color: #4a4a52">{{ f.meta }}</span><span class="pill" title="{{ f.st.tip }}" style="background: {{ f.st.bg }}; color: {{ f.st.color }}">{{ f.st.t }}</span>
 <sc-if value="{{ f.canRet }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" onClick="{{ f.askRet }}" style="margin-left: auto">{{ f.retLabel }}</button></sc-if>
+<sc-if value="{{ f.pull.on }}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px 12px; flex-wrap: wrap"><span style="font-size: 13px; line-height: 19px; color: #4a4a52">{{ f.pull.note }}</span><button type="button" class="ob-btn" disabled="{{ f.pull.off }}" onClick="{{ f.pull.go }}">Rút lại để sửa</button></span></sc-if>
 </div>
 <sc-if value="{{ f.bn.on }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 9px 16px; border-bottom: 1px solid {{ f.bn.bd }}; background: {{ f.bn.bg }}; color: {{ f.bn.color }}; line-height: 20px"><b style="font-weight: 600">{{ f.bn.title }}</b> {{ f.bn.text }}</div></sc-if>
 <div style="display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: flex-start; padding: 12px 16px 0">
@@ -180,8 +181,8 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 </main>
 </div>
 
-<sc-if value="{{ dClose }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Chốt kỳ" class="dlg"><b style="font-size: 18px; font-weight: 600">Chốt kỳ tháng 4/2027?</b><span style="line-height: 21px">{{ total }}/{{ total }} phiếu đã hoàn thành. Sau khi chốt, không ai sửa được điểm và không mở lại được kỳ này.</span><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 6px; background: #f3f8ff; border: 1px solid #cfe0f7; font-size: 13px; line-height: 20px"><b style="font-weight: 600">Sau khi chốt, hệ thống tự làm</b><span>Gửi thông báo cho {{ closeTo }} để biết kỳ đã xong. Không gửi toàn công ty.</span><span>Ghi kết quả vào Hồ sơ nhân sự của từng người.</span></div><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doClose }}">Chốt kỳ</button></div></div></div></sc-if>
-<sc-if value="{{ dRet }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Yêu cầu đánh giá lại" class="dlg"><b style="font-size: 18px; font-weight: 600">Yêu cầu {{ c.retWho }} đánh giá lại phiếu {{ c.name }}</b><label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Lý do <span style="color: #b4250d">*</span></span><textarea class="ta" rows="3" value="{{ retWhy }}" onChange="{{ setRet }}" placeholder="Cần bổ sung gì, vì sao" style="border-color: {{ retBd }}"></textarea></label><fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px"><legend style="padding: 0; font-size: 13px; font-weight: 600">Tiêu chí cần xem lại <span style="font-weight: 400; color: #5b5b63">(nên chọn, để người đánh giá biết sửa ở đâu)</span></legend><div style="display: grid; grid-template-columns: 1fr; gap: 3px"><sc-for list="{{ c.retCrits }}" as="k" hint-placeholder-count="6"><label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 19px; cursor: pointer"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.toggle }}" style="width: 16px; height: 16px; margin: 2px 0 0; flex: none"><span>{{ k.label }} <span style="color: #5b5b63">· {{ k.sub }}</span></span></label></sc-for></div></fieldset><sc-if value="{{ retErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập lý do để người đánh giá biết cần sửa gì.</span></sc-if><span style="font-size: 13px; line-height: 19px; color: #4a4a52">Điểm cũ được giữ để sửa. Phiếu quay lại bạn khi người đó gửi lại.</span><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doRet }}">Gửi yêu cầu</button></div></div></div></sc-if>
+<sc-if value="{{ dClose }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Chốt kỳ" class="dlg"><b style="font-size: 18px; font-weight: 600">Chốt kỳ tháng 4/2027?</b><span style="line-height: 21px">Đã gửi đủ {{ total }}/{{ total }} phiếu. Sau khi chốt, không ai sửa được điểm và không mở lại được kỳ này.</span><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 6px; background: #f3f8ff; border: 1px solid #cfe0f7; font-size: 13px; line-height: 20px"><b style="font-weight: 600">Sau khi chốt, hệ thống tự làm</b><span>Gửi thông báo cho {{ closeTo }} để biết kỳ đã xong. Không gửi toàn công ty.</span><span>Ghi kết quả vào Hồ sơ nhân sự của từng người.</span></div><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doClose }}">Chốt kỳ</button></div></div></div></sc-if>
+<sc-if value="{{ dRet }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Yêu cầu đánh giá lại" class="dlg"><b style="font-size: 18px; font-weight: 600">Yêu cầu {{ c.retWho }} đánh giá lại phiếu {{ c.name }}</b><label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Lý do <span style="color: #b4250d">*</span></span><textarea class="ta" rows="3" value="{{ retWhy }}" onChange="{{ setRet }}" placeholder="Cần bổ sung gì, vì sao" style="border-color: {{ retBd }}"></textarea></label><fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px"><legend style="padding: 0; font-size: 13px; font-weight: 600">Tiêu chí cần xem lại <span style="font-weight: 400; color: #5b5b63">(nên chọn, để người đánh giá biết sửa ở đâu)</span></legend><div style="display: grid; grid-template-columns: 1fr; gap: 3px"><sc-for list="{{ c.retCrits }}" as="k" hint-placeholder-count="6"><label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 19px; cursor: pointer"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.toggle }}" style="width: 16px; height: 16px; margin: 2px 0 0; flex: none"><span>{{ k.label }} <span style="color: #5b5b63">· {{ k.sub }}</span></span></label></sc-for></div></fieldset><sc-if value="{{ retErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập lý do để người đánh giá biết cần sửa gì.</span></sc-if><span style="font-size: 13px; line-height: 19px; color: #4a4a52"><b style="font-weight: 600; color: #323639">Hạn đánh giá lại: {{ retDue }}</b> (2 ngày kể từ hôm nay). Điểm cũ được giữ để sửa. Phiếu quay lại bạn khi người đó gửi lại.</span><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doRet }}">Gửi yêu cầu</button></div></div></div></sc-if>
 <sc-if value="{{ x.on }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Gửi phiếu" class="dlg">
 <b style="font-size: 18px; font-weight: 600">{{ x.title }}</b>
 <sc-if value="{{ x.names }}" hint-placeholder-val="{{ false }}"><span style="line-height: 21px">{{ x.names }}</span></sc-if>
@@ -377,6 +378,17 @@ var NOTEFIX = {
   p1: { 2: { q: 'Đồng ý với cấp 1; sửa lỗi sau phản hồi khách rất nhanh.', k: 'Nắm chắc module Báo giá, tự xử lý được lỗi khó.' } }
 };
 function seedNote(p, l, i) { var f = NOTEFIX[p.id] && NOTEFIX[p.id][l] && NOTEFIX[p.id][l][crs(p)[i][0]]; return f || noteOf(crs(p)[i][0], scoresOf(p, l)[i]); }
+// days are counted inside April and May 2027; a form sent back gets its own deadline, 2 days after the request
+function evDn(d) { return (+d.slice(3, 5) - 4) * 30 + +d.slice(0, 2); }
+function evDs(n) { return n > 30 ? two(n - 30) + '/05' : two(n) + '/04'; }
+function evRedoDue(on) { return evDs(evDn(on) + 2); }
+function evLeft(n) { return n < 0 ? ', quá hạn ' + -n + ' ngày' : n === 0 ? ', hết hạn hôm nay' : ', còn ' + n + ' ngày'; }
+// forms that had been sent back before the day on screen: the level that asked, the day, the reason
+var REDO = { p7: { by: 3, on: '15/04', why: 'Chưa có dẫn chứng.' }, k1: { by: 3, on: '14/04', why: 'Chưa có dẫn chứng.' } };
+// sent forms that the next level has not opened yet on 15/04: the sender can still take these back
+var UNSEEN = { p5: 1, p9: 1, p3: 1, c5: 1 };
+// a reason only goes up with a score other than 3
+function evClean(F) { return Object.assign({}, F, { n: F.n.map(function (t, i) { return F.s[i] == null || F.s[i] === 3 ? '' : t; }) }); }
 function evBlank(p) { var CR = crs(p); return { s: CR.map(function () { return null; }), n: CR.map(function () { return ''; }), gen: '' }; }
 function evSeed(p, l) { var CR = crs(p); return { s: scoresOf(p, l).slice(), n: CR.map(function (c, i) { return seedNote(p, l, i); }), gen: genOf(p, l) }; }
 function evClock() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return z(d.getHours()) + ':' + z(d.getMinutes()); }
@@ -406,7 +418,7 @@ function evGaps(ctx, p) { var F = ctx.get(p); return crs(p).filter(function (c, 
 function evHasGap(ctx, p) { return crs(p).some(function (c, i) { var a = evVals(ctx, p, i); return a.length > 1 && Math.max.apply(null, a) - Math.min.apply(null, a) > 2; }); }
 function evStat(ctx, p) {
   var m = ctx.mode(p);
-  if (m === 'wait') return { t: ctx.waitText(p), bg: '#F1F3F6', color: '#4a4a52', tip: '' };
+  if (m === 'wait') { var w = ctx.waitText(p); return typeof w === 'string' ? { t: w, bg: '#F1F3F6', color: '#4a4a52', tip: '' } : w; }
   if (m === 'view') return { t: 'Đã gửi', bg: '#e8f7ee', color: '#1d6b3f', tip: '' };
   var k = evLack(ctx.get(p));
   if (ctx.back(p)) return { t: 'Cần đánh giá lại', bg: '#fff1f0', color: '#9c2a0c', tip: k.ok ? '' : evLackText(k) };
@@ -443,7 +455,7 @@ function evDlg(ctx) {
   if (!d) return { on: false, title: '', names: '', warns: [], hasWarn: false, note: '', ok: function () {}, cancel: function () {}, okLabel: '' };
   var ps = ctx.all.filter(function (p) { return d.ids.indexOf(p.id) >= 0; });
   return { on: true, title: 'Gửi phiếu của ' + ps[0].name + '?', names: '',
-    warns: d.warns, hasWarn: d.warns.length > 0, note: 'Gửi rồi thì không sửa được' + (ctx.final ? '.' : ', trừ khi cấp trên yêu cầu đánh giá lại.'), okLabel: d.warns.length ? 'Vẫn gửi' : 'Gửi',
+    warns: d.warns, hasWarn: d.warns.length > 0, note: 'Gửi rồi, bạn còn rút lại để sửa được cho đến khi ' + (ctx.final ? 'chốt kỳ.' : 'cấp trên mở phiếu.'), okLabel: d.warns.length ? 'Vẫn gửi' : 'Gửi',
     ok: function () { self.setState({ edlg: null }); ctx.onSent(ps); }, cancel: function () { self.setState({ edlg: null }); } };
 }
 // DEMO helper "Điền mẫu cho phiếu này": sample entries for the viewer's own column of one form; lower levels are only read
@@ -499,9 +511,10 @@ function evCols(ctx, p) {
 }
 function evForm(ctx) {
   var p = ctx.cur, self = ctx.self;
-  if (!p) return { on: false, groups: [], heads: [], tots: [], signs: [], gens: [], info: [], hist: [], work: [], wHeads: [], chain: [], bn: { on: false }, st: {} };
+  if (!p) return { on: false, groups: [], heads: [], tots: [], signs: [], gens: [], info: [], hist: [], work: [], wHeads: [], chain: [], bn: { on: false }, pull: { on: false }, st: {} };
   var m = ctx.mode(p), ed = m === 'edit', F = ctx.get(p), L = ctx.lows(p), C = evCols(ctx, p), k = evLack(F), top = L[L.length - 1], idx = 0, NC = F.s.length;
   var ri = ed && ctx.retInfo ? ctx.retInfo(p) : null, asked = ri && ri.cs ? ri.cs : [], same = ed ? evSame(ctx, p) : [], open = !!self.state.more;
+  var pl = !ed && ctx.pull ? ctx.pull(p) : null;
   var rowId = function (i) { var x = ctx.get(p).s[i]; return 's-' + i + '-' + (x == null ? 3 : x); };
   var goRow = function (i) { evFocus(i < 0 ? rowId(0) : i >= NC ? 'gen' : rowId(i)); };
   var blank = function (bg) { return { bg: bg, t: '', ro: true, ed: false, opts: [], tip: '', color: '#323639' }; };
@@ -528,7 +541,7 @@ function evForm(ctx) {
           if (ed) { b.ed = true; b.ro = false; b.opts = opts; b.key = key; } else b.t = m === 'wait' || x == null ? '' : x;
           return b;
         }),
-        notes: L.map(function (l) { return { who: LV_NAME[l], t: ctx.ln(p, l, i) }; }).filter(function (n) { return n.t; }),
+        notes: L.filter(function (l) { return ctx.ls(p, l)[i] !== 3; }).map(function (l) { return { who: LV_NAME[l], t: ctx.ln(p, l, i) }; }).filter(function (n) { return n.t; }),
         mineNote: !ed && m !== 'wait' && x !== 3 ? F.n[i] || '' : '',
         need: need, noteId: 'w-' + i, note: F.n[i] || '', noteBd: bad ? '#b4250d' : '#d4d4d8', notePh: 'Lý do cho điểm ' + x + (bad ? ' (bắt buộc)' : ''), noteTip: 'Nêu việc cụ thể, thời điểm, kết quả', noteLabel: 'Lý do cho điểm ' + x + ' ở ' + c[1],
         noteRows: nt.length > 84 ? 3 : nt.length > 40 ? 2 : 1,
@@ -542,7 +555,7 @@ function evForm(ctx) {
     cols: 'minmax(190px, 1.2fr) 46px ' + C.map(function (c) { return c.k === 'mine' && ed ? '178px' : '62px'; }).join(' ') + ' minmax(0, 1.5fr)',
     heads: C.map(function (c) { var none = c.k === 'none', mine = c.k === 'mine'; return { n: c.l, gc: (c.l + 2) + ' / ' + (c.l + 3), who: none ? 'Không có cấp này' : mine ? 'Bạn' : shortName(c.who), tip: none ? '' : LV_NAME[c.l] + (c.l < 4 ? ': ' + c.who : ''), bg: c.off ? '#d3d7de' : mine ? '#d6e6fb' : '#e9eef6', color: c.off ? '#4a4a52' : '#323639', fw: none ? 400 : 600 }; }),
     groups: groups, ed: ed, view: !ed,
-    tots: C.map(function (c) { return c.off ? { t: '', bg: EV_OFF } : { bg: 'transparent', t: c.k === 'low' ? fmt(totalOf(formOf(p), ctx.ls(p, c.l))) : c.k === 'pend' || m === 'wait' ? '' : k.a ? (NC - k.a) + '/' + NC : fmt(totalOf(formOf(p), F.s)) }; }),
+    tots: C.map(function (c) { return c.off ? { t: '', bg: EV_OFF } : { bg: 'transparent', t: c.k === 'low' ? fmt(totalOf(formOf(p), ctx.ls(p, c.l))) : c.k === 'pend' || m === 'wait' ? '' : k.a ? 'Đã nhập ' + (NC - k.a) + '/' + NC + ' mục' : fmt(totalOf(formOf(p), F.s)) }; }),
     totNote: ed && k.a ? 'Có đủ ' + NC + ' điểm mới tính tổng (theo hệ số, thang 1–5)' : 'Theo hệ số, thang 1–5',
     signs: C.map(function (c) {
       if (c.off) return { a: '', b: '', bg: EV_OFF, tip: '' };
@@ -556,12 +569,14 @@ function evForm(ctx) {
     hint: k.ok ? (same.length ? 'Đủ mục, nhưng chưa sửa gì ở ' + same.join(', ') + '.' : k.all3 ? 'Đủ rồi. Lưu ý: cả ' + NC + ' tiêu chí đều 3 điểm.' : hasGap ? 'Đủ rồi. Lưu ý: có điểm lệch quá 2 so với cấp dưới.' : 'Đã đủ, có thể gửi.') : evLackText(k), hintColor: k.ok ? (same.length || k.all3 || hasGap ? '#6b4a00' : '#1d6b3f') : '#9a3412',
     goMissing: function () { var i = F.s.indexOf(null), j = F.s.findIndex(function (x, n) { return x != null && x !== 3 && !(F.n[n] || '').trim(); }); evFocus(i >= 0 && (j < 0 || i < j) ? 's-' + i + '-3' : j >= 0 ? 'w-' + j : 'gen'); },
     saved: F.saved ? 'Tự lưu lúc ' + F.saved : 'Tự lưu khi bạn nhập', notReady: !k.ok, send: function () { evAskSend(ctx, [p]); }, sendLabel: ctx.back(p) && ctx.backLabel ? ctx.backLabel(p) : ctx.sendLabel,
+    pull: pl ? { on: true, off: !pl.ok, note: pl.note, go: pl.go } : { on: false, off: true, note: '', go: function () {} },
     hist: histOf(p, ctx.me), work: workOf(p), wHeads: WORKHEADS, open: open, moreLabel: open ? 'Thu gọn ▴' : 'Mở rộng ▾', toggleMore: function () { self.setState({ more: !self.state.more }); } };
 }
 var SCALE = ['', 'Không đạt', 'Cần cải thiện', 'Đạt yêu cầu', 'Tốt', 'Xuất sắc'];
-var LATE6 = { k1: { at: 2, s: 'r2', why: LOAN + ' (cấp 2) đang đánh giá lại lần 2, quá hạn 19 ngày' }, k8: { at: 3, s: 'l', why: HUYNH + ' (cấp 3) chưa gửi, quá hạn 12 ngày' } };
+// forms still below the CEO on 06/05: the level holding them
+var LATE6 = { k1: { at: 2 }, k8: { at: 3 } };
 var WAIT6 = { p1: 1, p5: 1 };
-function init6(day) { day = day || 'd15'; return { day: day, tab: 'eval', lf: '', dept: '', q: '', gap: '', cur: day === 'd15' ? 'p8' : 'p1', f: {}, sent: {}, up: false, dlg: '', ret: {}, retWhy: '', retErr: false, retC: {}, undo: '', closed: false, toast: '', more: true, edlg: null }; }
+function init6(day) { day = day || 'd15'; return { day: day, tab: 'eval', lf: '', dept: '', q: '', gap: '', cur: day === 'd15' ? 'p8' : 'p1', f: {}, sent: {}, pull: {}, up: false, dlg: '', ret: {}, retWhy: '', retErr: false, retC: {}, undo: '', closed: false, toast: '', more: true, edlg: null }; }
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = init6(); this._u = []; }
   say(msg, undo) { var self = this; this.setState({ toast: msg, undo: undo || '' }); if (this._t) clearTimeout(this._t); this._t = setTimeout(function () { self.setState({ toast: '', undo: '' }); }, undo ? 9000 : 3200); }
@@ -574,6 +589,7 @@ class Component extends DCLogic {
     var stOf = function (p) {
       if (st.sent[p.id]) return 'done';
       if (st.ret[p.id]) return 'low';
+      if (st.pull[p.id]) return 'wait';
       if (!late) return p.at === 4 ? 'wait' : 'low';
       if (WAIT6[p.id]) return 'wait';
       if (LATE6[p.id]) return st.up ? 'wait' : 'low';
@@ -581,9 +597,14 @@ class Component extends DCLogic {
     };
     var lowLv = function (p) { var top = [3, 2, 1].filter(function (x) { return p.ev[x - 1]; })[0]; return [1, 2, 3].filter(function (l) { return p.ev[l - 1] && !(st.ret[p.id] && l === top) && (late ? !LATE6[p.id] || st.up || l < LATE6[p.id].at : l < p.at); }); };
     // where an unfinished form is now, and why
+    // days over a deadline are counted to the day on screen; a form sent back has its own deadline, 2 days after the request
+    var TODAY = late ? 36 : 15;
     var atOf = function (p) {
-      if (st.ret[p.id]) { var l = [3, 2, 1].filter(function (x) { return p.ev[x - 1]; })[0]; return { at: l, why: p.ev[l - 1] + ' (cấp ' + l + ') đang đánh giá lại theo yêu cầu của bạn' }; }
-      return late ? LATE6[p.id] : { at: p.at };
+      var mine = !!st.ret[p.id], a = mine ? [3, 2, 1].filter(function (x) { return p.ev[x - 1]; })[0] : late ? LATE6[p.id].at : p.at;
+      var d = REDO[p.id], redo = !mine && !!d && /^r/.test(p.s) && a === p.at, hold = !mine && !late && p.s === 'p';
+      var due = mine ? evDs(TODAY + 2) : redo ? evRedoDue(d.on) : DUE[a], days = hold ? 0 : TODAY - evDn(due), who = holderOf(p, a) + ' (cấp ' + a + ')', lt = days > 0 ? ', quá hạn ' + days + ' ngày' : '';
+      var why = mine ? who + ' đang đánh giá lại theo yêu cầu của bạn, hạn đánh giá lại ' + due : hold ? 'Tạm dừng · chờ CFO duyệt đổi người đánh giá' : redo ? who + ' đang đánh giá lại lần ' + p.s.charAt(1) + ', hạn đánh giá lại ' + due + lt : who + ' chưa gửi, hạn ' + due + lt;
+      return { at: a, mine: mine, redo: mine || redo, hold: hold, due: due, days: days, who: who, why: why };
     };
     var gapOf = function (p) { var L = lowLv(p).map(function (l) { return scoresOf(p, l); }), m = 0; critOf(formOf(p)).forEach(function (c, i) { var v = L.map(function (a) { return a[i]; }); if (v.length > 1) m = Math.max(m, Math.max.apply(null, v) - Math.min.apply(null, v)); }); return m; };
     var inD = function (p) { return !st.dept || p.dept === st.dept; };
@@ -604,14 +625,6 @@ class Component extends DCLogic {
     var queue = TREE.map(function (t) { return t.p; }).filter(hit);
     var rows = TREE.filter(function (t) { return branch(t.p).some(hit); });
     var P = rows.map(function (t) { return t.p; }).filter(function (p) { return p.id === st.cur; })[0] || queue[0] || null;
-    var FLAG = { wait: ['Chờ bạn', '#e8f1fd', '#0052b0'], done: ['Đã xong', '#e8f7ee', '#1d6b3f'], far: ['Chờ bạn · lệch quá 2', '#fff7e0', '#6b4a00'] };
-    var list = rows.map(function (t) {
-      var p = t.p, on = P && p.id === P.id, s = stOf(p), fl = FLAG[s === 'wait' && gapOf(p) > 2 ? 'far' : s] || ['Ở ' + LV_NAME[atOf(p).at].toLowerCase(), '#F1F3F6', '#4a4a52'], B = branch(p), up = B.filter(function (x) { return stOf(x) !== 'low'; }).length;
-      return { name: p.name, role: (p.role === 'CEO' ? 'CEO ' + DEPT[p.dept] : p.role + ' · ' + DEPT[p.dept]), on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : t.d ? '#ffffff' : '#fafafa', bar: on ? '#006BE6' : 'transparent', pad: (12 + t.d * 16) + 'px', fw: t.d < 2 ? 600 : 500, op: hit(p) ? 1 : 0.6,
-        flag: fl[0], fBg: fl[1], fColor: fl[2],
-        br: B.length > 1 ? 'Đã gửi lên CEO ' + up + '/' + B.length + ' phiếu' : '', brColor: up === B.length ? '#1d6b3f' : '#4a4a52',
-        go: function () { self.setState({ cur: p.id }); } };
-    });
     var top6 = P ? lowLv(P)[lowLv(P).length - 1] : 0, c = { retWho: top6 ? P.ev[top6 - 1] + ' (cấp ' + top6 + ')' : '', name: P ? P.name : '',
       retCrits: top6 ? crs(P).map(function (cr, i) { var on = !!st.retC[cr[0]]; return { label: cr[1], sub: 'cấp ' + top6 + ' cho ' + scoresOf(P, top6)[i], on: on, toggle: function () { var o = Object.assign({}, self.state.retC); o[cr[0]] = !on; self.setState({ retC: o }); } }; }) : [] };
     var toF = function (p) { return st.sent[p.id] || (stOf(p) === 'done' ? evSeed(p, 4) : st.f[p.id] || evBlank(p)); };
@@ -620,16 +633,41 @@ class Component extends DCLogic {
       mode: function (p) { var s = stOf(p); return s === 'low' ? 'wait' : s === 'done' || st.closed ? 'view' : 'edit'; },
       get: toF, put: function (p, F) { self.setState(function (s0) { var o = Object.assign({}, s0.f); o[p.id] = F; return { f: o }; }); },
       back: function () { return false; },
-      waitText: function (p) { return 'Đang ở ' + LV_NAME[atOf(p).at].toLowerCase(); },
-      viewText: function (p) { var s = stOf(p); return s === 'low' && st.ret[p.id] ? atOf(p).why + '. Lý do: ' + st.ret[p.id] + ' Gửi lại xong, phiếu quay về bạn.' : s === 'low' ? 'Phiếu chưa đến bạn. ' + (late ? LATE6[p.id].why + '.' : 'Đang ở ' + holderOf(p, p.at) + ' (' + LV_NAME[p.at].toLowerCase() + ').') : st.closed ? 'Kỳ đã chốt, phiếu đã khóa.' : 'Phiếu đã hoàn thành. Điểm của bạn là điểm chốt của kỳ.'; },
+      waitText: function (p) { var q = atOf(p), red = q.days > 0 && !q.mine; return q.hold ? 'Tạm dừng' : { t: (q.redo ? 'Cấp ' + q.at + ' đang đánh giá lại' : 'Đang ở cấp ' + q.at) + (red ? ' · quá hạn ' + q.days + ' ngày' : ''), bg: red ? '#fff1f0' : '#F1F3F6', color: red ? '#9c2a0c' : '#4a4a52', tip: '' }; },
+      viewText: function (p) {
+        var q = stOf(p) === 'low' ? atOf(p) : null;
+        if (q && q.mine) return q.who + ' đang đánh giá lại theo yêu cầu của bạn. Lý do: ' + st.ret[p.id] + ' Hạn đánh giá lại ' + q.due + '. Gửi lại xong, phiếu quay về bạn.';
+        if (q) return 'Phiếu chưa đến bạn. ' + (q.hold ? 'Đang tạm dừng ở ' + q.who + ', chờ CFO duyệt đổi người đánh giá.' : q.why + '.');
+        return st.closed ? 'Kỳ đã chốt, phiếu đã khóa.' : 'Bạn đã gửi. Điểm của bạn là điểm chốt của kỳ.';
+      },
+      // the last level can take a sent form back until the cycle is closed
+      pull: function (p) {
+        if (stOf(p) !== 'done' || st.closed) return null;
+        return { ok: true, note: 'Rút lại được cho đến khi chốt kỳ.', go: function () {
+          var s0 = self.state, S = Object.assign({}, s0.sent), Fm = Object.assign({}, s0.f), Pl = Object.assign({}, s0.pull);
+          Fm[p.id] = s0.sent[p.id] || evSeed(p, 4); delete S[p.id]; Pl[p.id] = 1;
+          self._u = []; self.setState({ sent: S, f: Fm, pull: Pl, cur: p.id, undo: '' }); self.say('Đã rút lại phiếu của ' + p.name + '. Sửa xong thì gửi lại.');
+        } };
+      },
       sendLabel: 'Gửi và sang phiếu tiếp', say: function (m) { self.say(m); },
-      open: function (p) { self.setState({ cur: p.id }); },
+      open: function (p) { self.setState({ cur: p.id }); var el = document.querySelector('.ob-scroll'); if (el) el.scrollTop = 0; },
       askRet: function (p) { self.setState({ dlg: 'ret', retWhy: '', retErr: false, retC: {}, cur: p.id }); },
       onSent: function (ps) {
-        var o = Object.assign({}, self.state.sent), ids = ps.map(function (p) { return p.id; }); ps.forEach(function (p) { o[p.id] = toF(p); });
+        var o = Object.assign({}, self.state.sent), ids = ps.map(function (p) { return p.id; }); ps.forEach(function (p) { o[p.id] = evClean(toF(p)); });
         var i = queue.indexOf(ps[0]), nx = queue.slice(i + 1).concat(queue.slice(0, Math.max(i, 0))).filter(function (p) { return ids.indexOf(p.id) < 0 && stOf(p) === 'wait'; })[0];
         self._u = []; self.setState({ sent: o, cur: nx ? nx.id : ps[0].id }); self.say('Đã gửi phiếu của ' + ps[0].name + '.', ids);
+        var el = document.querySelector('.ob-scroll'); if (el) el.scrollTop = 0;
       } };
+    // B: the forms below this person (their own form is not counted); q: the level holding a form that has not reached the CEO
+    var list = rows.map(function (t) {
+      var p = t.p, on = P && p.id === P.id, s = stOf(p), es = evStat(ctx, p), q = s === 'low' ? atOf(p) : null, B = branch(p).slice(1), up = B.filter(function (x) { return stOf(x) !== 'low'; }).length;
+      var far = s === 'wait' && !st.closed && gapOf(p) > 2, red = !!q && !q.hold && !q.mine && q.days > 0;
+      var fl = !q ? es.t + (far && B.length ? ' · lệch quá 2' : '') : q.hold ? 'Tạm dừng' : q.redo ? 'Cấp ' + q.at + ' đánh giá lại' : 'Ở cấp ' + q.at + (red ? ' · quá hạn ' + q.days + ' ngày' : '');
+      return { name: p.name, role: (p.role === 'CEO' ? 'CEO ' + DEPT[p.dept] : p.role + ' · ' + DEPT[p.dept]), on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : t.d ? '#ffffff' : '#fafafa', bar: on ? '#006BE6' : 'transparent', pad: (12 + t.d * 16) + 'px', fw: t.d < 2 ? 600 : 500, op: hit(p) ? 1 : 0.6,
+        flag: fl, fBg: q && q.hold ? '#F1F3F6' : es.bg, fColor: q && q.hold ? '#4a4a52' : es.color, tip: es.tip,
+        br: B.length ? 'Đã gửi lên CEO ' + up + '/' + B.length + ' phiếu' : red && q.redo ? 'Quá hạn ' + q.days + ' ngày' : far ? 'Có điểm lệch quá 2' : '', brColor: B.length ? (up === B.length ? '#1d6b3f' : '#4a4a52') : red && q.redo ? '#9c2a0c' : '#6b4a00',
+        go: function () { ctx.open(p); } };
+    });
     var f = evForm(ctx); f.bn = { on: false }; f.chain = [];
     var lefts = ALL.filter(function (p) { return stOf(p) !== 'done'; }).sort(function (a, b) { var r = function (p) { return stOf(p) === 'wait' ? 1 : (late || p.s === 'l') ? 0 : 2; }; return r(a) - r(b); });
     var full = nDone === N;
@@ -645,19 +683,18 @@ class Component extends DCLogic {
       tabs: [['eval', 'Phiếu đánh giá', nWait ? nWait + ' chờ bạn' : ''], ['close', 'Chốt kỳ', late ? (nDone === N ? 'đủ phiếu' : (N - nDone) + ' chưa xong') : '']].map(function (t) { var on = st.tab === t[0]; return { label: t[1], n: st.closed ? '' : t[2], on: on ? 'true' : 'false', bd: on ? '#006BE6' : 'transparent', color: on ? '#0052b0' : '#4a4a52', nBg: '#fdeee0', nColor: '#9a3412', go: function () { self.setState({ tab: t[0] }); } }; }),
       isEval: st.tab === 'eval', isClose: st.tab === 'close',
       q: st.q, setQ: function (ev) { self.setState({ q: ev.target.value }); }, gap: st.gap, setGap: function (ev) { self.setState({ gap: ev.target.value }); }, gapOpts: [{ v: '', t: 'Độ lệch: tất cả' }, { v: '1', t: 'Lệch quá 2 điểm' }], fOn: !!(st.lf || st.dept || qq || st.gap), fCount: 'Đang hiện ' + queue.length + '/' + N + ' phiếu', clearF: function () { self.setState({ lf: '', dept: '', q: '', gap: '' }); },
-      lf: st.lf, setLf: function (ev) { self.setState({ lf: ev.target.value }); }, lfOpts: [{ v: '', t: 'Tất cả phiếu (' + (cnt.wait + cnt.low + cnt.done) + ')' }, { v: 'wait', t: 'Chờ bạn (' + cnt.wait + ')' }, { v: 'low', t: 'Chưa đến lượt (' + cnt.low + ')' }, { v: 'done', t: 'Đã hoàn thành (' + cnt.done + ')' }],
+      lf: st.lf, setLf: function (ev) { self.setState({ lf: ev.target.value }); }, lfOpts: [{ v: '', t: 'Tất cả phiếu (' + (cnt.wait + cnt.low + cnt.done) + ')' }, { v: 'wait', t: 'Cần đánh giá (' + cnt.wait + ')' }, { v: 'low', t: 'Chưa đến lượt (' + cnt.low + ')' }, { v: 'done', t: 'Đã gửi (' + cnt.done + ')' }],
       dept: st.dept, setDept: function (ev) { self.setState({ dept: ev.target.value }); }, deptOpts: [{ v: '', t: 'Tất cả đơn vị' }].concat(Object.keys(DEPT).map(function (k) { return { v: k, t: DEPT[k] + ' (' + ALL.filter(function (p) { return p.dept === k && inL(p); }).length + ')' }; })),
       list: list, listEmpty: !list.length, hasCur: !!P, noCur: !P, c: c, f: f, x: evDlg(ctx),
-            emptyText: nAll && (st.dept || qq || st.gap) ? 'Không có phiếu nào khớp bộ lọc. Bấm Bỏ lọc để xem lại tất cả.' : st.lf === 'wait' ? (full ? 'Đã xong ' + N + ' phiếu. Sang tab Chốt kỳ để khóa kết quả.' : 'Không có phiếu nào đang chờ bạn ở đây.') : 'Không có phiếu nào.',
+            emptyText: nAll && (st.dept || qq || st.gap) ? 'Không có phiếu nào khớp bộ lọc. Bấm Bỏ lọc để xem lại tất cả.' : st.lf === 'wait' ? (full ? 'Đã gửi đủ ' + N + ' phiếu. Sang tab Chốt kỳ để khóa kết quả.' : 'Không có phiếu nào đang chờ bạn ở đây.') : 'Không có phiếu nào.',
       leftTitle: full ? 'Đã đủ ' + N + ' phiếu' : 'Còn ' + lefts.length + ' phiếu chưa xong', more: '',
       // one line per person holding forms, so the whole cycle fits on the tab
       lefts: (function () {
         var G = [];
         lefts.forEach(function (p) {
-          var w = stOf(p) === 'wait', q = w ? null : atOf(p), L = q ? q.at : p.at, pend = p.s === 'p', od1 = !late && p.at === 1 && !pend, od = !w && (late || od1), hold = !w && !late && pend;
-          var why = w ? 'Chờ bạn đánh giá' : st.ret[p.id] ? q.why : late ? q.why : hold ? 'Tạm dừng · chờ CFO duyệt đổi người đánh giá' : holderOf(p, p.at) + ' (' + LV_NAME[p.at].toLowerCase() + ') chưa gửi' + (od1 ? ', quá hạn 5 ngày' : ', hạn ' + DUE[p.at]);
+          var w = stOf(p) === 'wait', q = w ? null : atOf(p), L = q ? q.at : 4, why = w ? 'Chờ bạn đánh giá' : q.why;
           var k = w ? 'mine' : L + '|' + why, g = G.filter(function (x) { return x.k === k; })[0];
-          if (!g) { g = { k: k, w: w, L: L, why: why, hold: hold, red: od && !st.ret[p.id], ps: [] }; G.push(g); }
+          if (!g) { g = { k: k, w: w, L: L, why: why, hold: !w && q.hold, red: !w && q.days > 0 && !q.mine, ps: [] }; G.push(g); }
           g.ps.push(p);
         });
         var rk = function (g) { return g.w ? 0 : g.red ? 1 : 2; };
@@ -670,8 +707,9 @@ class Component extends DCLogic {
       })(),
       cantClose: !full || st.closed, closeLabel: st.closed ? 'Đã chốt' : full ? 'Chốt kỳ…' : 'Còn ' + (N - nDone) + ' phiếu chưa xong', askClose: setDlg('close'), dClose: st.dlg === 'close', closeDlg: setDlg(''),
       doClose: function () { self.setState({ closed: true, dlg: '' }); self.say('Đã chốt kỳ. Hệ thống đã báo cho CFO và CTO.'); },
+      retDue: evDs(TODAY + 2),
       dRet: st.dlg === 'ret', retWhy: st.retWhy, retErr: st.retErr, retBd: st.retErr ? '#b4250d' : '#d4d4d8', setRet: function (ev) { self.setState({ retWhy: ev.target.value, retErr: false }); },
-      doRet: function () { var t = self.state.retWhy.trim(); if (!t) { self.setState({ retErr: true }); return; } var o = Object.assign({}, self.state.ret); var cs = crs(P).filter(function (cr) { return self.state.retC[cr[0]]; }).map(function (cr) { return cr[1]; }); o[P.id] = (/[.!?]$/.test(t) ? t : t + '.') + (cs.length ? ' Tiêu chí cần xem lại: ' + cs.join(', ') + '.' : ''); self.setState({ ret: o, dlg: '' }); self.say('Đã gửi yêu cầu đến ' + c.retWho + '.'); },
+      doRet: function () { var t = self.state.retWhy.trim(); if (!t) { self.setState({ retErr: true }); return; } var o = Object.assign({}, self.state.ret); var cs = crs(P).filter(function (cr) { return self.state.retC[cr[0]]; }).map(function (cr) { return cr[1]; }); o[P.id] = (/[.!?]$/.test(t) ? t : t + '.') + (cs.length ? ' Tiêu chí cần xem lại: ' + cs.join(', ') + '.' : ''); self.setState({ ret: o, dlg: '' }); self.say('Đã gửi yêu cầu đến ' + c.retWho + '. Hạn đánh giá lại ' + evDs(TODAY + 2) + '.'); },
       canUndo: !!st.undo, undo: function () { var ids = [].concat(self.state.undo), id = ids[0], o = Object.assign({}, self.state.sent); ids.forEach(function (k) { delete o[k]; }); self.setState({ sent: o, undo: '', toast: '', tab: 'eval', lf: '', dept: '', q: '', gap: '', cur: id }); },
       noFill: !P || ctx.mode(P) !== 'edit', fillOp: P && ctx.mode(P) === 'edit' ? 1 : 0.45, fillCur: P && ctx.mode(P) === 'edit' ? 'pointer' : 'not-allowed', fillTip: P && ctx.mode(P) === 'edit' ? 'Điền điểm, lý do và nhận xét chung mẫu vào cột của bạn' : 'Phiếu đang chọn không ở lượt của bạn', fill: function () { evFill(ctx, P); },
       toast: st.toast

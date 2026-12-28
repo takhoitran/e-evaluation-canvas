@@ -392,7 +392,7 @@ var TABS = [
   { k: 'list', label: 'Danh sách của tôi', title: 'Danh sách của tôi', desc: 'Thấy sai thì báo, dùng được suốt kỳ.' },
   { k: 'todo', label: 'Cần đánh giá', title: 'Cần đánh giá', desc: 'Phiếu đã đến lượt bạn.' },
   { k: 'wait', label: 'Chưa đến lượt', title: 'Chưa đến lượt', desc: 'Phiếu đến khi cấp dưới gửi xong.' },
-  { k: 'done', label: 'Đã gửi', title: 'Đã gửi', desc: 'Xem lại được, không sửa.' }
+  { k: 'done', label: 'Đã gửi', title: 'Đã gửi', desc: 'Xem lại được. Rút lại để sửa được khi cấp trên chưa mở phiếu.' }
 ];
 var NOF = { q: '', dept: '', grp1: '', pts: '' };
 function initState(day, role) {
@@ -444,7 +444,7 @@ class Component extends DCLogic {
       var on = st.tab === t.k, n, sub, subColor = '#5b5b63';
       if (t.k === 'list') { n = all.length; sub = nRep ? 'Đã báo ' + repParts.join(', ') : (day === 'd1' ? 'Kiểm tra danh sách, báo nếu sai' : L > 1 ? 'Xem được điểm cấp dưới đã gửi' : 'Thấy sai thì báo'); subColor = nRep ? '#9a3412' : (day === 'd1' ? '#0052b0' : '#5b5b63'); }
       else { n = cnt[t.k]; var late = t.k === 'wait' ? all.filter(function (id) { return !flagged(id) && ST[day](id).red; }).length : 0, back = all.filter(function (id) { return !flagged(id) && ST[day](id).back; }).length;
-        sub = t.k === 'todo' ? (back ? back + ' phiếu cần đánh giá lại' : leftText(day, L)) : t.k === 'wait' ? (late ? late + ' phiếu cấp dưới quá hạn' : 'chờ cấp dưới gửi') : 'xem lại được, không sửa';
+        sub = t.k === 'todo' ? (back ? back + ' phiếu cần đánh giá lại' : leftText(day, L)) : t.k === 'wait' ? (late ? late + ' phiếu cấp dưới quá hạn' : 'chờ cấp dưới gửi') : 'xem lại được; rút lại khi cấp trên chưa mở';
         if (t.k === 'todo' && n && (back || LEFT[day][L] < 3)) subColor = '#b4410d'; if (late) subColor = '#b4250d'; }
       return { label: t.label, n: n, sub: sub, subColor: subColor, on: on ? 'true' : 'false', bd: on ? '2px solid #006BE6' : '1px solid #E4E4E7', bg: on ? '#f8fbff' : '#ffffff',
         go: function () { self.setState({ tab: t.k }); } };
