@@ -299,8 +299,9 @@ function scoresOf(p, lv) {
     return Math.max(p.code ? 3 : 2, Math.min(5, b + (lv === 4 ? 0 : t === 0 ? 1 : t === 1 ? -1 : 0)));
   });
 }
-function totalOf(form, arr) { var s = 0, w = 0; critOf(form).forEach(function (c, i) { if (arr[i] != null) { s += c[2] * arr[i]; w += c[2]; } }); return w ? s / w : null; }
-function fmt(x) { return x == null ? '–' : x.toFixed(2).replace('.', ','); }
+// total = sum of score x weight (weights of each form add up to 20, so the top is 100)
+function totalOf(form, arr) { var s = 0, n = 0; critOf(form).forEach(function (c, i) { if (arr[i] != null) { s += c[2] * arr[i]; n++; } }); return n ? s : null; }
+function fmt(x) { return x == null ? '–' : String(Math.round(x)); }
 function noteOf(cid, v) { return v === 3 || v == null ? '' : NOTE[cid][v > 3 ? 1 : 0]; }
 function initials(n) { if (n.indexOf('(') > 0) return n.charAt(0) + (n.match(/\d/) || [n.split('(')[1].charAt(0)])[0]; var a = n.split(' '); return (a[a.length - 2] || a[0]).charAt(0) + a[a.length - 1].charAt(0); }
 function two(n) { return (n < 10 ? '0' : '') + n; }

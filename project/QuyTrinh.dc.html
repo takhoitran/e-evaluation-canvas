@@ -219,7 +219,7 @@ var STEPS = [
   "notes": [
    "Một người kiêm hai cấp chỉ đánh giá một lần",
    "HR bỏ sót thì người đánh giá vẫn báo được khi kiểm tra danh sách ở bước 3",
-   "Người làm đủ 4 tháng tính đến cuối giai đoạn đánh giá thì vào kỳ, kể cả đang thử việc",
+   "Người vào công ty đủ 3 tháng tính đến cuối giai đoạn đánh giá thì vào kỳ; thời gian thử việc cũng được tính",
    "Mỗi năm hai kỳ: tháng 4 và tháng 10"
   ],
   "why": "Xếp sai người đánh giá thì cả nhóm bị ảnh hưởng. Không có hạn cho từng cấp thì một cấp chậm sẽ kéo cả kỳ chậm theo.",
@@ -349,19 +349,22 @@ var STEPS = [
   "issue": "Quá hạn vẫn đánh giá được, nhưng cấp trên sẽ được báo.",
   "notes": [
    "3 là đạt yêu cầu",
+   "Gửi phiếu phải nhập mã xác thực cấp 2",
    "Ba mẫu phiếu theo cấp bậc người được đánh giá: lãnh đạo đơn vị, quản lý nhóm, nhân viên"
   ],
   "why": "Cấp 1 làm việc hằng ngày với nhân viên nên nắm rõ nhất. Điểm và nhận xét của cấp 1 là căn cứ cho các cấp trên.",
   "sys": [
    "Hiện phiếu theo mẫu của công ty: mỗi người một phiếu, bốn cột điểm cho cấp 1, cấp 2, cấp 3 và CEO; ai chỉ điền cột của người đó.",
    "Kèm điểm kỳ trước và số liệu từng tháng: tỷ lệ đi làm, số lần bổ sung chấm công, giờ làm thêm.",
-   "Tự lưu nháp, tự tính điểm và nhắc chỗ còn thiếu trước khi gửi.",
+   "Tự lưu nháp và nhắc chỗ còn thiếu trước khi gửi.",
+   "Tự tính tổng điểm = điểm × hệ số của từng tiêu chí, tối đa 100.",
+   "Mỗi lần gửi phiếu, hỏi mã xác thực cấp 2 của người gửi; đúng mã mới gửi.",
    "Ghi lại tên và ngày gửi của từng cấp, thay cho chữ ký."
   ],
   "pplLabel": "CẤP 1 LÀM",
   "ppl": [
    "Cho điểm 1–5 ở cột của mình cho từng tiêu chí. Khác 3 thì ghi lý do.",
-   "Viết nhận xét chung rồi bấm Gửi."
+   "Viết nhận xét chung rồi bấm Gửi và nhập mã xác thực cấp 2."
   ],
   "after": [
    "Phiếu chuyển lên cấp tiếp theo, cấp đó nhận thông báo. Không có cấp 2 thì lên thẳng cấp 3.",
@@ -389,11 +392,12 @@ var STEPS = [
   "why": "Mỗi cấp có góc nhìn khác nhau. So với điểm của cấp dưới sẽ biết hai bên đang khác nhau ở đâu.",
   "sys": [
    "Hiện điểm của cấp dưới ở các cột bên cạnh, trên cùng một phiếu; bấm vào ô điểm để xem lý do.",
-   "Nhắc khi hai cấp lệch nhau quá 2 điểm (E6)."
+   "Nhắc khi hai cấp lệch nhau quá 2 điểm (E6).",
+   "Mỗi lần gửi phiếu, hỏi mã xác thực cấp 2 của người gửi."
   ],
   "pplLabel": "CẤP 2, CẤP 3 LÀM",
   "ppl": [
-   "Cho điểm, viết nhận xét rồi gửi lên cấp tiếp theo.",
+   "Cho điểm, viết nhận xét rồi gửi lên cấp tiếp theo; khi gửi nhập mã xác thực cấp 2.",
    "Thấy cấp dưới cho điểm mà chưa có dẫn chứng rõ: bấm Yêu cầu đánh giá lại (E2)."
   ],
   "after": [
@@ -450,17 +454,18 @@ var STEPS = [
   "notes": [
    "CEO viết nhận xét chung ở mọi phiếu"
   ],
-  "why": "CEO có khoảng 33 phiếu mỗi kỳ. Danh sách xếp theo cây phân cấp và có tiến độ từng đơn vị, nên CEO biết phiếu nào đã lên đến mình và nên xem phiếu nào trước.",
+  "why": "CEO có khoảng 33 phiếu mỗi kỳ. Danh sách xếp theo cây phân cấp, thu gọn theo từng lãnh đạo và có tiến độ từng nhánh, nên CEO không phải nhìn cả 33 dòng một lúc mà vẫn biết phiếu nào đã lên đến mình.",
   "sys": [
-   "Xếp danh sách theo cây phân cấp: lãnh đạo đơn vị ở ngoài, người trực thuộc thụt vào trong.",
-   "Cho biết mỗi đơn vị đã gửi lên CEO bao nhiêu phiếu trên tổng số.",
-   "Hiện điểm của ba cấp dưới ở các cột bên cạnh, tô vàng chỗ lệch quá 2 điểm."
+   "Xếp danh sách theo cây phân cấp, mở ra chỉ thấy các lãnh đạo cấp cao nhất; bấm tên ai thì sổ xuống những người dưới quyền người đó.",
+   "Cho biết mỗi nhánh đã gửi lên CEO bao nhiêu phiếu và còn bao nhiêu phiếu chờ CEO.",
+   "Hiện điểm của ba cấp dưới ở các cột bên cạnh, tô vàng chỗ lệch quá 2 điểm.",
+   "Mỗi lần gửi phiếu, hỏi mã xác thực cấp 2 của CEO."
   ],
   "pplLabel": "CEO LÀM",
   "ppl": [
-   "Chọn phiếu trong cây; phiếu lệch nhiều được đánh dấu.",
+   "Mở nhánh rồi chọn phiếu trong cây; phiếu lệch nhiều được đánh dấu.",
    "Cho điểm ở cột của mình. Khác 3 thì ghi lý do.",
-   "Viết nhận xét chung rồi gửi.",
+   "Viết nhận xét chung rồi gửi, nhập mã xác thực cấp 2.",
    "Thấy cấp dưới cho điểm mà chưa có dẫn chứng rõ: yêu cầu đánh giá lại (E2)."
   ],
   "after": [
@@ -542,15 +547,17 @@ var STEPS = [
   "tm": "10–20 phút",
   "time": "10–20 phút",
   "title": "CEO chốt kỳ",
-  "what": "CEO khóa kết quả của kỳ. Sau đó không ai sửa được điểm, và hệ thống báo cho CFO, CTO biết kỳ đã xong.",
+  "what": "CEO xem lại bảng tổng hợp điểm của toàn bộ nhân sự trong kỳ rồi khóa kết quả. Sau đó không ai sửa được điểm, và hệ thống báo cho CFO, CTO biết kỳ đã xong.",
   "example": "",
   "issue": "Người đã làm đủ kỳ thì vẫn được đánh giá dù nghỉ việc trong đợt đánh giá.",
   "notes": [
    "Chỉ CEO chốt",
+   "Xem bảng tổng hợp trước khi chốt",
    "Thông báo chốt kỳ chỉ gửi CFO và CTO, không gửi toàn công ty"
   ],
   "why": "Kết quả đã chốt là căn cứ để Ban lãnh đạo định hướng và xét tăng lương, nên không được thay đổi nữa.",
   "sys": [
+   "Lập bảng tổng hợp: mỗi người một dòng, có thông tin nhân sự, tổng điểm của cấp 1, cấp 2, cấp 3, CEO và tổng điểm kỳ trước. Bảng chỉ để xem, không xếp hạng.",
    "Liệt kê phiếu chưa xong, đang chờ ai và quá hạn bao lâu.",
    "Chưa đủ phiếu thì chưa cho chốt.",
    "Khi chốt: gửi thông báo cho CFO và CTO."
@@ -559,7 +566,8 @@ var STEPS = [
   "ppl": [
    "Phiếu còn ở cấp dưới: trao đổi với người đang giữ phiếu; cần thêm thời gian thì CFO nới hạn (E5).",
    "Phiếu đang chờ CEO: đánh giá nốt.",
-   "Đủ tất cả phiếu thì bấm Chốt kỳ."
+   "Đủ phiếu thì xem lại bảng tổng hợp. Thấy điểm cần sửa: bấm dòng đó để mở phiếu, rút lại để sửa điểm của mình hoặc yêu cầu cấp dưới đánh giá lại (E2).",
+   "Xem xong thì bấm Chốt kỳ."
   ],
   "after": [
    "Kết quả được khóa và lưu vào Hồ sơ nhân sự của từng người.",
@@ -567,6 +575,7 @@ var STEPS = [
    "Các quản lý trao đổi kết quả với người của mình (bước 10)."
   ],
   "see": [
+   "Trong kỳ chỉ CEO thấy bảng tổng hợp.",
    "Sau khi chốt, Trưởng phòng HR xem được điểm mọi cấp của mọi người trong Hồ sơ nhân sự."
   ],
   "scr": "mh6"

@@ -98,7 +98,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <sc-if value="{{ isApr }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="padding: 12px 16px; font-size: 13px; line-height: 20px"><b style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Điểm đánh giá kỳ trước</b>
 <div style="display: grid; grid-template-columns: {{ fx.hCols }}; gap: 6px; padding: 4px 0; color: #4a4a52"><span></span><sc-for list="{{ fx.hHeads }}" as="c" hint-placeholder-count="4"><span style="text-align: center">{{ c.t }}</span></sc-for></div>
 <sc-for list="{{ fx.hist }}" as="r" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: {{ fx.hCols }}; gap: 6px; padding: 5px 0; border-top: 1px solid #F0F0F2; align-items: center"><span>{{ r.t }}</span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><span style="text-align: center; min-height: 20px; border-radius: 4px; background: {{ c.bg }}">{{ c.v }}</span></sc-for></div></sc-for>
-<span style="display: block; padding-top: 6px; border-top: 1px solid #F0F0F2; color: #5b5b63">Tổng điểm theo hệ số của từng cấp, thang 1–5.</span></section></sc-if>
+<span style="display: block; padding-top: 6px; border-top: 1px solid #F0F0F2; color: #5b5b63">Tổng điểm của từng cấp = điểm × hệ số, tối đa 100.</span></section></sc-if>
 <section class="ob-card" style="padding: 12px 16px; font-size: 13px; line-height: 20px"><div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 14px; font-weight: 600">Thông tin nhân sự khác · theo từng tháng trong kỳ</b><button type="button" class="lk" aria-expanded="{{ workOpen }}" onClick="{{ toggleWork }}" style="margin: 0 0 0 auto">{{ workBtn }}</button></div>
 <sc-if value="{{ workOn }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 6px">
 <div style="display: grid; grid-template-columns: {{ fx.wCols }}; gap: 6px; padding: 4px 0; color: #4a4a52"><span></span><sc-for list="{{ fx.wHeads }}" as="c" hint-placeholder-count="7"><span style="text-align: right; font-weight: {{ c.fw }}">{{ c.t }}</span></sc-for></div>
@@ -227,13 +227,14 @@ function scoresOf(p, lv) {
     return Math.max(p.code ? 3 : 2, Math.min(5, b + (lv === 4 ? 0 : t === 0 ? 1 : t === 1 ? -1 : 0)));
   });
 }
-function totalOf(form, arr) { var s = 0, w = 0; critOf(form).forEach(function (c, i) { if (arr[i] != null) { s += c[2] * arr[i]; w += c[2]; } }); return w ? s / w : null; }
-function fmt(x) { return x == null ? '–' : x.toFixed(2).replace('.', ','); }
+// total = sum of score x weight (weights of each form add up to 20, so the top is 100)
+function totalOf(form, arr) { var s = 0, n = 0; critOf(form).forEach(function (c, i) { if (arr[i] != null) { s += c[2] * arr[i]; n++; } }); return n ? s : null; }
+function fmt(x) { return x == null ? '–' : String(Math.round(x)); }
 function noteOf(cid, v) { return v === 3 || v == null ? '' : NOTE[cid][v > 3 ? 1 : 0]; }
 function initials(n) { if (n.indexOf('(') > 0) return n.charAt(0) + (n.match(/\d/) || [n.split('(')[1].charAt(0)])[0]; var a = n.split(' '); return (a[a.length - 2] || a[0]).charAt(0) + a[a.length - 1].charAt(0); }
 // ---- sections of the sample form around the criteria table ----
 // people whose first cycle is 4/2027 joined after the 10/2026 cycle's cut-off
-var FIRST = { p4: '08/2026', p11: '08/2026', q1: '10/2026', q3: '10/2026', k8: '10/2026', x1: '06/2026', x2: '09/2026' };
+var FIRST = { p4: '08/2026', p11: '08/2026', q1: '10/2026', q3: '10/2026', k8: '10/2026', x1: '08/2026', x2: '09/2026' };
 var CYC = ['4/2026', '10/2026', '4/2027'];
 function two(n) { return (n < 10 ? '0' : '') + n; }
 // illustrative start date: the month in FIRST when there is one, otherwise spread by staff code
@@ -330,7 +331,7 @@ class Component extends DCLogic {
     base.fx.info = infoOf(p);
     if (st.role === 'hr2') return block('Bạn không được xem điểm đánh giá', 'Chỉ Trưởng phòng HR xem được điểm, và chỉ sau khi kỳ đã chốt.');
     if (running) return block('Kỳ 10/2027 đang đánh giá, chưa chốt', 'Hồ sơ chỉ hiện kết quả sau khi CEO chốt kỳ. Trong lúc đánh giá, điểm chỉ hiện trên phiếu của từng người đánh giá.');
-    if (!apr && first) return block('Người này chưa tham gia kỳ 10/2026', 'Vào công ty từ ' + FIRST[p.id] + ', chưa đủ 4 tháng tính đến cuối giai đoạn đánh giá của kỳ đó.');
+    if (!apr && first) return block('Người này chưa tham gia kỳ 10/2026', 'Vào công ty từ ' + FIRST[p.id] + ', chưa đủ 3 tháng tính đến cuối giai đoạn đánh giá của kỳ đó.');
     // columns 1-4 of the company form: levels 1, 2, 3 and the CEO. A viewer never sees a level above their own
     var top = R.who ? p.ev.indexOf(R.who) + 1 : 4, ev = evAt(p, cyc);
     var seed = function (l) { return apr ? l : l === 4 ? 0 : 'prev' + l * 7; };
@@ -360,7 +361,7 @@ class Component extends DCLogic {
         notes: seen.map(function (x) { return { who: x.l === 4 ? 'CEO' : LV_NAME[x.l] + ' · ' + x.who, v: x.sc[n], t: (apr ? seedNote(p, x.l, n) : noteOf(c[0], x.sc[n])) || 'không ghi lý do.' }; }), cells: line(function (a) { return a[n]; }, str) }; }) }; });
     base.tots = line(function (a) { return totalOf(form, a); }, fmt);
     base.signs = COL.map(function (c) { return { v: !c.see ? '' : apr ? 'gửi ' + signOf(p, c.l) : 'gửi 10/2026', bg: c.see ? 'transparent' : GREYC }; }).concat(prev ? [{ v: '', bg: 'transparent' }] : []);
-    base.tableNote = 'Cột 1, 2, 3, 4 là điểm của cấp 1, cấp 2, cấp 3 và CEO. Ô xám: người này không có cấp đó' + (top < 4 ? ', hoặc là cấp cao hơn bạn nên không hiển thị.' : '.') + ' Dòng "Người đánh giá kí tên" ghi ngày gửi phiếu thay cho chữ ký.';
+    base.tableNote = 'Cột 1, 2, 3, 4 là điểm của cấp 1, cấp 2, cấp 3 và CEO. Ô xám: người này không có cấp đó' + (top < 4 ? ', hoặc là cấp cao hơn bạn nên không hiển thị.' : '.') + ' Dòng "Người đánh giá kí tên" ghi ngày gửi phiếu thay cho chữ ký. Tổng điểm = điểm × hệ số, tối đa 100.';
     base.gens = seen.map(function (x) { return { who: (x.l === 4 ? 'CEO' : x.who + ' · ' + LV_NAME[x.l].toLowerCase()) + (apr ? ' · gửi ' + signOf(p, x.l) : ''), t: gen(x.l) }; });
     // totals of the two cycles before 4/2027, same four columns
     var evOld = evAt(p, 'o');
