@@ -162,7 +162,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <div class="fc" style="border-right: 0"></div>
 <div style="min-width: 0; display: grid; grid-template-columns: {{ f.cols }}"><b class="fc" style="justify-content: flex-start; font-weight: 600">Người đánh giá kí tên</b><span class="fc"></span><sc-for list="{{ f.signs }}" as="l" hint-placeholder-count="4"><span class="fc" style="flex-direction: column; gap: 0; padding: 3px 2px; font-size: 12px; line-height: 16px; text-align: center; background: {{ l.bg }}"><b style="font-weight: 600">{{ l.a }}</b><span style="color: #4a4a52">{{ l.b }}</span></span></sc-for></div>
 </div>
-<span class="fc" style="justify-content: flex-start; font-size: 13px; color: #4a4a52">Hệ thống ghi tên và ngày gửi sau khi người gửi nhập mã xác thực cấp 2, thay cho chữ ký.</span>
+<span class="fc" style="justify-content: flex-start; font-size: 13px; color: #4a4a52">Hệ thống ghi tên và ngày gửi sau khi người gửi xác thực hai lớp, thay cho chữ ký.</span>
 </div>
 </div>
 <div style="margin-top: 14px; border-left: 1px solid #c9ccd3; border-top: 1px solid #c9ccd3">
@@ -217,9 +217,16 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <b style="font-size: 18px; font-weight: 600">{{ x.title }}</b>
 <sc-if value="{{ x.names }}" hint-placeholder-val="{{ false }}"><span style="line-height: 21px">{{ x.names }}</span></sc-if>
 <sc-if value="{{ x.hasWarn }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 6px; background: #fff7e0; border: 1px solid #f0dfb0; color: #6b4a00; font-size: 13px; line-height: 19px"><b style="font-weight: 600">Xem lại trước khi gửi</b><sc-for list="{{ x.warns }}" as="w" hint-placeholder-count="1"><span>{{ w.t }}</span></sc-for></div></sc-if>
-<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Nhập mã xác thực cấp 2 để gửi phiếu <span style="color: #b4250d">*</span></span><input id="otp" class="in" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" value="{{ x.code }}" onChange="{{ x.onCode }}" onKeyDown="{{ x.codeKey }}" placeholder="6 chữ số" aria-label="Mã xác thực cấp 2, 6 chữ số" style="width: 160px; height: 36px; font-size: 16px; letter-spacing: .2em; border-color: {{ x.codeBd }}"><sc-if value="{{ x.err }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Mã xác thực gồm đúng 6 chữ số.</span></sc-if><span style="font-size: 12px; line-height: 17px; color: #5b5b63">Mã lấy từ ứng dụng xác thực của bạn, giống khi duyệt chi ở Quỹ tiền mặt.</span></label>
 <span style="line-height: 20px; color: #4a4a52">{{ x.note }}</span>
-<div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ x.cancel }}">Hủy</button><button type="button" class="ob-btn pri" onClick="{{ x.ok }}">{{ x.okLabel }}</button></div>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ x.cancel }}">Hủy</button><button type="button" id="sendOk" class="ob-btn pri" onClick="{{ x.ok }}">{{ x.okLabel }}</button></div>
+</div></div></sc-if>
+<sc-if value="{{ su.on }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Xác minh danh tính" class="dlg" onKeyDown="{{ su.key }}" style="width: 440px">
+<b style="font-size: 18px; font-weight: 600">Xác minh danh tính</b>
+<div style="display: flex; align-items: flex-start; gap: 12px"><span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #e8f1fd; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 18px; box-sizing: border-box; border: 2px solid #006BE6; border-bottom-width: 4px; border-radius: 3px"></span></span><span style="font-size: 14px; line-height: 21px; color: #4a4a52">{{ su.desc }}</span></div>
+<input id="sucode" class="in" type="text" inputmode="{{ su.im }}" autocomplete="one-time-code" value="{{ su.code }}" onChange="{{ su.onCode }}" placeholder="{{ su.ph }}" aria-label="{{ su.aria }}" style="width: 100%; height: 48px; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: {{ su.fs }}; letter-spacing: {{ su.ls }}; border-color: {{ su.bd }}">
+<sc-if value="{{ su.hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">{{ su.err }}</span></sc-if>
+<span style="font-size: 13px; line-height: 20px; color: #4a4a52">{{ su.swapQ }} <button type="button" class="lk" onClick="{{ su.swap }}" style="min-height: 24px; font-weight: 600">{{ su.swapLabel }}</button></span>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ su.cancel }}">Hủy</button><button type="button" class="ob-btn pri" onClick="{{ su.ok }}">Xác minh</button></div>
 </div></div></sc-if>
 <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div role="status" class="toast" style="bottom: 72px">{{ toast }}<sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ undo }}" style="margin-left: 14px; border: 0; background: transparent; color: #9cc7ff; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px">Hoàn tác</button></sc-if></div></sc-if>
 </div>
@@ -479,24 +486,47 @@ function evWarns(ctx, ps) {
 function evAskSend(ctx, ps) {
   ps = ps.filter(function (p) { return ctx.mode(p) === 'edit' && evLack(ctx.get(p)).ok; });
   if (!ps.length) return;
-  // every send asks for the sender's second-factor code; the warnings, when there are any, sit in the same box
-  ctx.self.setState({ edlg: { ids: ps.map(function (p) { return p.id; }), warns: evWarns(ctx, ps), code: '', err: false } }); evFocus('otp');
+  // step 1: the confirm box (with the warnings, when there are any); step 2: the second-factor box (evSu)
+  ctx.self.setState({ edlg: { ids: ps.map(function (p) { return p.id; }), warns: evWarns(ctx, ps) } }); evFocus('sendOk');
 }
 function evDlg(ctx) {
   var d = ctx.self.state.edlg, self = ctx.self;
-  if (!d) return { on: false, title: '', names: '', warns: [], hasWarn: false, note: '', ok: function () {}, cancel: function () {}, okLabel: '', code: '', err: false, codeBd: '#d4d4d8', onCode: function () {}, codeKey: function () {}, dlgKey: function () {} };
+  if (!d) return { on: false, title: '', names: '', warns: [], hasWarn: false, note: '', ok: function () {}, cancel: function () {}, okLabel: '', dlgKey: function () {} };
   var ps = ctx.all.filter(function (p) { return d.ids.indexOf(p.id) >= 0; });
   var cancel = function () { self.setState({ edlg: null }); };
-  // the mockup takes any six digits
-  var ok = function () { var dd = self.state.edlg; if (!dd) return; if (!/^\d{6}$/.test(dd.code || '')) { self.setState({ edlg: Object.assign({}, dd, { err: true }) }); evFocus('otp'); return; } self.setState({ edlg: null }); ctx.onSent(ps); };
+  // confirming never sends: it opens the second-factor box, and only a verified code sends
+  var ok = function () { var dd = self.state.edlg; if (!dd) return; self.setState({ edlg: null, su: { what: 'send', ids: dd.ids, code: '', rec: false, err: '' } }); evFocus('sucode'); };
   return { on: true, title: 'Gửi phiếu của ' + ps[0].name + '?', names: '',
     warns: d.warns, hasWarn: d.warns.length > 0, note: 'Gửi rồi, bạn còn rút lại để sửa được cho đến khi ' + (ctx.final ? 'chốt kỳ.' : 'cấp trên mở phiếu.'), okLabel: 'Xác nhận gửi',
-    code: d.code || '', err: !!d.err, codeBd: d.err ? '#b4250d' : '#d4d4d8',
-    onCode: function (ev) { self.setState({ edlg: Object.assign({}, d, { code: String(ev.target.value).replace(/\D/g, '').slice(0, 6), err: false }) }); },
-    codeKey: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ok(); } },
     dlgKey: function (ev) { if (ev.key === 'Escape') cancel(); },
     ok: ok, cancel: cancel };
 }
+// "Xác minh danh tính": the second-factor box asked before a form is sent or the period is closed, as O-Bee asks before approving in Quỹ tiền mặt.
+// state.su = { what: 'send' | 'close', ids, code, rec (recovery code instead of the 6 digits), err }; done(su) runs once, after the code. The mockup takes any six digits.
+function evSu(self, done) {
+  var s = self.state.su;
+  if (!s) return { on: false, desc: '', code: '', ph: '', aria: '', im: 'numeric', fs: '22px', ls: '.4em', bd: '#d4d4d8', err: '', hasErr: false, swapQ: '', swapLabel: '', onCode: function () {}, key: function () {}, ok: function () {}, cancel: function () {}, swap: function () {} };
+  var act = s.what === 'close' ? 'chốt kỳ đánh giá' : 'gửi phiếu đánh giá';
+  var cancel = function () { self.setState({ su: null }); };
+  var finish = function () { var cur = self.state.su; if (!cur) return; self.setState({ su: null }); done(cur); };
+  var fail = function (t) { self.setState({ su: Object.assign({}, self.state.su, { err: t }) }); evFocus('sucode'); };
+  var ok = function () {
+    var cur = self.state.su; if (!cur) return; var c = String(cur.code || '').trim();
+    if (cur.rec) { if (!c) fail('Nhập một mã khôi phục.'); else finish(); }
+    else if (!/^\d{6}$/.test(c)) fail('Nhập mã 6 số trong ứng dụng xác thực.'); else finish();
+  };
+  return { on: true, rec: !!s.rec,
+    desc: s.rec ? 'Nhập một mã khôi phục chưa dùng để ' + act + '. Mã sẽ hết hiệu lực sau khi dùng.' : 'Nhập mã 6 số trong ứng dụng xác thực để ' + act + '.',
+    code: s.code || '', ph: s.rec ? 'xxxxx-xxxxx' : '000000', aria: s.rec ? 'Mã khôi phục' : 'Mã 6 số trong ứng dụng xác thực', im: s.rec ? 'text' : 'numeric',
+    fs: s.rec ? '16px' : '22px', ls: s.rec ? '0' : '.4em', bd: s.err ? '#b4250d' : '#d4d4d8', err: s.err || '', hasErr: !!s.err,
+    swapQ: s.rec ? 'Đã có ứng dụng?' : 'Không mở được ứng dụng?', swapLabel: s.rec ? 'Dùng mã 6 số' : 'Dùng mã khôi phục',
+    // the sixth digit verifies at once, typed or pasted
+    onCode: function (ev) { var cur = self.state.su; if (!cur) return; var t = String(ev.target.value); if (!cur.rec) t = t.replace(/\D/g, '').slice(0, 6); self.setState({ su: Object.assign({}, cur, { code: t, err: '' }) }); if (!cur.rec && t.length === 6) finish(); },
+    key: function (ev) { if (ev.key === 'Escape') cancel(); else if (ev.key === 'Enter') { if (ev.preventDefault) ev.preventDefault(); ok(); } },
+    swap: function () { var cur = self.state.su; if (!cur) return; self.setState({ su: Object.assign({}, cur, { rec: !cur.rec, code: '', err: '' }) }); evFocus('sucode'); },
+    ok: ok, cancel: cancel };
+}
+
 // DEMO helper "Điền mẫu cho phiếu này": sample entries for the viewer's own column of one form; lower levels are only read
 var NOTE2 = {
   d: ['Việc gấp vẫn phải hỏi lại mới quyết.', 'Tự quyết được việc trong phạm vi nhóm, ít phải hỏi lại.'],
@@ -854,7 +884,7 @@ class Component extends DCLogic {
       q: st.q, setQ: function (ev) { self.setState({ q: ev.target.value }); }, gap: st.gap, setGap: function (ev) { self.setState({ gap: ev.target.value }); }, gapOpts: [{ v: '', t: 'Độ lệch: tất cả' }, { v: '1', t: 'Lệch quá 2 điểm' }], fOn: !!(st.lf || st.dept || qq || st.gap), fCount: 'Đang hiện ' + queue.length + '/' + N + ' phiếu', clearF: function () { self.setState({ lf: '', dept: '', q: '', gap: '' }); },
       lf: st.lf, setLf: function (ev) { self.setState({ lf: ev.target.value }); }, lfOpts: [{ v: '', t: 'Tất cả phiếu (' + (cnt.wait + cnt.low + cnt.done) + ')' }, { v: 'wait', t: 'Cần đánh giá (' + cnt.wait + ')' }, { v: 'low', t: 'Chưa đến lượt (' + cnt.low + ')' }, { v: 'done', t: 'Đã gửi (' + cnt.done + ')' }],
       dept: st.dept, setDept: function (ev) { self.setState({ dept: ev.target.value }); }, deptOpts: [{ v: '', t: 'Tất cả đơn vị' }].concat(Object.keys(DEPT).map(function (k) { return { v: k, t: DEPT[k] + ' (' + ALL.filter(function (p) { return p.dept === k && inL(p); }).length + ')' }; })),
-      list: list, listEmpty: !list.length, hasCur: !!P, noCur: !P, c: c, f: f, x: evDlg(ctx),
+      list: list, listEmpty: !list.length, hasCur: !!P, noCur: !P, c: c, f: f, x: evDlg(ctx), su: evSu(self, function (u) { if (u.what === 'close') { self.setState({ closed: true, sg: false, dlg: '' }); self.say('Đã chốt kỳ. Hệ thống đã báo cho CFO và CTO.'); } else ctx.onSent(ctx.all.filter(function (p) { return u.ids.indexOf(p.id) >= 0; })); }),
             emptyText: nAll && (st.dept || qq || st.gap) ? 'Không có phiếu nào khớp bộ lọc. Bấm Bỏ lọc để xem lại tất cả.' : st.lf === 'wait' ? (full ? 'Đã gửi đủ ' + N + ' phiếu. Sang tab Chốt kỳ để xem lại bảng tổng hợp rồi khóa kết quả.' : 'Không có phiếu nào đang chờ bạn ở đây.') : 'Không có phiếu nào.',
       leftTitle: 'Còn ' + lefts.length + ' phiếu chưa xong', hasLefts: !full && !st.closed, leftSum: nWait + ' phiếu chờ bạn đánh giá · ' + (lefts.length - nWait) + ' phiếu còn ở cấp dưới', loOpen: !!st.lo, loOn: st.lo ? 'true' : 'false', loLabel: st.lo ? 'Ẩn danh sách ▴' : 'Xem phiếu đang ở đâu ▾', loTog: function () { self.setState({ lo: !self.state.lo }); },
       // one line per person holding forms, so the whole cycle fits on the tab
@@ -875,7 +905,7 @@ class Component extends DCLogic {
         });
       })(),
       cantClose: !full || st.closed, closeLabel: st.closed ? 'Đã chốt' : full ? 'Chốt kỳ…' : 'Còn ' + (N - nDone) + ' phiếu chưa xong', askClose: function () { self.setState({ dlg: 'close' }); evFocus('dcloseBack'); }, dClose: st.dlg === 'close', closeDlg: setDlg(''),
-      doClose: function () { self.setState({ closed: true, sg: false, dlg: '' }); self.say('Đã chốt kỳ. Hệ thống đã báo cho CFO và CTO.'); },
+      doClose: function () { if (self.state.dlg !== 'close' || self.state.closed) return; self.setState({ dlg: '', su: { what: 'close', ids: [], code: '', rec: false, err: '' } }); evFocus('sucode'); },
       retDue: evDs(TODAY + 2),
       dRet: st.dlg === 'ret', retWhy: st.retWhy, retErr: st.retErr, retBd: st.retErr ? '#b4250d' : '#d4d4d8', setRet: function (ev) { self.setState({ retWhy: ev.target.value, retErr: false }); },
       doRet: function () { var t = self.state.retWhy.trim(); if (!t) { self.setState({ retErr: true }); return; } var o = Object.assign({}, self.state.ret); var cs = crs(P).filter(function (cr) { return self.state.retC[cr[0]]; }).map(function (cr) { return cr[1]; }); o[P.id] = (/[.!?]$/.test(t) ? t : t + '.') + (cs.length ? ' Tiêu chí cần xem lại: ' + cs.join(', ') + '.' : ''); var s0 = self.state, S = Object.assign({}, s0.sent), Fm = Object.assign({}, s0.f), Pl = Object.assign({}, s0.pull), rd = Object.assign({}, s0.redone); delete rd[P.id];
