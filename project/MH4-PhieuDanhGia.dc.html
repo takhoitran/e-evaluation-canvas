@@ -90,7 +90,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <div style="display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: flex-start; padding: 12px 16px 0">
 <div style="flex: 1 1 100%; min-width: 0; border-left: 1px solid #c9ccd3; border-top: 1px solid #c9ccd3">
 <div class="fc fh">Thông tin người được đánh giá</div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{ f.info }}" as="i" hint-placeholder-count="6"><span class="fc fl">{{ i.k }}</span><span class="fc" style="justify-content: flex-start; font-weight: {{ i.fw }}">{{ i.v }}</span></sc-for></div>
+<div style="display: grid; grid-template-columns: 92px minmax(0, calc(67.7419% - 92px)) 124px minmax(0, 1fr)"><sc-for list="{{ f.info }}" as="i" hint-placeholder-count="6"><span class="fc fl">{{ i.k }}</span><span class="fc" style="justify-content: flex-start; font-weight: {{ i.fw }}">{{ i.v }}</span></sc-for></div>
 </div>
 <ol aria-label="Các cấp đánh giá" style="flex: 0 1 330px; margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ f.chain }}" as="c" hint-placeholder-count="4"><li style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 10px; border-radius: 6px; background: {{ c.bg }}; border: 1px solid {{ c.bd }}; font-size: 12px; line-height: 18px; color: {{ c.color }}"><b style="font-weight: 600; white-space: nowrap">{{ c.who }}</b><span style="white-space: nowrap">{{ c.note }}</span></li></sc-for></ol>
 </div>
@@ -154,8 +154,8 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 <div style="margin-top: 14px; border-left: 1px solid #c9ccd3; border-top: 1px solid #c9ccd3">
 <div class="fc fh" style="justify-content: space-between; gap: 12px"><span>Thông tin nhân sự khác <span style="font-weight: 400">· từng tháng trong kỳ</span></span><button type="button" class="lk" aria-expanded="{{ f.open }}" onClick="{{ f.toggleMore }}" style="margin: 0; min-height: 22px">{{ f.moreLabel }}</button></div>
 <sc-if value="{{ f.open }}" hint-placeholder-val="{{ true }}"><div>
-<div style="display: grid; grid-template-columns: minmax(170px, 1.6fr) 70px repeat(7, minmax(0, 1fr))"><span class="fc cap" style="justify-content: flex-start">Chỉ số</span><span class="fc cap">Đơn vị</span><sc-for list="{{ f.wHeads }}" as="h" hint-placeholder-count="7"><span class="fc cap" style="background: {{ h.bg }}">{{ h.t }}</span></sc-for></div>
-<sc-for list="{{ f.work }}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(170px, 1.6fr) 70px repeat(7, minmax(0, 1fr))"><span class="fc" style="justify-content: flex-start">{{ r.t }}</span><span class="fc" style="color: #4a4a52">{{ r.u }}</span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span class="fc" style="background: {{ c.bg }}; font-weight: {{ c.fw }}">{{ c.v }}</span></sc-for></div></sc-for>
+<div style="display: grid; grid-template-columns: minmax(0, calc(67.7419% - 310px)) 46px repeat(4, 66px) repeat(3, minmax(0, 1fr))"><span class="fc cap" style="justify-content: flex-start">Chỉ số</span><span class="fc cap">Đơn vị</span><sc-for list="{{ f.wHeads }}" as="h" hint-placeholder-count="7"><span class="fc cap" style="background: {{ h.bg }}">{{ h.t }}</span></sc-for></div>
+<sc-for list="{{ f.work }}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(0, calc(67.7419% - 310px)) 46px repeat(4, 66px) repeat(3, minmax(0, 1fr))"><span class="fc" style="justify-content: flex-start">{{ r.t }}</span><span class="fc" style="color: #4a4a52">{{ r.u }}</span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span class="fc" style="background: {{ c.bg }}; font-weight: {{ c.fw }}">{{ c.v }}</span></sc-for></div></sc-for>
 </div></sc-if>
 </div>
 </div>
@@ -170,7 +170,7 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 </main>
 </div>
 
-<sc-if value="{{ x.on }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Gửi phiếu" class="dlg">
+<sc-if value="{{ x.on }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Gửi phiếu" class="dlg" onKeyDown="{{ x.dlgKey }}">
 <b style="font-size: 18px; font-weight: 600">{{ x.title }}</b>
 <sc-if value="{{ x.names }}" hint-placeholder-val="{{ false }}"><span style="line-height: 21px">{{ x.names }}</span></sc-if>
 <sc-if value="{{ x.hasWarn }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 6px; background: #fff7e0; border: 1px solid #f0dfb0; color: #6b4a00; font-size: 13px; line-height: 19px"><b style="font-weight: 600">Xem lại trước khi gửi</b><sc-for list="{{ x.warns }}" as="w" hint-placeholder-count="1"><span>{{ w.t }}</span></sc-for></div></sc-if>
@@ -448,7 +448,7 @@ function evAskSend(ctx, ps) {
 }
 function evDlg(ctx) {
   var d = ctx.self.state.edlg, self = ctx.self;
-  if (!d) return { on: false, title: '', names: '', warns: [], hasWarn: false, note: '', ok: function () {}, cancel: function () {}, okLabel: '', code: '', err: false, codeBd: '#d4d4d8', onCode: function () {}, codeKey: function () {} };
+  if (!d) return { on: false, title: '', names: '', warns: [], hasWarn: false, note: '', ok: function () {}, cancel: function () {}, okLabel: '', code: '', err: false, codeBd: '#d4d4d8', onCode: function () {}, codeKey: function () {}, dlgKey: function () {} };
   var ps = ctx.all.filter(function (p) { return d.ids.indexOf(p.id) >= 0; });
   var cancel = function () { self.setState({ edlg: null }); };
   // the mockup takes any six digits
@@ -457,7 +457,8 @@ function evDlg(ctx) {
     warns: d.warns, hasWarn: d.warns.length > 0, note: 'Gửi rồi, bạn còn rút lại để sửa được cho đến khi ' + (ctx.final ? 'chốt kỳ.' : 'cấp trên mở phiếu.'), okLabel: 'Xác nhận gửi',
     code: d.code || '', err: !!d.err, codeBd: d.err ? '#b4250d' : '#d4d4d8',
     onCode: function (ev) { self.setState({ edlg: Object.assign({}, d, { code: String(ev.target.value).replace(/\D/g, '').slice(0, 6), err: false }) }); },
-    codeKey: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ok(); } else if (ev.key === 'Escape') cancel(); },
+    codeKey: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ok(); } },
+    dlgKey: function (ev) { if (ev.key === 'Escape') cancel(); },
     ok: ok, cancel: cancel };
 }
 // DEMO helper "Điền mẫu cho phiếu này": sample entries for the viewer's own column of one form; lower levels are only read

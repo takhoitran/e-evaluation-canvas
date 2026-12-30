@@ -103,8 +103,8 @@ a{color:#1f5fbf}a:hover{color:#174a94}
 <button type="button" class="card" onClick="{{ pick.s11 }}" style="left: 2152px; top: 568px; outline: {{ ring.s11 }}; background: #f6f7f9; border: 1.5px dashed #8a98a8"><span><span class="no" style="background: #6b7a8c">10</span><b style="font-size: 15px; line-height: 20px">Buổi định hướng</b><br><span class="tag" style="background: #ffffff; border-color: #9aa7b5; color: #3d4a57">Ngoài hệ thống</span></span><span class="tm">{{ tm.s11 }}</span></button>
 <button type="button" class="card" onClick="{{ pick.e3 }}" style="left: 760px; top: 1120px; outline: {{ ring.e3 }}; background: #fff5f3; border: 1.5px dashed #c0392b"><span><span class="no" style="background: #c0392b">E3</span><b style="font-size: 15px; line-height: 20px">Đổi người đánh giá</b><br><span class="tag" style="background: #ffffff; border-color: #9aa7b5; color: #3d4a57">CFO duyệt</span></span><span class="when">Từ bước 3, suốt kỳ</span><span class="tm">{{ tm.e3 }}</span></button>
 <button type="button" class="card" onClick="{{ pick.e7 }}" style="left: 992px; top: 1120px; outline: {{ ring.e7 }}; background: #fff5f3; border: 1.5px dashed #c0392b"><span><span class="no" style="background: #c0392b">E4</span><b style="font-size: 15px; line-height: 20px">Thêm người giữa kỳ</b><br><span class="tag" style="background: #ffffff; border-color: #9aa7b5; color: #3d4a57">CFO duyệt</span></span><span class="when">Từ bước 3, suốt kỳ</span><span class="tm">{{ tm.e7 }}</span></button>
-<button type="button" class="card" onClick="{{ pick.e2 }}" style="left: 1224px; top: 1120px; outline: {{ ring.e2 }}; background: #fff5f3; border: 1.5px dashed #c0392b"><span><span class="no" style="background: #c0392b">E2</span><b style="font-size: 15px; line-height: 20px">Yêu cầu đánh giá lại</b><br><span class="tag" style="background: #17212b">Đánh giá lại</span></span><span class="when">Từ bước 5, bước 6</span><span class="tm">{{ tm.e2 }}</span></button>
-<button type="button" class="card" onClick="{{ pick.e6 }}" style="left: 1456px; top: 1120px; outline: {{ ring.e6 }}; background: #fff5f3; border: 1.5px dashed #c0392b"><span><span class="no" style="background: #c0392b">E6</span><b style="font-size: 15px; line-height: 20px">Lệch quá 2 điểm</b><br><span class="tag" style="background: #ffffff; border-color: #9aa7b5; color: #3d4a57">Chỉ cảnh báo</span></span><span class="when">Ở bước 5</span><span class="tm">{{ tm.e6 }}</span></button>
+<button type="button" class="card" onClick="{{ pick.e2 }}" style="left: 1224px; top: 1120px; outline: {{ ring.e2 }}; background: #fff5f3; border: 1.5px dashed #c0392b"><span><span class="no" style="background: #c0392b">E2</span><b style="font-size: 15px; line-height: 20px">Yêu cầu đánh giá lại</b><br><span class="tag" style="background: #17212b">Đánh giá lại</span></span><span class="when">Từ bước 5, 6, 9</span><span class="tm">{{ tm.e2 }}</span></button>
+<button type="button" class="card" onClick="{{ pick.e6 }}" style="left: 1456px; top: 1120px; outline: {{ ring.e6 }}; background: #fff5f3; border: 1.5px dashed #c0392b"><span><span class="no" style="background: #c0392b">E6</span><b style="font-size: 15px; line-height: 20px">Lệch quá 2 điểm</b><br><span class="tag" style="background: #ffffff; border-color: #9aa7b5; color: #3d4a57">Chỉ cảnh báo</span></span><span class="when">Ở bước 5, 6</span><span class="tm">{{ tm.e6 }}</span></button>
 <button type="button" class="card" onClick="{{ pick.e5 }}" style="left: 1688px; top: 1120px; outline: {{ ring.e5 }}; background: #fff5f3; border: 1.5px dashed #c0392b"><span><span class="no" style="background: #c0392b">E5</span><b style="font-size: 15px; line-height: 20px">Quá hạn, nới hạn</b><br><span class="tag" style="background: #ffffff; border-color: #9aa7b5; color: #3d4a57">CFO nới hạn</span></span><span class="when">Ở bước 4, 5, 6</span><span class="tm">{{ tm.e5 }}</span></button>
 <button type="button" class="card" onClick="{{ pick.ng }}" style="left: 2152px; top: 1120px; outline: {{ ring.ng }}; background: #f6f7f9; border: 1.5px dashed #8a98a8"><span><span class="no" style="background: #6b7a8c">NG</span><b style="font-size: 15px; line-height: 20px">Việc ngoài hệ thống</b><br><span class="tag" style="background: #ffffff; border-color: #9aa7b5; color: #3d4a57">Ban lãnh đạo</span></span><span class="when">Sau khi chốt kỳ</span><span class="tm">{{ tm.ng }}</span></button>
 <div style="position: absolute; left: 864px; top: 528px; width: 70px; font-size: 13px; line-height: 17px; font-weight: 500; color: #c0392b">Cần sửa</div>
@@ -426,7 +426,8 @@ var STEPS = [
   "sys": [
    "Trả phiếu về cấp ngay dưới, giữ nguyên điểm cũ để sửa tiếp.",
    "Báo cho người đó kèm lý do. Trả đến lần thứ 3 thì báo CEO.",
-   "Đặt hạn riêng cho lần đánh giá lại: 2 ngày kể từ lúc yêu cầu."
+   "Đặt hạn riêng cho lần đánh giá lại: 2 ngày kể từ lúc yêu cầu.",
+   "Trong 2 ngày này không nhắc theo hạn cũ. Quá 2 ngày thì báo cho cả người yêu cầu và người được yêu cầu."
   ],
   "pplLabel": "CẤP TRÊN LÀM",
   "ppl": [
@@ -566,7 +567,7 @@ var STEPS = [
   "ppl": [
    "Phiếu còn ở cấp dưới: trao đổi với người đang giữ phiếu; cần thêm thời gian thì CFO nới hạn (E5).",
    "Phiếu đang chờ CEO: đánh giá nốt.",
-   "Xem lại bảng tổng hợp lần cuối. Thấy điểm chưa ổn: bấm tên người đó để mở phiếu, rút lại để đánh giá lại phần của mình hoặc yêu cầu cấp dưới đánh giá lại (E2).",
+   "Xem lại bảng tổng hợp lần cuối; bảng đánh dấu những người có điểm lệch quá 2 giữa các cấp. Thấy điểm chưa ổn: bấm tên người đó để mở phiếu. Muốn sửa điểm của mình thì bấm Rút lại để sửa; muốn cấp dưới sửa thì bấm Yêu cầu đánh giá lại (E2).",
    "Xem xong thì bấm Chốt kỳ."
   ],
   "after": [
@@ -576,7 +577,7 @@ var STEPS = [
   ],
   "see": [
    "Trong kỳ chỉ CEO thấy bảng tổng hợp.",
-   "Sau khi chốt, Trưởng phòng HR xem điểm trong Hồ sơ nhân sự, ngoài phạm vi phần đánh giá nhân sự."
+   "HR không xem điểm trong kỳ."
   ],
   "scr": "mh6"
  },
@@ -596,7 +597,7 @@ var STEPS = [
   ],
   "why": "Người được đánh giá cần biết mình làm tốt gì và cần cải thiện gì.",
   "sys": [
-   "Không có việc nào trong phần đánh giá nhân sự. Kết quả các kỳ đã chốt xem ở Hồ sơ nhân sự, là phần khác của O-Bee, ngoài phạm vi tài liệu này."
+   "Không có việc nào trong phần đánh giá nhân sự."
   ],
   "pplLabel": "BAN LÃNH ĐẠO, QUẢN LÝ LÀM",
   "ppl": [
@@ -758,13 +759,13 @@ var STEPS = [
   "sys": [],
   "pplLabel": "BAN LÃNH ĐẠO LÀM",
   "ppl": [
-   "Xem hồ sơ đánh giá rồi quyết định."
+   "Dùng kết quả kỳ đã chốt để quyết định."
   ],
   "after": [],
   "see": []
  }
 ];
-var EDGES = { s2: ['s3'], s3: ['s4'], e1: ['s2'], s4: ['s5'], s5: ['s6'], s6: ['s7'], e2: ['s5', 's6'], e6: ['s6'], s7: ['s10'], s8: [], s9: [], e5: ['s5', 's6', 's7'], s10: ['s11'], s11: ['ng'], e3: ['s5', 's6'], e7: ['s4'] }, REL = { s3: ['e1'], s4: ['e3', 'e7'], s5: ['e3', 'e5'], s6: ['e2', 'e6', 'e5'], s7: ['e2', 'e5'], s8: ['e5', 'e3'], s9: ['e5'], s10: ['e5'], e6: ['e2'] };
+var EDGES = { s2: ['s3'], s3: ['s4'], e1: ['s2'], s4: ['s5'], s5: ['s6'], s6: ['s7'], e2: ['s5', 's6'], e6: ['s6'], s7: ['s10'], s8: [], s9: [], e5: ['s5', 's6', 's7'], s10: ['s11'], s11: ['ng'], e3: ['s5', 's6'], e7: ['s4'] }, REL = { s3: ['e1'], s4: ['e3', 'e7'], s5: ['e3', 'e5'], s6: ['e2', 'e6', 'e5'], s7: ['e2', 'e6', 'e5'], s8: ['e5', 'e3'], s9: ['e5'], s10: ['e2', 'e5'], e6: ['e2'] };
 var LOOK = { main: ['#ffffff', '1px solid #c9d3df'], exc: ['#fff5f3', '1.5px dashed #c0392b'], out: ['#f6f7f9', '1.5px dashed #8a98a8'] };
 var BOARD_H = 1700, CARD_W = 184, CARD_H = 136, POP_W = 1040;
 class Component extends DCLogic {
