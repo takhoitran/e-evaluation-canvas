@@ -41,12 +41,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ob-btn:disabled{background:#e4e4e7;border-color:#e4e4e7;color:#52525b;cursor:not-allowed}
 .row{border:0;border-bottom:1px solid #F0F0F2;background:#fff;font-family:inherit;font-size:14px;color:#323639;text-align:left;cursor:pointer}
 .row:hover{background:#f6f9fe}
-.cap{font-size:12px;font-weight:600;color:#5b5b63}
+.rw{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:2px 4px;width:100%;min-height:40px;box-sizing:border-box}
+.rn{flex:1 1 0;min-width:0;height:22px;display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;gap:0 6px;overflow:hidden}
+.rn>b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:22px}
+.rr{flex:none;font-size:13px;line-height:20px;color:#5b5b63;white-space:nowrap}
+.rv{flex:none;width:12px;margin:0 -4px;text-align:center;color:#4a4a52}
+.rx{flex:none;display:flex;align-items:center;gap:6px}
+.rc{flex:1 0 100%;min-width:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:20px}
+.rv~.rc{padding-left:8px}
+.rg{flex:none;width:12px;height:12px;box-sizing:border-box;background:#fdecc0;border:1px solid #9A6B00}
+.rp{height:22px;padding:0 6px;font-size:13px;line-height:20px}
+.rw[data-h="2"]{min-height:58px}
+.ls{max-height:640px;overflow-y:auto}
 .ov{position:absolute;inset:0;z-index:30;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center}
 .dlg{width:520px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);overflow-y:auto;box-sizing:border-box;background:#fff;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(17,24,39,.25)}
 .toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:#1f2937;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;box-shadow:0 8px 24px rgba(17,24,39,.25)}
 select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
-.fc{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;box-sizing:border-box;padding:5px 8px;border-right:1px solid #d9dbe0;border-bottom:1px solid #d9dbe0;font-size:14px;line-height:20px}
+.fc{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;box-sizing:border-box;padding:5px 8px;border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;font-size:14px;line-height:20px}
 .stb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .stb .in,.stb .ob-btn{height:36px;font-size:14px}
 .stp{display:inline-flex;align-items:center;gap:8px;height:36px;box-sizing:border-box;padding:0 12px;border:1px solid #d4d4d8;border-radius:18px;background:#ffffff;color:#3f3f46;font-family:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
@@ -101,8 +112,20 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 .tb[data-big=true] .tbr[data-sub="1"]>.sc{min-height:38px}
 .tb[data-big=true] .tbr[data-sub="1"]>.sc[data-k=s],.tb[data-big=true] .tbr[data-sub="1"]>.sc[data-k=t]{font-size:16px;line-height:22px}
 .tb[data-big=true] .tbr[data-sub="1"]>.sc[data-k=nm] .sv{font-size:14px;line-height:20px}
-.fh{background:#e9eef6;border-color:#c9ccd3;font-size:13px;font-weight:600;text-align:center}
-.fl{justify-content:flex-start;background:#f4f6f9;font-size:13px;color:#4a4a52}
+.ef{--band:#002060;--inf:#D9E1F2;--lab:#DDEBF7;--sub:#D9E1F2}
+.ef[data-lv="2"]{--band:#833C0C;--inf:#F8CBAD;--lab:#FCE4D6;--sub:#FCE4D6}
+.ef[data-lv="3"]{--band:#375623;--inf:#C6E0B4;--lab:#E2EFDA;--sub:#E2EFDA}
+.ft{border:solid #bfbfbf;border-width:1px 0 0 1px}
+.fb{background:var(--band);border-color:rgba(255,255,255,.34);color:#ffffff;font-size:13px;font-weight:700;text-align:center}
+.fb[data-k=mine]{background:#ffffff;border-color:#d4d4d4;color:var(--band)}
+.fb[data-k=off]{color:rgba(255,255,255,.74)}
+.fi{background:var(--inf);font-size:13px;font-weight:700;color:#1f2937;text-align:center}
+.fs{background:var(--sub);font-size:13px;font-weight:700;color:#1f2937}
+.fs[data-k=mine]{background:#ffffff;color:var(--band)}
+.fs[data-k=off]{background:#e6e8ec;color:#5b6472}
+.fl{justify-content:flex-start;background:var(--lab);font-size:13px;color:#3f3f46}
+.fk{font-size:13px;font-weight:600;color:#3f3f46}
+#infoblk>div>span:nth-child(2){font-size:15px}
 </style>
 </helmet>
 <div style="position: relative; height: {{ rootH }}; display: flex; flex-direction: column; overflow: hidden; background: #F1F3F6; font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #323639; font-size: 14px">
@@ -129,58 +152,57 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 
 <sc-if value="{{ isEval }}" hint-placeholder-val="{{ true }}">
 <div role="search" aria-label="Bộ lọc" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid #E4E4E7"><input class="in" type="text" value="{{ q }}" onChange="{{ setQ }}" placeholder="Tên người hoặc người đánh giá" aria-label="Tìm tên người được đánh giá hoặc người đánh giá" style="width: 230px"><select class="in" aria-label="Trạng thái" value="{{ lf }}" onChange="{{ setLf }}" style="min-width: 0"><sc-for list="{{ lfOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><select class="in" aria-label="Đơn vị" value="{{ dept }}" onChange="{{ setDept }}" style="min-width: 0"><sc-for list="{{ deptOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select><span style="display: flex; align-items: center; justify-content: space-between; min-width: 0; font-size: 13px; color: #4a4a52"><span role="status">{{ fCount }}</span><sc-if value="{{ fOn }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk" onClick="{{ clearF }}" style="margin: 0">Bỏ lọc</button></sc-if></span></div>
-<div style="display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: start">
+<div style="display: grid; grid-template-columns: 335px minmax(0, 1fr); align-items: start">
 <div style="min-width: 0">
-<div class="cap" style="display: flex; justify-content: space-between; gap: 8px; padding: 7px 14px; background: #fafafa; border-bottom: 1px solid #E4E4E7"><span>Theo phân cấp · bấm tên để mở nhánh</span><button type="button" class="lk" disabled="{{ expOff }}" onClick="{{ expAll }}" style="margin: 0; min-height: 20px; font-size: 12px; font-weight: 600; opacity: {{ expOp }}">{{ expLabel }}</button></div>
-<div style="max-height: 640px; overflow-y: auto">
-<sc-for list="{{ list }}" as="r" hint-placeholder-count="9"><button type="button" class="row" aria-pressed="{{ r.on }}" aria-expanded="{{ r.exp }}" onClick="{{ r.go }}" style="width: 100%; padding: 5px 12px 5px {{ r.pad }}; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: center; background: {{ r.bg }}; box-shadow: inset 3px 0 0 {{ r.bar }}; opacity: {{ r.op }}"><b title="{{ r.name }}" style="font-weight: {{ r.fw }}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><span aria-hidden="true" title="{{ r.chevTip }}" onClick="{{ r.tog }}" style="display: inline-block; width: 18px; margin-left: -4px; text-align: center; color: #4a4a52">{{ r.chev }}</span>{{ r.name }}</b><span class="pill" title="{{ r.tip }}" style="justify-self: end; height: 20px; padding: 0 8px; background: {{ r.fBg }}; color: {{ r.fColor }}">{{ r.flag }}</span><span style="grid-column: 1 / -1; min-width: 0; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #5b5b63"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.role }}</span><span style="flex: none; font-size: 12px; white-space: nowrap; color: {{ r.brColor }}">{{ r.br }}</span></span></button></sc-for>
+<sc-if value="{{ expOn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: flex-end; padding: 2px 12px; background: #fafafa; border-bottom: 1px solid #E4E4E7"><button type="button" class="lk" onClick="{{ expAll }}" style="margin: 0; min-height: 28px">{{ expLabel }}</button></div></sc-if>
+<div class="ls">
+<sc-for list="{{ list }}" as="r" hint-placeholder-count="9"><button type="button" class="row rw" data-h="{{ r.h }}" aria-pressed="{{ r.on }}" aria-expanded="{{ r.exp }}" onClick="{{ r.go }}" style="padding: 5px 6px 5px {{ r.pad }}; background: {{ r.bg }}; box-shadow: inset 3px 0 0 {{ r.bar }}; opacity: {{ r.op }}"><sc-if value="{{ r.chev }}" hint-placeholder-val="{{ false }}"><span class="rv" aria-hidden="true" title="{{ r.chevTip }}" onClick="{{ r.tog }}">{{ r.chev }}</span></sc-if><sc-if value="{{ r.noChev }}" hint-placeholder-val="{{ true }}"><span class="rv" aria-hidden="true"></span></sc-if><span class="rn"><b title="{{ r.nmTip }}" style="font-weight: {{ r.fw }}">{{ r.name }}</b><sc-if value="{{ r.role }}" hint-placeholder-val="{{ false }}"><span class="rr">{{ r.role }}</span></sc-if></span><span class="rx"><sc-if value="{{ r.gap }}" hint-placeholder-val="{{ false }}"><span class="rg" role="img" aria-label="{{ r.gap }}" title="{{ r.gap }}"></span></sc-if><span class="pill rp" title="{{ r.tip }}" style="background: {{ r.fBg }}; color: {{ r.fColor }}">{{ r.flag }}</span></span><sc-if value="{{ r.cnt }}" hint-placeholder-val="{{ false }}"><span class="rc" style="color: {{ r.cntColor }}">{{ r.cnt }}</span></sc-if></button></sc-for>
 <sc-if value="{{ listEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px 16px; color: #4a4a52; line-height: 20px">{{ emptyText }}</div></sc-if>
 </div>
 </div>
 <div style="min-width: 0; border-left: 1px solid #E4E4E7">
 <sc-if value="{{ hasCur }}" hint-placeholder-val="{{ true }}">
-<div style="min-width: 0">
+<div class="ef" data-lv="{{ f.lv }}" style="min-width: 0">
 <sc-if value="{{ backSum }}" hint-placeholder-val="{{ false }}"><div style="padding: 6px 16px 0"><button type="button" class="lk" onClick="{{ goSum }}" style="margin: 0">‹ Về bảng tổng hợp</button></div></sc-if>
 <div style="display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid #E4E4E7">
-<b style="font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: .02em">BIỂU ĐÁNH GIÁ NHÂN SỰ</b><span class="ob-tag" title="{{ f.formTip }}" style="background: #323639; color: #ffffff; font-weight: 700; letter-spacing: .04em">{{ f.lvTag }}</span><span style="font-size: 13px; color: #4a4a52">{{ f.meta }}</span><span class="pill" title="{{ f.st.tip }}" style="background: {{ f.st.bg }}; color: {{ f.st.color }}">{{ f.st.t }}</span>
+<b style="font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: .02em">BIỂU ĐÁNH GIÁ NHÂN SỰ</b><span class="ob-tag" title="{{ f.formTip }}" style="background: var(--band); color: #ffffff; font-size: 13px; font-weight: 700; letter-spacing: .04em">{{ f.lvTag }}</span><span style="font-size: 13px; color: #4a4a52">{{ f.meta }}</span><span class="pill" title="{{ f.st.tip }}" style="font-size: 13px; background: {{ f.st.bg }}; color: {{ f.st.color }}">{{ f.st.t }}</span>
 <sc-if value="{{ f.canRet }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" onClick="{{ f.askRet }}" style="margin-left: auto">{{ f.retLabel }}</button></sc-if>
 <sc-if value="{{ f.pull.on }}" hint-placeholder-val="{{ false }}"><span style="margin-left: {{ f.pull.ml }}; display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px 12px; flex-wrap: wrap"><span style="font-size: 13px; line-height: 19px; color: #4a4a52">{{ f.pull.note }}</span><button type="button" class="ob-btn" disabled="{{ f.pull.off }}" onClick="{{ f.pull.go }}">Rút lại để sửa</button></span></sc-if>
 </div>
 <sc-if value="{{ f.bn.on }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 9px 16px; border-bottom: 1px solid {{ f.bn.bd }}; background: {{ f.bn.bg }}; color: {{ f.bn.color }}; line-height: 20px"><b style="font-weight: 600">{{ f.bn.title }}</b> {{ f.bn.text }}</div></sc-if>
 <sc-if value="{{ f.viewText }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 8px 16px 0; font-size: 13px; line-height: 19px; color: #4a4a52">{{ f.viewText }}</div></sc-if>
-<div style="display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: flex-start; padding: 12px 16px 0">
-<div style="flex: 1 1 100%; min-width: 0; border-left: 1px solid #c9ccd3; border-top: 1px solid #c9ccd3">
-<div class="fc fh">Thông tin người được đánh giá</div>
-<div style="display: grid; grid-template-columns: 92px minmax(0, calc(67.7419% - 92px)) 124px minmax(0, 1fr)"><sc-for list="{{ f.info }}" as="i" hint-placeholder-count="6"><span class="fc fl">{{ i.k }}</span><span class="fc" style="justify-content: flex-start; font-weight: {{ i.fw }}">{{ i.v }}</span></sc-for></div>
+<div style="padding: 12px 16px 0">
+<div class="ft" id="infoblk" style="max-width: 680px">
+<div class="fc fi">Thông tin người được đánh giá</div>
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1.25fr) 124px minmax(0, 1fr)"><sc-for list="{{ f.info }}" as="i" hint-placeholder-count="6"><span class="fc fl">{{ i.k }}</span><span class="fc" style="justify-content: flex-start; font-weight: {{ i.fw }}">{{ i.v }}</span></sc-for></div>
 </div>
-<ol aria-label="Các cấp đánh giá" style="flex: 0 1 330px; margin: 0 0 0 auto; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ f.chain }}" as="c" hint-placeholder-count="4"><li style="display: flex; justify-content: space-between; gap: 12px; padding: 4px 10px; border-radius: 6px; background: {{ c.bg }}; border: 1px solid {{ c.bd }}; font-size: 12px; line-height: 18px; color: {{ c.color }}"><b style="font-weight: 600; white-space: nowrap">{{ c.who }}</b><span style="white-space: nowrap">{{ c.note }}</span></li></sc-for></ol>
 </div>
-<div style="display: flex; gap: 4px 14px; flex-wrap: wrap; padding: 8px 16px 0; font-size: 13px; line-height: 19px; color: #4a4a52"><b style="color: #323639; font-weight: 600">Thang điểm</b><span><b style="color: #323639">1</b> Không đạt</span><span><b style="color: #323639">2</b> Cần cải thiện</span><span><b style="color: #323639">3</b> Đạt yêu cầu</span><span><b style="color: #323639">4</b> Tốt</span><span><b style="color: #323639">5</b> Xuất sắc</span><span style="margin-left: auto">Khác 3 thì ghi lý do · <span style="display: inline-block; width: 0; height: 0; border-top: 9px solid #006BE6; border-left: 9px solid transparent; vertical-align: 3px"></span> ô có dấu góc: có lý do, bấm để xem · <span style="padding: 0 5px; background: #fdecc0; color: #6b4a00">ô vàng</span> lệch quá 2 điểm · <span style="padding: 0 5px; background: #e6e8ec">ô xám</span> {{ f.offNote }}</span></div>
+<div style="display: flex; gap: 4px 14px; flex-wrap: wrap; padding: 8px 16px 0; font-size: 13px; line-height: 19px; color: #4a4a52"><b style="color: #323639; font-weight: 600">Thang điểm</b><span><b style="color: #323639">1</b> Không đạt</span><span><b style="color: #323639">2</b> Cần cải thiện</span><span><b style="color: #323639">3</b> Đạt yêu cầu</span><span><b style="color: #323639">4</b> Tốt</span><span><b style="color: #323639">5</b> Xuất sắc</span><span style="margin-left: auto; display: inline-flex; gap: 4px 14px; flex-wrap: wrap"><sc-if value="{{ f.ed }}" hint-placeholder-val="{{ true }}"><span>Khác 3 phải ghi lý do</span></sc-if><span><span aria-hidden="true" style="position: relative; display: inline-block; width: 14px; height: 12px; margin-right: 5px; vertical-align: -2px; box-sizing: border-box; background: #ffffff; border: 1px solid #bfbfbf"><span class="mk" style="border-top-width: 7px; border-left-width: 7px"></span></span>có lý do, bấm để xem</span><span><span aria-hidden="true" style="display: inline-block; width: 14px; height: 12px; margin-right: 5px; vertical-align: -2px; box-sizing: border-box; background: #fdecc0; border: 1px solid #c99a1d"></span>lệch quá 2 điểm</span></span></div>
 <div style="padding: 8px 16px 14px">
-<div style="border-left: 1px solid #c9ccd3; border-top: 1px solid #c9ccd3">
+<div class="ft" id="scoretb">
 <div style="position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr)">
 <div style="min-width: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr)">
-<div class="fc fh">Nhóm chỉ tiêu</div>
+<div class="fc fb" style="padding: 5px 4px">Nhóm chỉ tiêu</div>
 <div style="min-width: 0; display: grid; grid-template-columns: {{ f.cols }}; grid-template-rows: auto auto">
-<div class="fc fh" style="grid-column: 1 / 2; grid-row: 1 / 3">Tiêu chí</div>
-<div class="fc fh" style="grid-column: 2 / 3; grid-row: 1 / 3">Hệ số</div>
-<div class="fc fh" style="grid-column: 3 / 7; grid-row: 1 / 2">Điểm của người đánh giá</div>
-<sc-for list="{{ f.heads }}" as="h" hint-placeholder-count="4"><b class="fc fh" style="grid-column: {{ h.gc }}; grid-row: 2 / 3; font-size: 14px; font-weight: 700; background: {{ h.bg }}; color: {{ h.color }}">{{ h.n }}</b></sc-for>
+<div class="fc fb" style="grid-column: 1 / 2; grid-row: 1 / 3">Tiêu chí</div>
+<div class="fc fb" style="grid-column: 2 / 3; grid-row: 1 / 3; padding: 5px 2px">Hệ số</div>
+<div class="fc fb" style="grid-column: 3 / 7; grid-row: 1 / 2">Điểm của người đánh giá</div>
+<sc-for list="{{ f.heads }}" as="h" hint-placeholder-count="4"><b class="fc fb" data-k="{{ h.k }}" title="{{ h.tip }}" style="grid-column: {{ h.gc }}; grid-row: 2 / 3; font-size: 15px">{{ h.n }}</b></sc-for>
 </div>
 </div>
-<div class="fc fh">Nhận xét của người đánh giá</div>
+<div class="fc fb">Nhận xét của người đánh giá</div>
 </div>
 <div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr)">
 <div style="min-width: 0">
 <sc-for list="{{ f.groups }}" as="g" hint-placeholder-count="2">
 <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr)">
-<div class="fc" style="background: #f4f6f9; font-size: 13px; font-weight: 700; text-transform: uppercase; text-align: center">{{ g.name }}</div>
+<div class="fc" style="background: #ffffff; font-size: 13px; font-weight: 700; color: #1f2937; text-transform: uppercase; text-align: center">{{ g.name }}</div>
 <div style="min-width: 0">
 <sc-for list="{{ g.items }}" as="c" hint-placeholder-count="4">
 <div style="display: grid; grid-template-columns: {{ f.cols }}">
-<div class="fc" style="flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; background: {{ c.bg }}; box-shadow: inset 3px 0 0 {{ c.bar }}"><b style="font-weight: 600; line-height: 20px">{{ c.name }}</b><sc-if value="{{ c.ask }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 17px; font-weight: 600; color: #9c2a0c">! {{ c.ask }}</span></sc-if></div>
+<div class="fc" style="flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; background: {{ c.bg }}; box-shadow: inset 3px 0 0 {{ c.bar }}"><b style="font-weight: 600; line-height: 20px">{{ c.name }}</b><sc-if value="{{ c.ask }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #9c2a0c">! {{ c.ask }}</span></sc-if></div>
 <span class="fc" style="color: #4a4a52">{{ c.w }}</span>
-<sc-for list="{{ c.cells }}" as="k" hint-placeholder-count="4"><div class="fc" title="{{ k.tip }}" style="position: relative; padding: 3px; background: {{ k.bg }}"><sc-if value="{{ k.ed }}" hint-placeholder-val="{{ false }}"><input class="sn" id="{{ k.id }}" type="text" inputmode="numeric" maxlength="1" autocomplete="off" value="{{ k.val }}" onChange="{{ k.onVal }}" onKeyDown="{{ k.key }}" onClick="{{ k.click }}" aria-label="{{ k.label }}" style="border-color: {{ k.bd }}"></sc-if><sc-if value="{{ k.btn }}" hint-placeholder-val="{{ false }}"><button type="button" class="sb" aria-expanded="{{ k.popOn }}" aria-label="{{ k.label }}" onClick="{{ k.click }}" onKeyDown="{{ k.key }}" style="color: {{ k.color }}">{{ k.t }}</button></sc-if><sc-if value="{{ k.ro }}" hint-placeholder-val="{{ true }}"><b style="font-size: 15px; font-weight: 600; color: {{ k.color }}">{{ k.t }}</b></sc-if><sc-if value="{{ k.mark }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="mk" style="border-top-color: {{ k.mark }}"></span></sc-if><sc-if value="{{ k.pop }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{ k.popTitle }}" class="pop" onClick="{{ k.stop }}"><b style="font-weight: 600">{{ k.popTitle }}</b><sc-if value="{{ k.popEd }}" hint-placeholder-val="{{ false }}"><textarea class="ta" rows="3" id="{{ k.noteId }}" value="{{ k.note }}" onChange="{{ k.onNote }}" onKeyDown="{{ k.noteKey }}" placeholder="Nêu việc cụ thể, thời điểm, kết quả" aria-label="{{ k.popTitle }}" style="resize: none; padding: 5px 10px; font-size: 13px; line-height: 19px; border-color: {{ k.noteBd }}"></textarea></sc-if><sc-if value="{{ k.popText }}" hint-placeholder-val="{{ false }}"><span>{{ k.popText }}</span></sc-if><sc-if value="{{ k.far }}" hint-placeholder-val="{{ false }}"><span style="color: #6b4a00">{{ k.far }}</span></sc-if><sc-if value="{{ k.popEd }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #5b5b63">Enter để sang tiêu chí kế · Esc để đóng</span></sc-if></div></sc-if></div></sc-for>
+<sc-for list="{{ c.cells }}" as="k" hint-placeholder-count="4"><div class="fc" title="{{ k.tip }}" style="position: relative; padding: 3px; background: {{ k.bg }}"><sc-if value="{{ k.ed }}" hint-placeholder-val="{{ false }}"><input class="sn" id="{{ k.id }}" type="text" inputmode="numeric" maxlength="1" autocomplete="off" value="{{ k.val }}" onChange="{{ k.onVal }}" onKeyDown="{{ k.key }}" onClick="{{ k.click }}" aria-label="{{ k.label }}" style="border-color: {{ k.bd }}"></sc-if><sc-if value="{{ k.btn }}" hint-placeholder-val="{{ false }}"><button type="button" class="sb" aria-expanded="{{ k.popOn }}" aria-label="{{ k.label }}" onClick="{{ k.click }}" onKeyDown="{{ k.key }}" style="color: {{ k.color }}">{{ k.t }}</button></sc-if><sc-if value="{{ k.ro }}" hint-placeholder-val="{{ true }}"><b style="font-size: 15px; font-weight: 600; color: {{ k.color }}">{{ k.t }}</b></sc-if><sc-if value="{{ k.mark }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" class="mk" style="border-top-color: {{ k.mark }}"></span></sc-if><sc-if value="{{ k.pop }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{ k.popTitle }}" class="pop" onClick="{{ k.stop }}"><b style="font-weight: 600">{{ k.popTitle }}</b><sc-if value="{{ k.popEd }}" hint-placeholder-val="{{ false }}"><textarea class="ta" rows="3" id="{{ k.noteId }}" value="{{ k.note }}" onChange="{{ k.onNote }}" onKeyDown="{{ k.noteKey }}" placeholder="Nêu việc cụ thể, thời điểm, kết quả" aria-label="{{ k.popTitle }}" style="resize: none; padding: 5px 10px; font-size: 13px; line-height: 19px; border-color: {{ k.noteBd }}"></textarea></sc-if><sc-if value="{{ k.popText }}" hint-placeholder-val="{{ false }}"><span>{{ k.popText }}</span></sc-if><sc-if value="{{ k.far }}" hint-placeholder-val="{{ false }}"><span style="color: #6b4a00">{{ k.far }}</span></sc-if><sc-if value="{{ k.popEd }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5b5b63">Enter để sang tiêu chí kế · Esc để đóng</span></sc-if></div></sc-if></div></sc-for>
 </div>
 </sc-for>
 </div>
@@ -189,38 +211,32 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 </div>
 <div class="fc" style="flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 8px 10px; font-size: 13px; line-height: 20px">
 <sc-for list="{{ f.gens }}" as="n" hint-placeholder-count="1"><span><b style="font-weight: 600">{{ n.who }}:</b> {{ n.t }}</span></sc-for>
-<sc-if value="{{ f.ed }}" hint-placeholder-val="{{ true }}"><textarea id="gen" class="ta" value="{{ f.gen }}" onChange="{{ f.onGen }}" aria-label="Nhận xét chung của bạn" placeholder="Nhận xét chung của bạn (bắt buộc): điểm mạnh, điểm cần cải thiện, việc nên giao trong 6 tháng tới" style="flex: 1 1 auto; min-height: 120px; resize: none; border-color: {{ f.genBd }}"></textarea></sc-if>
+<sc-if value="{{ f.ed }}" hint-placeholder-val="{{ true }}"><textarea id="gen" class="ta" value="{{ f.gen }}" onChange="{{ f.onGen }}" aria-label="Nhận xét chung của bạn" placeholder="Nhận xét chung của bạn (bắt buộc)" style="flex: 1 1 auto; min-height: 120px; resize: none; border-color: {{ f.genBd }}"></textarea></sc-if>
 <sc-if value="{{ f.genView }}" hint-placeholder-val="{{ false }}"><span><b style="font-weight: 600">{{ f.genWho }}:</b> {{ f.genView }}</span></sc-if>
 </div>
 </div>
-<div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); background: #eef1f5">
-<div style="min-width: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr)">
-<div class="fc" style="border-right: 0"></div>
-<div style="min-width: 0; display: grid; grid-template-columns: {{ f.cols }}"><b class="fc" style="justify-content: flex-start; font-weight: 700">Tổng điểm</b><span class="fc"></span><sc-for list="{{ f.tots }}" as="l" hint-placeholder-count="4"><b class="fc" style="font-weight: 700; background: {{ l.bg }}">{{ l.t }}</b></sc-for></div>
-</div>
+<div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); background: #D9D9D9">
+<div id="totrow" style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 66px)"><b class="fc" style="font-weight: 700; color: #1f2937">Tổng điểm</b><sc-for list="{{ f.tots }}" as="l" hint-placeholder-count="4"><b class="fc" style="font-size: 17px; font-weight: 700; color: #1f2937; background: {{ l.bg }}">{{ l.t }}</b></sc-for></div>
 <span class="fc" style="justify-content: flex-start; font-size: 13px; color: #4a4a52">{{ f.totNote }}</span>
 </div>
-<div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); background: #fafafa">
-<div style="min-width: 0; display: grid; grid-template-columns: 92px minmax(0, 1fr)">
-<div class="fc" style="border-right: 0"></div>
-<div style="min-width: 0; display: grid; grid-template-columns: {{ f.cols }}"><b class="fc" style="justify-content: flex-start; font-weight: 600">Người đánh giá kí tên</b><span class="fc"></span><sc-for list="{{ f.signs }}" as="l" hint-placeholder-count="4"><span class="fc" style="flex-direction: column; gap: 0; padding: 3px 2px; font-size: 12px; line-height: 16px; text-align: center; background: {{ l.bg }}"><b style="font-weight: 600">{{ l.a }}</b><span style="color: #4a4a52">{{ l.b }}</span></span></sc-for></div>
-</div>
-<span class="fc" style="justify-content: flex-start; font-size: 13px; color: #4a4a52">Hệ thống ghi tên và ngày gửi sau khi người gửi xác thực hai lớp, thay cho chữ ký.</span>
+<div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); background: #F2F2F2">
+<div id="signrow" style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 66px)"><b class="fc" style="font-weight: 700; color: #1f2937">Người đánh giá kí tên</b><sc-for list="{{ f.signs }}" as="l" hint-placeholder-count="4"><span class="fc" style="flex-direction: column; gap: 0; padding: 3px 1px; font-size: 13px; line-height: 17px; text-align: center; background: {{ l.bg }}"><b style="font-weight: 600">{{ l.a }}</b><span style="color: #4a4a52">{{ l.b }}</span></span></sc-for></div>
+<span class="fc"></span>
 </div>
 </div>
-<div style="margin-top: 14px; border-left: 1px solid #c9ccd3; border-top: 1px solid #c9ccd3">
-<div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr)"><div style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 66px)"><b class="fc fh" style="justify-content: flex-start">Điểm đánh giá kỳ trước</b><sc-for list="{{ f.heads }}" as="h" hint-placeholder-count="4"><b class="fc fh" style="background: {{ h.bg }}; color: {{ h.color }}">{{ h.n }}</b></sc-for></div><span class="fc fh" style="justify-content: flex-start; font-weight: 400">Tổng điểm của từng cấp, tối đa 100</span></div>
-<sc-for list="{{ f.hist }}" as="r" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr)"><div style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 66px)"><b class="fc" style="justify-content: flex-start; font-weight: 600">{{ r.t }}</b><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><span class="fc" style="background: {{ c.bg }}">{{ c.v }}</span></sc-for></div><span class="fc"></span></div></sc-for>
+<div class="ft" id="histtb" style="margin-top: 14px">
+<div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr)"><div style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 66px)"><b class="fc fs" style="justify-content: flex-start">Điểm đánh giá kỳ trước</b><sc-for list="{{ f.heads }}" as="h" hint-placeholder-count="4"><b class="fc fs" data-k="{{ h.k }}" style="font-size: 14px">{{ h.n }}</b></sc-for></div><span class="fc fs"></span></div>
+<sc-for list="{{ f.hist }}" as="r" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr)"><div style="min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 66px)"><b class="fc" style="justify-content: flex-start; font-weight: 600; background: var(--sub)">{{ r.t }}</b><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="4"><span class="fc" style="background: {{ c.bg }}">{{ c.v }}</span></sc-for></div><span class="fc"></span></div></sc-for>
 </div>
-<div style="margin-top: 14px; border-left: 1px solid #c9ccd3; border-top: 1px solid #c9ccd3">
-<div class="fc fh" style="justify-content: space-between; gap: 12px"><span>Thông tin nhân sự khác <span style="font-weight: 400">· từng tháng trong kỳ</span></span><button type="button" class="lk" aria-expanded="{{ f.open }}" onClick="{{ f.toggleMore }}" style="margin: 0; min-height: 22px">{{ f.moreLabel }}</button></div>
+<div class="ft" id="worktb" style="margin-top: 14px">
+<div class="fc fs" style="justify-content: space-between; gap: 12px"><span>Thông tin nhân sự khác</span><button type="button" class="lk" aria-expanded="{{ f.open }}" onClick="{{ f.toggleMore }}" style="margin: 0; min-height: 22px; color: #0052b0; font-weight: 400">{{ f.moreLabel }}</button></div>
 <sc-if value="{{ f.open }}" hint-placeholder-val="{{ true }}"><div>
-<div style="display: grid; grid-template-columns: minmax(0, calc(67.7419% - 310px)) 46px repeat(4, 66px) repeat(3, minmax(0, 1fr))"><span class="fc cap" style="justify-content: flex-start">Chỉ số</span><span class="fc cap">Đơn vị</span><sc-for list="{{ f.wHeads }}" as="h" hint-placeholder-count="7"><span class="fc cap" style="background: {{ h.bg }}">{{ h.t }}</span></sc-for></div>
+<div style="display: grid; grid-template-columns: minmax(0, calc(67.7419% - 310px)) 46px repeat(4, 66px) repeat(3, minmax(0, 1fr))"><span class="fc fk" style="justify-content: flex-start">Chỉ số</span><span class="fc fk" style="padding: 5px 2px">Đơn vị</span><sc-for list="{{ f.wHeads }}" as="h" hint-placeholder-count="7"><span class="fc fk" style="padding: 5px 2px; background: {{ h.bg }}">{{ h.t }}</span></sc-for></div>
 <sc-for list="{{ f.work }}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(0, calc(67.7419% - 310px)) 46px repeat(4, 66px) repeat(3, minmax(0, 1fr))"><span class="fc" style="justify-content: flex-start">{{ r.t }}</span><span class="fc" style="color: #4a4a52">{{ r.u }}</span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="7"><span class="fc" style="background: {{ c.bg }}; font-weight: {{ c.fw }}">{{ c.v }}</span></sc-for></div></sc-for>
 </div></sc-if>
 </div>
 </div>
-<sc-if value="{{ f.ed }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #fff; border-top: 1px solid #E4E4E7; border-radius: 0 0 8px 0"><span role="status" style="font-size: 13px; color: {{ f.hintColor }}">{{ f.hint }}</span><sc-if value="{{ f.notReady }}" hint-placeholder-val="{{ true }}"><button type="button" class="lk" onClick="{{ f.goMissing }}" style="margin: 0">Đến chỗ còn thiếu ›</button></sc-if><span style="margin-left: auto; font-size: 12px; color: #5b5b63">{{ f.saved }}</span><button type="button" class="ob-btn pri" disabled="{{ f.notReady }}" onClick="{{ f.send }}" style="height: 36px">{{ f.sendLabel }}</button></div></sc-if>
+<sc-if value="{{ f.ed }}" hint-placeholder-val="{{ true }}"><div style="position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #fff; border-top: 1px solid #E4E4E7; border-radius: 0 0 8px 0"><span role="status" style="font-size: 13px; color: {{ f.hintColor }}">{{ f.hint }}</span><sc-if value="{{ f.notReady }}" hint-placeholder-val="{{ true }}"><button type="button" class="lk" onClick="{{ f.goMissing }}" style="margin: 0">Đến chỗ còn thiếu ›</button></sc-if><span style="margin-left: auto; font-size: 13px; color: #5b5b63">{{ f.saved }}</span><button type="button" class="ob-btn pri" disabled="{{ f.notReady }}" onClick="{{ f.send }}" style="height: 36px">{{ f.sendLabel }}</button></div></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{ noCur }}" hint-placeholder-val="{{ false }}"><div style="padding: 48px 24px; text-align: center; color: #4a4a52">{{ emptyText }}</div></sc-if>
@@ -250,12 +266,12 @@ select:focus-visible,[tabindex]:focus-visible{outline:2px solid #006BE6;outline-
 </div>
 
 <sc-if value="{{ dClose }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Chốt kỳ" class="dlg" onKeyDown="{{ closeKey }}"><b style="font-size: 18px; font-weight: 600">Chốt kỳ tháng 4/2027?</b><span style="line-height: 21px">Đã gửi đủ {{ total }}/{{ total }} phiếu. Sau khi chốt, không ai sửa được điểm và không mở lại được kỳ này. Hãy chắc là bạn đã xem hết bảng tổng hợp ở tab này.</span><sc-if value="{{ hasGapN }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 8px 12px; border-radius: 6px; background: #fff7e0; border: 1px solid #f0dfb0; color: #6b4a00; font-size: 13px; line-height: 19px"><span style="flex: 1 1 240px">{{ gapLine }}</span><button type="button" class="lk" onClick="{{ seeGap }}" style="margin: 0">Xem những người này</button></div></sc-if><div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 6px; background: #f3f8ff; border: 1px solid #cfe0f7; font-size: 13px; line-height: 20px"><b style="font-weight: 600">Sau khi chốt, hệ thống tự làm</b><span>Gửi thông báo cho {{ closeTo }} để biết kỳ đã xong. Không gửi toàn công ty.</span><span>Khóa điểm của cả kỳ.</span></div><div style="display: flex; justify-content: flex-end; gap: 12px"><button type="button" id="dcloseBack" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doClose }}">Chốt kỳ</button></div></div></div></sc-if>
-<sc-if value="{{ dRet }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Yêu cầu đánh giá lại" class="dlg"><b style="font-size: 18px; font-weight: 600">Yêu cầu {{ c.retWho }} đánh giá lại phiếu {{ c.name }}</b><label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Lý do <span style="color: #b4250d">*</span></span><textarea class="ta" rows="3" value="{{ retWhy }}" onChange="{{ setRet }}" placeholder="Cần bổ sung gì, vì sao" style="border-color: {{ retBd }}"></textarea></label><fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px"><legend style="padding: 0; font-size: 13px; font-weight: 600">Tiêu chí cần xem lại <span style="font-weight: 400; color: #5b5b63">(nên chọn, để người đánh giá biết sửa ở đâu)</span></legend><div style="display: grid; grid-template-columns: 1fr; gap: 3px"><sc-for list="{{ c.retCrits }}" as="k" hint-placeholder-count="6"><label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 19px; cursor: pointer"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.toggle }}" style="width: 16px; height: 16px; margin: 2px 0 0; flex: none"><span>{{ k.label }} <span style="color: #5b5b63">· {{ k.sub }}</span></span></label></sc-for></div></fieldset><sc-if value="{{ retErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập lý do để người đánh giá biết cần sửa gì.</span></sc-if><span style="font-size: 13px; line-height: 19px; color: #4a4a52"><b style="font-weight: 600; color: #323639">Hạn đánh giá lại: {{ retDue }}</b> (2 ngày kể từ hôm nay). Điểm cũ được giữ để sửa. Phiếu quay lại bạn khi người đó gửi lại.</span><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doRet }}">Gửi yêu cầu</button></div></div></div></sc-if>
+<sc-if value="{{ dRet }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Yêu cầu đánh giá lại" class="dlg"><b style="font-size: 18px; font-weight: 600">Yêu cầu {{ c.retWho }} đánh giá lại phiếu của {{ c.name }}</b><label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Lý do <span style="color: #b4250d">*</span></span><textarea class="ta" rows="3" value="{{ retWhy }}" onChange="{{ setRet }}" placeholder="Cần bổ sung gì, vì sao" style="border-color: {{ retBd }}"></textarea></label><fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px"><legend style="padding: 0; font-size: 13px; font-weight: 600">Tiêu chí cần xem lại <span style="font-weight: 400; color: #5b5b63">(nên chọn, để người đánh giá biết sửa ở đâu)</span></legend><div style="display: grid; grid-template-columns: 1fr; gap: 3px"><sc-for list="{{ c.retCrits }}" as="k" hint-placeholder-count="6"><label style="display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 19px; cursor: pointer"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.toggle }}" style="width: 16px; height: 16px; margin: 2px 0 0; flex: none"><span>{{ k.label }} <span style="color: #5b5b63">· {{ k.sub }}</span></span></label></sc-for></div></fieldset><sc-if value="{{ retErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập lý do để người đánh giá biết cần sửa gì.</span></sc-if><span style="font-size: 13px; line-height: 19px; color: #4a4a52"><b style="font-weight: 600; color: #323639">Hạn đánh giá lại: {{ retDue }}</b> (2 ngày kể từ hôm nay). Điểm cũ được giữ để sửa. Phiếu quay lại bạn khi người đó gửi lại.</span><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ closeDlg }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ doRet }}">Gửi yêu cầu</button></div></div></div></sc-if>
 <sc-if value="{{ x.on }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Gửi phiếu" class="dlg" onKeyDown="{{ x.dlgKey }}">
 <b style="font-size: 18px; font-weight: 600">{{ x.title }}</b>
 <sc-if value="{{ x.names }}" hint-placeholder-val="{{ false }}"><span style="line-height: 21px">{{ x.names }}</span></sc-if>
 <sc-if value="{{ x.hasWarn }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 6px; background: #fff7e0; border: 1px solid #f0dfb0; color: #6b4a00; font-size: 13px; line-height: 19px"><b style="font-weight: 600">Xem lại trước khi gửi</b><sc-for list="{{ x.warns }}" as="w" hint-placeholder-count="1"><span>{{ w.t }}</span></sc-for></div></sc-if>
-<span style="line-height: 20px; color: #4a4a52">{{ x.note }}</span>
+<div style="display: flex; flex-direction: column; gap: 4px; line-height: 20px; color: #4a4a52"><span>{{ x.note }}</span><sc-if value="{{ x.note2 }}" hint-placeholder-val="{{ false }}"><span>{{ x.note2 }}</span></sc-if></div>
 <div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ x.cancel }}">Hủy</button><button type="button" id="sendOk" class="ob-btn pri" onClick="{{ x.ok }}">{{ x.okLabel }}</button></div>
 </div></div></sc-if>
 <sc-if value="{{ su.on }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Xác minh danh tính" class="dlg" onKeyDown="{{ su.key }}" style="width: 440px">
@@ -418,13 +434,13 @@ function histOf(p, me) {
 }
 // attendance figures by month of the cycle (10/2026 to 03/2027), last column = the whole cycle
 var MONTHS = ['10/2026', '11/2026', '12/2026', '01/2027', '02/2027', '03/2027'];
-var WORKHEADS = MONTHS.concat(['Cả kỳ']).map(function (t, i) { return { t: t, bg: i === 6 ? '#f4f6f9' : 'transparent' }; });
+var WORKHEADS = MONTHS.concat(['Cả kỳ']).map(function (t, i) { return { t: t, bg: i === 6 ? '#F2F2F2' : 'transparent' }; });
 function workMonths(p) { return [0, 1, 2, 3, 4, 5].map(function (i) { var r = function (t) { return rnd(i + t + p.id + i * 7); }; return [Math.min(100, 93 + r('a') % 8), r('b') % 3, r('o') % 13]; }); }
 function workOf(p) {
   var w = workMonths(p);
   var sum = function (j) { return w.reduce(function (a, x) { return a + x[j]; }, 0); }, all = [Math.round(sum(0) / 6), sum(1), sum(2)];
   return [['Tỷ lệ đi làm', '%'], ['Bổ sung chấm công', 'lần'], ['Làm thêm giờ', 'giờ']].map(function (k, j) {
-    return { t: k[0], u: k[1], cells: w.map(function (a) { return { v: String(a[j]), bg: 'transparent', fw: 400 }; }).concat([{ v: String(all[j]), bg: '#f4f6f9', fw: 600 }]) };
+    return { t: k[0], u: k[1], cells: w.map(function (a) { return { v: String(a[j]), bg: 'transparent', fw: 400 }; }).concat([{ v: String(all[j]), bg: '#F2F2F2', fw: 600 }]) };
   });
 }
 // day each level sent the form, standing in for the signature on the paper form
@@ -504,6 +520,14 @@ function evStat(ctx, p) {
   if (k.a === crs(p).length && k.g) return { t: 'Chưa nhập', bg: '#fff7e0', color: '#6b4a00', tip: '' };
   return { t: 'Đang nhập · thiếu ' + k.n, bg: '#fff7e0', color: '#6b4a00', tip: evLackText(k) };
 }
+// the short label on the list and beside the form title, in the same words as "Việc của tôi": Chưa nhập, Đang nhập, Đủ, chưa gửi, Cần đánh giá lại, Đã gửi, Ở cấp n, Cấp n quá hạn.
+// A late form also carries `full`, the longer label with the days, which only the form title has room for.
+function evPill(ctx, p) {
+  var s = evStat(ctx, p);
+  if (ctx.mode(p) !== 'edit' || ctx.back(p)) return s;
+  var k = evLack(ctx.get(p)), none = k.a === crs(p).length && k.g;
+  return { t: none ? 'Chưa nhập' : k.ok ? 'Đủ, chưa gửi' : 'Đang nhập', bg: '#fff7e0', color: '#6b4a00', tip: none || k.ok ? '' : evLackText(k) };
+}
 // send: straight away for a clean form, otherwise ask first (all scores 3, a gap over 2, or nothing changed after a return)
 function evSame(ctx, p) {
   var r = ctx.retInfo ? ctx.retInfo(p) : null; if (!r || !r.base) return [];
@@ -514,10 +538,10 @@ function evSame(ctx, p) {
 function evWarns(ctx, ps) {
   var w = [];
   ps.forEach(function (p) {
-    var F = ctx.get(p), g = evGaps(ctx, p), who = '', sm = evSame(ctx, p);
-    if (sm.length) w.push({ t: who + 'chưa sửa gì ở ' + sm.join(', ') + ', chỗ cấp trên yêu cầu xem lại. Nếu bạn giữ nguyên thì cứ gửi.' });
-    if (evLack(F).all3) w.push({ t: who + 'cả ' + crs(p).length + ' tiêu chí đều 3 điểm. Nếu đúng là vậy thì cứ gửi.' });
-    if (g.length) w.push({ t: who + 'lệch quá 2 điểm so với cấp dưới ở ' + g.join(', ') + '. Nên xem lại lý do trước khi gửi.' });
+    var F = ctx.get(p), g = evGaps(ctx, p), sm = evSame(ctx, p);
+    if (sm.length) w.push({ t: 'Chưa sửa gì ở ' + sm.join(', ') + ', chỗ cấp trên yêu cầu xem lại. Nếu bạn giữ nguyên thì cứ gửi.' });
+    if (evLack(F).all3) w.push({ t: 'Cả ' + crs(p).length + ' tiêu chí đều 3 điểm. Nếu đúng là vậy thì cứ gửi.' });
+    if (g.length) w.push({ t: g.join(', ') + ': lệch quá 2 điểm so với cấp dưới. Nên xem lại lý do.' });
   });
   return w;
 }
@@ -529,13 +553,15 @@ function evAskSend(ctx, ps) {
 }
 function evDlg(ctx) {
   var d = ctx.self.state.edlg, self = ctx.self;
-  if (!d) return { on: false, title: '', names: '', warns: [], hasWarn: false, note: '', ok: function () {}, cancel: function () {}, okLabel: '', dlgKey: function () {} };
+  if (!d) return { on: false, title: '', names: '', warns: [], hasWarn: false, note: '', note2: '', ok: function () {}, cancel: function () {}, okLabel: '', dlgKey: function () {} };
   var ps = ctx.all.filter(function (p) { return d.ids.indexOf(p.id) >= 0; });
   var cancel = function () { self.setState({ edlg: null }); };
   // confirming never sends: it opens the second-factor box, and only a verified code sends
   var ok = function () { var dd = self.state.edlg; if (!dd) return; self.setState({ edlg: null, su: { what: 'send', ids: dd.ids, code: '', rec: false, err: '' } }); evFocus('sucode'); };
   return { on: true, title: 'Gửi phiếu của ' + ps[0].name + '?', names: '',
-    warns: d.warns, hasWarn: d.warns.length > 0, note: 'Gửi rồi, bạn còn rút lại để sửa được cho đến khi ' + (ctx.final ? 'chốt kỳ.' : 'cấp trên mở phiếu.'), okLabel: 'Xác nhận gửi',
+    warns: d.warns, hasWarn: d.warns.length > 0, note: 'Gửi rồi, bạn còn rút lại để sửa được cho đến khi ' + (ctx.final ? 'chốt kỳ.' : 'cấp trên mở phiếu.'),
+    // below the last level only: who gets to see the scores
+    note2: ctx.final ? '' : 'Cấp trên và CEO thấy điểm sau khi bạn gửi; người được đánh giá không thấy phiếu.', okLabel: 'Xác nhận gửi',
     dlgKey: function (ev) { if (ev.key === 'Escape') cancel(); },
     ok: ok, cancel: cancel };
 }
@@ -617,7 +643,7 @@ function evCols(ctx, p) {
 }
 function evForm(ctx) {
   var p = ctx.cur, self = ctx.self;
-  if (!p) return { on: false, closePop: function () {}, groups: [], heads: [], tots: [], signs: [], gens: [], info: [], hist: [], work: [], wHeads: [], chain: [], bn: { on: false }, pull: { on: false }, st: {} };
+  if (!p) return { on: false, closePop: function () {}, groups: [], heads: [], tots: [], signs: [], gens: [], info: [], hist: [], work: [], wHeads: [], bn: { on: false }, pull: { on: false }, st: {} };
   var m = ctx.mode(p), ed = m === 'edit', F = ctx.get(p), L = ctx.lows(p), C = evCols(ctx, p), k = evLack(F), top = L[L.length - 1], idx = 0, NC = F.s.length;
   var ri = ed && ctx.retInfo ? ctx.retInfo(p) : null, asked = ri && ri.cs ? ri.cs : [], same = ed ? evSame(ctx, p) : [], open = !!self.state.more;
   var pl = !ed && ctx.pull ? ctx.pull(p) : null;
@@ -647,7 +673,7 @@ function evForm(ctx) {
             o.t = v; o.tip = h ? 'Lệch quá 2 điểm so với cấp khác' : ''; o.color = h ? '#6b4a00' : '#323639';
             return t ? withNote(o, pk, LV_NAME[col.l] + ' · lý do cho điểm ' + v, t, h ? 'Lệch quá 2 điểm so với cấp khác.' : '') : o;
           }
-          var b = blank(far ? EV_FAR : ed ? '#f3f8ff' : '#ffffff'); b.tip = far ? 'Lệch quá 2 điểm so với cấp dưới' : '';
+          var b = blank(far ? EV_FAR : '#ffffff'); b.tip = far ? 'Lệch quá 2 điểm so với cấp dưới' : '';
           if (!ed) {
             b.t = m === 'wait' || x == null ? '' : x;
             var mt = m !== 'wait' && x != null && x !== 3 ? (F.n[i] || '').trim() : '';
@@ -679,14 +705,14 @@ function evForm(ctx) {
         }) };
     }) };
   });
-  var st = evStat(ctx, p), hasGap = ed && evGaps(ctx, p).length > 0, fno = formNo(p), anyUp = C.some(function (c) { return c.k === 'up'; });
-  return { on: true, name: p.name, meta: 'Kỳ 4/2027 · 10/2026~03/2027', lvTag: 'LEVEL ' + fno, formTip: FORMS[fno].name + ', dành cho ' + FORMS[fno].who, st: st, info: infoOf(p),
-    offNote: anyUp ? 'cấp trên, hoặc cấp không có' : 'cấp không có',
+  var st0 = evPill(ctx, p), st = st0.full ? { t: st0.full, bg: st0.bg, color: st0.color, tip: st0.tip } : st0, hasGap = ed && evGaps(ctx, p).length > 0, fno = formNo(p);
+  return { on: true, name: p.name, meta: 'Kỳ 4/2027 · 10/2026~03/2027', lv: fno, lvTag: 'LEVEL ' + fno, formTip: FORMS[fno].name + ', dành cho ' + FORMS[fno].who, st: st, info: infoOf(p),
     cols: 'minmax(0, 1fr) 46px repeat(4, 66px)', closePop: function () { setPop(''); },
-    heads: C.map(function (c) { return { n: c.l, gc: (c.l + 2) + ' / ' + (c.l + 3), bg: c.off ? '#d3d7de' : c.k === 'mine' ? '#d6e6fb' : '#e9eef6', color: c.off ? '#4a4a52' : '#323639' }; }),
+    // k: mine = the viewer's own column (white on the band), off = a level above the viewer or not in the chain (dimmed)
+    heads: C.map(function (c) { return { n: c.l, gc: (c.l + 2) + ' / ' + (c.l + 3), k: c.off ? 'off' : c.k === 'mine' ? 'mine' : '', tip: c.k === 'none' ? 'Không có cấp này' : c.off ? 'Cấp trên của bạn' : c.l === 4 ? 'CEO · cấp cuối' : 'Cấp ' + c.l }; }),
     groups: groups, ed: ed, view: !ed,
-    tots: C.map(function (c) { return c.off ? { t: '', bg: EV_OFF } : { bg: 'transparent', t: c.k === 'low' ? fmt(totalOf(formOf(p), ctx.ls(p, c.l))) : c.k === 'pend' || m === 'wait' || k.a ? '' : fmt(totalOf(formOf(p), F.s)) }; }),
-    totNote: ed && k.a ? 'Đã nhập ' + (NC - k.a) + '/' + NC + ' mục. Đủ ' + NC + ' điểm mới tính tổng.' : 'Điểm × hệ số, tối đa 100',
+    tots: C.map(function (c) { return c.off ? { t: '', bg: 'transparent' } : { bg: 'transparent', t: c.k === 'low' ? fmt(totalOf(formOf(p), ctx.ls(p, c.l))) : c.k === 'pend' || m === 'wait' || k.a ? '' : fmt(totalOf(formOf(p), F.s)) }; }),
+    totNote: ed && k.a ? 'Đủ ' + NC + ' tiêu chí mới có tổng' : 'Điểm × hệ số, tối đa 100',
     signs: C.map(function (c) {
       if (c.off) return { a: '', b: '', bg: EV_OFF };
       var mine = c.k === 'mine';
@@ -795,12 +821,14 @@ class Component extends DCLogic {
       mode: function (p) { var s = stOf(p); return s === 'low' ? 'wait' : s === 'done' || st.closed ? 'view' : 'edit'; },
       get: toF, put: function (p, F) { self.setState(function (s0) { var o = Object.assign({}, s0.f); o[p.id] = F; return { f: o }; }); },
       back: function () { return false; },
-      waitText: function (p) { var q = atOf(p), red = q.days > 0 && !q.mine; return q.hold ? 'Tạm dừng' : { t: (q.redo ? 'Cấp ' + q.at + ' đang đánh giá lại' : 'Đang ở cấp ' + q.at) + (red ? ' · quá hạn ' + q.days + ' ngày' : ''), bg: red ? '#fff1f0' : '#F1F3F6', color: red ? '#9c2a0c' : '#4a4a52', tip: '' }; },
+      // late: the list says "Cấp 1 quá hạn" (also when that level is evaluating again), the form title "Ở cấp 1 · quá hạn 5 ngày" or "Cấp 1 đánh giá lại · quá hạn 5 ngày"
+      waitText: function (p) { var q = atOf(p), red = q.days > 0 && !q.mine, lv = 'Cấp ' + q.at, at = 'Ở cấp ' + q.at, lt = ' · quá hạn ' + q.days + ' ngày'; return q.hold ? 'Tạm dừng' : { t: red ? lv + ' quá hạn' : q.redo ? lv + ' đánh giá lại' : at, full: red ? (q.redo ? lv + ' đánh giá lại' : at) + lt : '', bg: red ? '#fff1f0' : '#F1F3F6', color: red ? '#9c2a0c' : '#4a4a52',
+        tip: red ? (q.redo ? lv + ' đang đánh giá lại' : 'Đang ở cấp ' + q.at) + ', quá hạn ' + q.days + ' ngày' : '' }; },
       viewText: function (p) {
         var q = stOf(p) === 'low' ? atOf(p) : null;
         if (q && q.mine) return q.who + ' đang đánh giá lại theo yêu cầu của bạn. Lý do: ' + st.ret[p.id] + ' Hạn đánh giá lại ' + q.due + '. Gửi lại xong, phiếu quay về bạn.';
         if (q) return 'Phiếu chưa đến bạn. ' + (q.hold ? 'Đang tạm dừng ở ' + q.who + ', chờ CFO duyệt đổi người đánh giá.' : q.why + '.');
-        return st.closed ? 'Kỳ đã chốt, phiếu đã khóa.' : 'Bạn đã gửi. Điểm của bạn là điểm chốt của kỳ.' + (lowLv(p).length ? ' Cho đến khi chốt kỳ, bạn còn rút lại để sửa điểm của mình, hoặc yêu cầu cấp dưới đánh giá lại.' : '');
+        return st.closed ? 'Kỳ đã chốt, phiếu đã khóa.' : 'Bạn đã gửi. Điểm của bạn là điểm chốt của kỳ.' + (lowLv(p).length ? ' Rút lại hoặc yêu cầu đánh giá lại được cho đến khi chốt kỳ.' : '');
       },
       // a sent form: the CEO can still send it down again, until the cycle is closed
       retSent: function (p) { return stOf(p) === 'done' && !st.closed; },
@@ -830,17 +858,22 @@ class Component extends DCLogic {
         t: !q ? es.t + (far && !lone ? ' · lệch quá 2' : '') : q.hold ? 'Tạm dừng' : q.redo ? 'Cấp ' + q.at + ' đánh giá lại' : 'Ở cấp ' + q.at + (red ? ' · quá hạn ' + q.days + ' ngày' : '') };
     };
     var list = rows.map(function (t) {
-      var p = t.p, on = P && p.id === P.id, s = stOf(p), B = branch(p).slice(1), up = B.filter(function (x) { return stOf(x) !== 'low'; }).length, nW = st.closed ? 0 : B.filter(function (x) { return stOf(x) === 'wait'; }).length;
-      var G = flagOf(p, !B.length), es = G.es, q = G.q, far = G.far, red = G.red, fl = G.t, hasK = !!kids[p.id], isOpen = hasK && (filtering || !!EX[p.id]);
+      // one line per person: name and the short label. The head of a branch takes two lines: caret, name, role and the label of the head's own form,
+      // then a caption about B, the forms below this person. The role gives way when the line is full and stays in the tooltip of the name
+      var p = t.p, on = P && p.id === P.id, B = branch(p).slice(1), up = B.filter(function (x) { return stOf(x) !== 'low'; }).length, nW = st.closed ? 0 : B.filter(function (x) { return stOf(x) === 'wait'; }).length;
+      // the yellow mark, by the same rule as MH4: the form has reached the CEO (waiting or already sent) and two of the scores the CEO sees on one criterion are more than 2 apart
+      var pl = evPill(ctx, p), far = ctx.mode(p) !== 'wait' && evHasGap(ctx, p), hasK = !!kids[p.id], isOpen = hasK && (filtering || !!EX[p.id]), role = hasK && p.role !== 'Nhân viên' ? (p.role === 'CEO' ? 'CEO ' + DEPT[p.dept] : p.role) : '';
       var tog = function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); if (!hasK || filtering) return; var o = Object.assign({}, EX); if (o[p.id]) delete o[p.id]; else o[p.id] = 1; self.setState({ exp: o, cur: P ? P.id : '' }); };
-      return { name: p.name, role: (p.role === 'CEO' ? 'CEO ' + DEPT[p.dept] : p.role + ' · ' + DEPT[p.dept]), on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : t.d ? '#ffffff' : '#fafafa', bar: on ? '#006BE6' : 'transparent', pad: (12 + t.d * 16) + 'px', fw: t.d < 2 ? 600 : 500, op: hit(p) ? 1 : 0.6,
-        flag: fl, fBg: q && q.hold ? '#F1F3F6' : es.bg, fColor: q && q.hold ? '#4a4a52' : es.color, tip: es.tip,
-        chev: hasK ? (isOpen ? '▾' : '▸') : '', chevTip: hasK ? (isOpen ? 'Thu nhánh này lại' : 'Mở nhánh này') : '', exp: isOpen ? 'true' : 'false', tog: tog,
-        br: B.length ? 'Đã gửi lên CEO ' + up + '/' + B.length + (nW ? ' · ' + nW + ' chờ bạn' : '') : red && q.redo ? 'Quá hạn ' + q.days + ' ngày' : far ? 'Có điểm lệch quá 2' : '', brColor: B.length ? (up === B.length ? '#1d6b3f' : '#4a4a52') : red && q.redo ? '#9c2a0c' : '#6b4a00',
+      return { name: p.name, nmTip: role ? p.name + ' · ' + role : p.name, h: hasK ? '2' : '', role: role, on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : hasK ? '#fafafa' : '#ffffff', bar: on ? '#006BE6' : 'transparent', pad: (8 + t.d * 9) + 'px', fw: hasK ? 600 : 500, op: hit(p) ? 1 : 0.6,
+        flag: pl.t, fBg: pl.bg, fColor: pl.color, tip: pl.tip,
+        // every row keeps the slot of the caret, so people sit one step in from their evaluator
+        chev: hasK ? (isOpen ? '▾' : '▸') : '', noChev: !hasK, chevTip: hasK ? (isOpen ? 'Thu nhánh này lại' : 'Mở nhánh này') : '', exp: isOpen ? 'true' : 'false', tog: tog,
+        cnt: B.length ? 'Cấp dưới: ' + up + '/' + B.length + ' đã đến bạn' + (nW ? ' · ' + nW + ' chờ bạn' : '') : '', cntColor: up === B.length ? '#1d6b3f' : '#4a4a52',
+        gap: far ? 'Có điểm lệch quá 2' : '',
         // a click on a branch head opens its form and unfolds the branch; a second click folds it again
         go: function () { if (on && hasK && !filtering) tog(); else ctx.open(p); } };
     });
-    var f = evForm(ctx); f.bn = { on: false }; f.chain = [];
+    var f = evForm(ctx); f.bn = { on: false };
     // ---- summary table on the closing tab: every criterion, every level, everyone; read-only ----
     var sPlain = plain((st.sq || '').trim());
     var GAPS = ALL.filter(function (p) { return gapOf(p) > 2; }), nGap = GAPS.length, isGap = function (p) { return GAPS.indexOf(p) >= 0; };
@@ -949,8 +982,8 @@ class Component extends DCLogic {
       sumHelp: st.closed ? 'Kỳ đã chốt, bảng chỉ để xem.' : 'Điểm chưa ổn thì bấm tên để mở phiếu: rút lại để sửa điểm của bạn, hoặc yêu cầu cấp dưới đánh giá lại.',
       sd: st.sd, setSd: function (ev) { self.setState({ sd: ev.target.value }); }, sdOpts: [{ v: '', t: 'Tất cả đơn vị (' + N + ')' }].concat(Object.keys(DEPT).map(function (k) { return { v: k, t: DEPT[k] + ' (' + ALL.filter(function (p) { return p.dept === k; }).length + ')' }; })),
       sumNote: st.closed ? 'Kỳ đã chốt · ' + N + ' người' : N + ' người · bạn đã gửi ' + nDone + '/' + N + ' phiếu' + (nDone < N ? '' : ' · đủ phiếu, có thể chốt kỳ') + (nGap ? ' · ' + nGap + ' người có điểm lệch quá 2' : ''),
-      expLabel: filtering ? 'Đang lọc' : allOpen ? 'Thu hết' : 'Mở hết', expOff: filtering, expOp: filtering ? 0.5 : 1, expAll: function () { var o = {}; if (!allOpen) heads.forEach(function (k) { o[k] = 1; }); self.setState({ exp: o, cur: P ? P.id : '' }); },
-      q: st.q, setQ: function (ev) { self.setState({ q: ev.target.value }); }, gap: st.gap, setGap: function (ev) { self.setState({ gap: ev.target.value }); }, gapOpts: [{ v: '', t: 'Độ lệch: tất cả' }, { v: '1', t: 'Lệch quá 2 điểm' }], fOn: !!(st.lf || st.dept || qq || st.gap), fCount: 'Đang hiện ' + queue.length + '/' + N + ' phiếu', clearF: function () { self.setState({ lf: '', dept: '', q: '', gap: '' }); },
+      expOn: !filtering, expLabel: allOpen ? 'Thu hết nhánh' : 'Mở hết nhánh', expAll: function () { var o = {}; if (!allOpen) heads.forEach(function (k) { o[k] = 1; }); self.setState({ exp: o, cur: P ? P.id : '' }); },
+      q: st.q, setQ: function (ev) { self.setState({ q: ev.target.value }); }, gap: st.gap, setGap: function (ev) { self.setState({ gap: ev.target.value }); }, gapOpts: [{ v: '', t: 'Độ lệch: tất cả' }, { v: '1', t: 'Lệch quá 2 điểm' }], fOn: !!(st.lf || st.dept || qq || st.gap), fCount: st.lf || st.dept || qq || st.gap ? 'Đang hiện ' + queue.length + '/' + N + ' phiếu' : '', clearF: function () { self.setState({ lf: '', dept: '', q: '', gap: '' }); },
       lf: st.lf, setLf: function (ev) { self.setState({ lf: ev.target.value }); }, lfOpts: [{ v: '', t: 'Tất cả phiếu (' + (cnt.wait + cnt.low + cnt.done) + ')' }, { v: 'wait', t: 'Cần đánh giá (' + cnt.wait + ')' }, { v: 'low', t: 'Chưa đến lượt (' + cnt.low + ')' }, { v: 'done', t: 'Đã gửi (' + cnt.done + ')' }],
       dept: st.dept, setDept: function (ev) { self.setState({ dept: ev.target.value }); }, deptOpts: [{ v: '', t: 'Tất cả đơn vị' }].concat(Object.keys(DEPT).map(function (k) { return { v: k, t: DEPT[k] + ' (' + ALL.filter(function (p) { return p.dept === k && inL(p); }).length + ')' }; })),
       list: list, listEmpty: !list.length, hasCur: !!P, noCur: !P, c: c, f: f, x: evDlg(ctx), su: evSu(self, function (u) { if (u.what === 'close') { self.setState({ closed: true, sg: false, dlg: '' }); self.say('Đã chốt kỳ. Hệ thống đã báo cho CFO và CTO.'); } else ctx.onSent(ctx.all.filter(function (p) { return u.ids.indexOf(p.id) >= 0; })); }),

@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 
 <sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><b>Đã duyệt kế hoạch.</b> Kỳ mở từ 01/04/2027: hệ thống mở {{ nP }} phiếu và báo 13 người đánh giá. Trong kỳ, bạn vẫn sửa được hạn và duyệt đề nghị đổi người đánh giá, thêm người do HR gửi.</div>
+<div style="padding: 12px 16px; border-radius: 8px; background: #e8f7ee; border: 1px solid #bfe3cc; color: #1d6b3f; line-height: 20px"><b>Đã duyệt kế hoạch.</b> Kỳ mở từ 01/04/2027: hệ thống mở 33 phiếu và báo 13 người đánh giá. Trong kỳ, bạn vẫn sửa được hạn và duyệt đề nghị đổi người đánh giá, thêm người do HR gửi.</div>
 </sc-if>
 <sc-if value="{{ returned }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 12px 16px; border-radius: 8px; background: #fff1f0; border: 1px solid #f3cfc6; color: #b4250d; line-height: 20px"><b>Đã trả về HR.</b> Kế hoạch về trạng thái Nháp; HR nhận thông báo kèm lý do của bạn.</div>
@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 2</span><input class="ob-in" type="text" value="{{ f.d2 }}" onChange="{{ on.d2 }}" aria-invalid="{{ bad.d2 }}" style="border-color: {{ bd.d2 }}"><sc-if value="{{ bad.d2 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d2 }}</span></sc-if></label>
 <label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CẤP 3</span><input class="ob-in" type="text" value="{{ f.d3 }}" onChange="{{ on.d3 }}" aria-invalid="{{ bad.d3 }}" style="border-color: {{ bd.d3 }}"><sc-if value="{{ bad.d3 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d3 }}</span></sc-if></label>
 <label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CEO</span><input class="ob-in" type="text" value="{{ f.ceo }}" onChange="{{ on.ceo }}" aria-invalid="{{ bad.ceo }}" style="border-color: {{ bd.ceo }}"><sc-if value="{{ bad.ceo }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.ceo }}</span></sc-if></label>
-<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">HẠN CHỐT KẾT QUẢ</span><input class="ob-in" type="text" value="{{ f.d5 }}" onChange="{{ on.d5 }}" aria-invalid="{{ bad.d5 }}" style="border-color: {{ bd.d5 }}"><sc-if value="{{ bad.d5 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d5 }}</span></sc-if></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span class="ob-cap">CHỐT KỲ</span><input class="ob-in" type="text" value="{{ f.d5 }}" onChange="{{ on.d5 }}" aria-invalid="{{ bad.d5 }}" style="border-color: {{ bd.d5 }}"><sc-if value="{{ bad.d5 }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">{{ err.d5 }}</span></sc-if></label>
 </div>
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border-radius: 6px; background: #fff7e0; color: #6b4a00; font-size: 13px; line-height: 19px"><span style="flex: 1 1 300px">Gợi ý: nới hạn CEO đến 13/05 để còn thời gian đánh giá lại khi cần.</span><button type="button" class="ob-btn" onClick="{{ extend }}" style="height: 30px; font-size: 13px">{{ extendLabel }}</button></div>
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="flex: 1 1 240px; font-size: 13px; line-height: 19px; color: {{ saveColor }}">{{ saveNote }}</span><sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ cancelDue }}">Hủy thay đổi</button></sc-if><button type="button" class="ob-btn" disabled="{{ cantSave }}" onClick="{{ saveDue }}" style="background: {{ saveBg }}; border-color: {{ saveBg }}; color: {{ saveCo }}; cursor: {{ saveCur }}">Lưu hạn mới</button></div>
@@ -146,7 +146,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <span>Finance</span><span class="ob-bar" style="width: 47%"></span><b>7</b>
 <span>VCN</span><span class="ob-bar" style="width: 40%"></span><b>{{ nV }}</b>
 <span>AIX</span><span class="ob-bar" style="width: 27%"></span><b>4</b>
-<span>HCM</span><span class="ob-bar" style="width: 7%"></span><b>1</b>
+<span>HCM</span><span class="ob-bar" style="width: 7%"></span><b>{{ nH }}</b>
 </div>
 </section>
 <section class="ob-card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px">
@@ -183,7 +183,7 @@ var PROPS = [
     ask: 'Thêm Internship (HCM) vào kỳ?', askText: 'Mở phiếu ngay cho ' + OANH + ' (cấp 2). Hạn cấp 2 là 17/04, còn 2 ngày.', askOk: 'Thêm vào kỳ', done: 'Đã mở phiếu cho ' + OANH + '.', no: 'Giữ nguyên danh sách, không mở phiếu' }
 ];
 var F0 = { d1: '10/04/2027', d2: '17/04/2027', d3: '24/04/2027', ceo: '08/05/2027', d5: '15/05/2027' };
-var FK = ['d1', 'd2', 'd3', 'ceo', 'd5'], FN = { d1: 'Cấp 1', d2: 'Cấp 2', d3: 'Cấp 3', ceo: 'CEO', d5: 'Chốt kết quả' };
+var FK = ['d1', 'd2', 'd3', 'ceo', 'd5'], FN = { d1: 'Cấp 1', d2: 'Cấp 2', d3: 'Cấp 3', ceo: 'CEO', d5: 'Chốt kỳ' };
 function pd(str) {
   var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(str || '').trim());
   if (!m) return null;
@@ -246,7 +246,7 @@ class Component extends DCLogic {
       say: st.say,
       stText: m[0], stBg: m[1], stColor: m[2],
       asks: ASKS.map(function (a) { var d = st.dec[a.id]; return { tag: a.tag, title: a.title, body: a.body, alt: a.alt, open: !d && st.mode === 'pending', done: !!d, result: d === 'yes' ? 'theo đề xuất của HR' : a.res, yes: decide(a, 'yes'), no: decide(a, 'no'), undo: decide(a, '') }; }),
-      info: INFO, nP: 33, nV: 6,
+      info: INFO, nP: 33 + (st.prop.b && st.prop.b.ok ? 1 : 0) + (st.prop.c && st.prop.c.ok ? 1 : 0), nV: 6 + (st.prop.b && st.prop.b.ok ? 1 : 0), nH: 1 + (st.prop.c && st.prop.c.ok ? 1 : 0),
       askLabel: nLeft ? 'Còn ' + nLeft + ' ý kiến' : 'Đã quyết ' + ASKS.length + '/' + ASKS.length,
       canApprove: st.mode === 'pending' && !nLeft, blocked: st.mode === 'pending' && nLeft > 0, notReason: !st.reason,
       blockText: 'Còn ' + nLeft + ' ý kiến chưa quyết',

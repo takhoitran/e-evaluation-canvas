@@ -31,7 +31,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .sec-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:11px;background:#323639;color:#fff;font-size:12px;font-weight:700}
 .opt:hover{background:#f4f8fe !important}
 .in1{height:32px;padding:0 10px;border:1px solid #d4d4d8;border-radius:6px;font-family:inherit;font-size:14px;box-sizing:border-box;background:#fff;color:#323639}
-select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
+.m1-list{container-type:inline-size}
+.m1-tb{flex:none;display:flex;align-items:center;gap:8px 12px;padding:8px 16px;border-bottom:1px solid #E4E4E7}
+.m1-tb-f{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0}
+.m1-tb-a{flex:none;margin-left:auto;display:inline-flex;gap:8px}
+@container (max-width:1000px){.m1-tb{flex-wrap:wrap}.m1-tb-f{order:3;flex:1 1 100%}}
+.m1-seg{flex:none;display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:#ECEEF2}
+.m1-seg button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:6px;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:#4a4a52;white-space:nowrap;cursor:pointer}
+.m1-seg button:hover{color:#1f2329}
+.m1-seg button[aria-pressed="true"]{background:#ffffff;color:#0052b0;box-shadow:0 0 0 1px #d4d4d8,0 1px 2px rgba(17,24,39,.08)}
+.m1-seg b{font-weight:700;font-variant-numeric:tabular-nums}
+.m1-q{display:inline-flex;align-items:center;height:32px;padding:0 10px;border:1px solid #dcdfe4;border-radius:6px;background:#ffffff;font-family:inherit;font-size:13px;color:#3f3f46;white-space:nowrap;cursor:pointer}
+.m1-q:hover{background:#f4f5f7;border-color:#c9ced6}
+.m1-sc{scrollbar-width:thin;scrollbar-color:#c4c9d1 transparent}
+.m1-row:hover{box-shadow:inset 0 0 0 999px rgba(0,107,230,.04)}
+.m1-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
+.m1-act{display:inline-flex;align-items:center;justify-content:center;width:116px;height:32px;padding:0;box-sizing:border-box;border-radius:6px;border:1px solid #c9ced6;background:#ffffff;color:#0052b0;font-family:inherit;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer}
+.m1-act:hover{background:#f3f8ff;border-color:#9db8dc;color:#0052b0}
+.m1-pri{background:#006BE6;border-color:#006BE6;color:#ffffff}
+.m1-pri:hover{background:#005bc4;border-color:#005bc4;color:#ffffff}
+.m1-gap{flex:none;display:inline-block;width:11px;height:11px;box-sizing:border-box;background:#fdecc0;border:1px solid #c99a1d}
 </style>
 </helmet>
 <div style="position: relative; height: {{ rootH }}; display: flex; flex-direction: column; overflow: hidden; background: #F1F3F6; font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #323639; font-size: 14px">
@@ -39,112 +58,92 @@ select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
 <dc-import name="OBeeHeader" active="m1" uname="{{ uname }}" urole="{{ urole }}" uinit="{{ uinit }}" hint-size="100%,50px"></dc-import>
 <div style="flex: none; display: flex; align-items: flex-end; gap: 2px; min-height: 38px; padding: 0 8px; box-sizing: border-box; background: #ffffff; border-bottom: 1px solid #E4E4E7; overflow-x: auto">
 <span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; color: #52525b; font-size: 13px; white-space: nowrap">Tổng quan</span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; background: #F1F3F6; color: #0066E6; font-size: 13px; font-weight: 500; white-space: nowrap">Việc của tôi · Đánh giá</span>
-<sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}"><a href="QuyTrinh.dc.html" style="margin-left: auto; align-self: center; padding: 0 8px; font-size: 12px; color: #71717A; text-decoration: none; white-space: nowrap">‹ Về sơ đồ quy trình</a></sc-if>
+<sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}"><a href="QuyTrinh.dc.html" style="margin-left: auto; align-self: center; padding: 0 8px; font-size: 13px; color: #5b6472; text-decoration: none; white-space: nowrap">‹ Về sơ đồ quy trình</a></sc-if>
 </div>
-<div class="ob-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
-<main style="box-sizing: border-box; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 16px">
 
-<header style="display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Việc của tôi · Kỳ đánh giá tháng 4/2027</h1><span class="pill" style="background: #e8f1fd; color: #0052b0">Đang đánh giá</span>
-<div style="margin-left: auto; display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed #a1a1aa; background: #ffffff; font-size: 12px; color: #52525b"><b style="font-weight: 700; color: #323639">DEMO</b><span>Vai:</span><sc-for list="{{ roles }}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{ d.go }}" aria-pressed="{{ d.on }}" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid {{ d.bd }}; background: {{ d.bg }}; color: {{ d.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ d.label }}</button></sc-for><span style="margin-left: 6px">Ngày:</span><sc-for list="{{ days }}" as="d" hint-placeholder-count="2"><button type="button" onClick="{{ d.go }}" aria-pressed="{{ d.on }}" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid {{ d.bd }}; background: {{ d.bg }}; color: {{ d.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ d.label }}</button></sc-for><button type="button" class="lk lk-mute" onClick="{{ reset }}" style="font-size: 12px; margin: 0">↺ Làm lại</button></div></div>
+<main style="flex: 1 1 auto; min-height: 0; box-sizing: border-box; padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+
+<header style="flex: none; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Việc của tôi · Kỳ đánh giá tháng 4/2027</h1><span class="m1-pill" style="background: #e8f1fd; color: #0052b0">Đang đánh giá</span>
+<div style="margin-left: auto; display: flex; gap: 5px; align-items: center; padding: 5px 8px; border-radius: 8px; border: 1px dashed #a1a1aa; background: #ffffff; font-size: 13px; color: #52525b"><b style="font-weight: 700; color: #323639">DEMO</b><span>Vai:</span><sc-for list="{{ roles }}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{ d.go }}" aria-pressed="{{ d.on }}" style="height: 28px; padding: 0 9px; border-radius: 14px; border: 1px solid {{ d.bd }}; background: {{ d.bg }}; color: {{ d.color }}; font-family: inherit; font-size: 13px; white-space: nowrap; cursor: pointer">{{ d.label }}</button></sc-for><span style="margin-left: 4px">Ngày:</span><sc-for list="{{ days }}" as="d" hint-placeholder-count="2"><button type="button" onClick="{{ d.go }}" aria-pressed="{{ d.on }}" style="height: 28px; padding: 0 9px; border-radius: 14px; border: 1px solid {{ d.bd }}; background: {{ d.bg }}; color: {{ d.color }}; font-family: inherit; font-size: 13px; white-space: nowrap; cursor: pointer">{{ d.label }}</button></sc-for><button type="button" class="lk lk-mute" onClick="{{ reset }}" style="margin: 0; white-space: nowrap">↺ Làm lại</button></div></div>
 <div style="font-size: 14px; line-height: 20px">Bạn là <b>{{ uTitle }}</b>, đánh giá <b>{{ uN }} người ở {{ uLv }}</b>. Hạn của bạn: <b>{{ uDue }}</b> · <b style="color: {{ leftColor }}">{{ left }}</b></div>
 </header>
 
-<sc-if value="{{ bannerOn }}" hint-placeholder-val="{{ true }}"><section role="status" style="display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-radius: 8px; border: 1px solid #b9d3f7; background: #eef5fe; flex-wrap: wrap">
-<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 21px"><span><b style="font-weight: 600">Kế hoạch kỳ 4/2027 đã được CFO duyệt.</b> Xem danh sách người bạn đánh giá; thừa hoặc thiếu người thì báo ngay. Đúng thì không cần làm gì.</span></div>
-<!-- MH1-REV3 --><sc-if value="{{ bannerGo }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ goList }}" style="background: #006BE6; border-color: #006BE6; color: #ffffff">Xem danh sách của tôi</button></sc-if>
+<sc-if value="{{ bannerOn }}" hint-placeholder-val="{{ true }}"><section role="status" style="flex: none; display: flex; gap: 16px; align-items: center; padding: 8px 16px; border-radius: 8px; border: 1px solid #b9d3f7; background: #eef5fe; flex-wrap: wrap">
+<div style="flex: 1 1 520px; font-size: 14px; line-height: 21px"><b style="font-weight: 600">Kế hoạch kỳ 4/2027 đã được CFO duyệt.</b> Xem danh sách người bạn đánh giá; thừa hoặc thiếu người thì báo ngay. Đúng thì không cần làm gì.</div>
+<sc-if value="{{ bannerGo }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ goList }}" style="background: #006BE6; border-color: #006BE6; color: #ffffff">Xem danh sách của tôi</button></sc-if>
 <button type="button" class="lk lk-mute" onClick="{{ closeBanner }}" aria-label="Đóng thông báo" style="margin: 0">Đóng</button>
 </section></sc-if>
 
+<div style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 350px; grid-template-rows: minmax(0, 1fr); gap: 16px">
 
-<div style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start">
-<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
-
-<div style="display: grid; grid-template-columns: {{ tileCols }}; gap: 12px">
-<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" aria-pressed="{{ t.on }}" class="ob-card" style="padding: 12px 16px; text-align: left; font-family: inherit; color: #323639; cursor: pointer; display: flex; flex-direction: column; gap: 2px; border: {{ t.bd }}; background: {{ t.bg }}"><span style="font-size: 13px; color: #5b5b63">{{ t.label }}</span><b style="font-size: 24px; line-height: 30px; font-weight: 600">{{ t.n }}</b><span style="font-size: 12px; line-height: 16px; color: {{ t.subColor }}">{{ t.sub }}</span></button></sc-for>
+<section class="ob-card m1-list" aria-label="Danh sách của tôi" style="display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden">
+<div class="m1-tb">
+<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; white-space: nowrap">Danh sách của tôi</h2>
+<div class="m1-tb-f"><div class="m1-seg" role="group" aria-label="Lọc theo trạng thái"><sc-for list="{{ segs }}" as="t" hint-placeholder-count="4"><button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.go }}"><span>{{ t.label }}</span><b>{{ t.n }}</b></button></sc-for></div>
+<input class="in1" type="text" value="{{ q }}" onChange="{{ setFind }}" placeholder="Tìm theo tên" aria-label="Tìm theo tên" style="flex: 0 1 200px; width: 200px; min-width: 120px"></div>
+<sc-if value="{{ showBtns }}" hint-placeholder-val="{{ true }}"><span class="m1-tb-a"><button type="button" class="m1-q" onClick="{{ startSel }}">Báo sai người</button><button type="button" class="m1-q" onClick="{{ openMiss }}">＋ Báo thiếu người</button></span></sc-if>
 </div>
+<sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><div style="flex: none; padding: 8px 16px; background: #eef5fe; border-bottom: 1px solid #cfe0f7; font-size: 14px; line-height: 20px; color: #0b3d80">Tích người không thuộc danh sách của bạn. Nếu cả nhóm không thuộc bạn, tích ô của nhóm.</div></sc-if>
 
-<section class="ob-card" style="overflow: clip">
-<div class="sec-h"><b style="font-size: 16px; font-weight: 600">{{ tabTitle }}</b><span style="font-size: 13px; color: #5b5b63">{{ tabDesc }}</span><sc-if value="{{ showListBtns }}" hint-placeholder-val="{{ true }}"><span style="margin-left: auto; display: inline-flex; gap: 8px"><button type="button" class="ob-btn" onClick="{{ startSel }}">Chọn để báo sai</button><button type="button" class="ob-btn" onClick="{{ openMiss }}">＋ Báo thiếu người</button></span></sc-if></div>
-<sc-if value="{{ canF }}" hint-placeholder-val="{{ true }}"><div role="search" aria-label="Bộ lọc" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid #E4E4E7">
-<input class="in1" type="text" value="{{ f.q }}" onChange="{{ setQ1 }}" placeholder="Tìm theo tên" aria-label="Tìm theo tên" style="width: 160px">
-<sc-if value="{{ hasDept }}" hint-placeholder-val="{{ false }}"><select class="in1" aria-label="Đơn vị" value="{{ f.dept }}" onChange="{{ setDept }}"><sc-for list="{{ deptOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></sc-if>
-<sc-if value="{{ hasGrp }}" hint-placeholder-val="{{ true }}"><select class="in1" aria-label="Nhóm" value="{{ f.grp1 }}" onChange="{{ setGrp }}" style="max-width: 200px"><sc-for list="{{ grpOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></sc-if>
-<sc-if value="{{ hasPts }}" hint-placeholder-val="{{ true }}"><select class="in1" aria-label="Điểm cấp dưới" value="{{ f.pts }}" onChange="{{ setPts }}"><sc-for list="{{ ptsOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></sc-if>
-<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 8px"><span role="status" style="font-size: 13px; color: #4a4a52">{{ fCount }}</span><sc-if value="{{ fOn }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk" onClick="{{ clearF }}" style="margin: 0">Bỏ lọc</button></sc-if></span>
-</div></sc-if>
-<sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 16px; background: #eef5fe; border-bottom: 1px solid #cfe0f7; font-size: 14px; line-height: 20px; color: #0b3d80">Tích người không thuộc danh sách của bạn. Nếu cả nhóm không thuộc bạn, tích ô của nhóm.</div></sc-if>
+<div class="m1-sc" role="table" aria-label="Người bạn đánh giá" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
+<sc-if value="{{ showHead }}" hint-placeholder-val="{{ true }}"><div role="row" style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: {{ cols }}; gap: 12px; align-items: end; padding: 6px 16px; background: #fafafa; border-bottom: 1px solid #E4E4E7; font-size: 13px; line-height: 18px; font-weight: 600; color: #5b6472"><sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><span></span></sc-if><span role="columnheader">Người được đánh giá</span><span role="columnheader">Trạng thái</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="text-align: center; white-space: nowrap">Tổng điểm (tối đa 100)</span><span style="display: flex; justify-content: center"><sc-for list="{{ heads }}" as="h" hint-placeholder-count="2"><span role="columnheader" style="flex: 0 0 96px; text-align: center; color: {{ h.color }}">{{ h.t }}</span></sc-for></span></span><span></span></div></sc-if>
 
-<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}"><div>
-<sc-if value="{{ hasMiss }}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 16px; background: #fafafa; border-bottom: 1px solid #E4E4E7"><b style="font-weight: 600">Người bạn báo thiếu</b> <span style="font-size: 13px; color: #5b5b63">chưa có trong danh sách, chờ HR kiểm tra</span></div>
-<sc-for list="{{ missRows }}" as="m" hint-placeholder-count="1"><div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 16px 8px 28px; border-bottom: 1px solid #F0F0F2; background: #fffaf5">
-<div style="display: flex; flex-direction: column"><b style="font-weight: 600">{{ m.name }}</b><span style="font-size: 13px; color: #5b5b63">{{ m.role }}</span></div>
-<span style="font-size: 13px; color: #3f3f46">{{ m.note }}</span>
-<span style="justify-self: end; display: inline-flex; align-items: center; gap: 10px"><span class="pill" style="background: #fdeee0; color: #9a3412">Đã báo thiếu · chờ HR</span><button type="button" class="lk lk-mute" onClick="{{ m.undo }}" style="margin: 0">Rút lại</button></span>
+<sc-if value="{{ showMiss }}" hint-placeholder-val="{{ false }}"><div role="row" style="display: flex; align-items: center; min-height: 32px; box-sizing: border-box; padding: 2px 16px; background: #f6f7f9; border-bottom: 1px solid #E4E4E7; font-size: 13px; line-height: 18px"><span role="cell"><b style="font-weight: 600">Người bạn báo thiếu</b><span style="color: #5b6472"> · chưa có trong danh sách, chờ HR kiểm tra</span></span></div>
+<sc-for list="{{ missRows }}" as="m" hint-placeholder-count="1"><div role="row" class="m1-row" title="{{ m.note }}" style="display: grid; grid-template-columns: {{ cols }}; gap: 12px; align-items: center; min-height: 50px; box-sizing: border-box; padding: 0 16px; border-bottom: 1px solid #F0F0F2; background: #fffaf5"><sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+<div role="cell" style="display: flex; flex-direction: column; min-width: 0; padding: 6px 0"><b style="font-size: 15px; line-height: 20px; font-weight: 600; color: #1f2329; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.name }}</b><span style="font-size: 13px; line-height: 18px; color: #5b6472; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ m.role }}</span></div>
+<span role="cell"><span class="m1-pill" style="background: #fdeee0; color: #9a3412">Đã báo thiếu · chờ HR</span></span>
+<span role="cell"></span>
+<span role="cell" style="justify-self: end"><button type="button" class="m1-act" onClick="{{ m.undo }}" aria-label="Rút lại báo thiếu {{ m.name }}">Rút lại</button></span>
 </div></sc-for></sc-if>
-<sc-if value="{{ noList }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px 16px; color: #4a4a52">Không có ai khớp bộ lọc. Bấm Bỏ lọc để xem lại tất cả.</div></sc-if>
-<sc-if value="{{ showHead }}" hint-placeholder-val="{{ true }}"><div class="ob-cap" style="display: grid; grid-template-columns: {{ listCols }}; gap: 12px; padding: {{ listPad }}; border-bottom: 1px solid #E4E4E7"><sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><span></span></sc-if><span>NGƯỜI ĐƯỢC ĐÁNH GIÁ</span><span>PHIẾU CỦA BẠN</span><span>ĐIỂM CẤP DƯỚI</span><span></span></div></sc-if>
-<sc-for list="{{ listItems }}" as="li" hint-placeholder-count="5">
-<sc-if value="{{ li.isHead }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 40px; padding: 4px 16px; box-sizing: border-box; background: #fafafa; border-bottom: 1px solid #E4E4E7"><sc-if value="{{ li.showCb }}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{ li.chk }}" aria-label="Chọn cả {{ li.name }}" onClick="{{ li.toggle }}" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0 -6px 0 -8px; border: 0; background: transparent; cursor: pointer; padding: 0"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; border: 2px solid {{ li.cbBd }}; background: {{ li.cbBg }}; color: #ffffff; font-size: 12px; font-weight: 700; box-sizing: border-box">{{ li.cbMark }}</span></button></sc-if><b style="font-weight: 600">{{ li.name }}</b><span style="font-size: 13px; color: #5b5b63">{{ li.meta }}</span><span style="margin-left: auto; display: inline-flex; align-items: center; gap: 10px"><sc-if value="{{ li.reported }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: #fdeee0; color: #9a3412">Đã báo cả nhóm · chờ HR</span><button type="button" class="lk lk-mute" onClick="{{ li.undo }}" style="margin: 0">Rút lại</button></sc-if></span></div></sc-if>
 
-<sc-if value="{{ li.isRow }}" hint-placeholder-val="{{ true }}"><div onClick="{{ li.toggle }}" style="display: grid; grid-template-columns: {{ li.cols }}; gap: 12px; align-items: center; padding: {{ li.pad }}; border-bottom: 1px solid #F0F0F2; background: {{ li.bg }}; cursor: {{ li.cursor }}">
-<sc-if value="{{ li.showCol }}" hint-placeholder-val="{{ false }}"><span><sc-if value="{{ li.showCb }}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{ li.chk }}" aria-label="Chọn {{ li.name }}" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -7px -8px; border: 0; background: transparent; cursor: pointer; padding: 0"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; border: 2px solid {{ li.cbBd }}; background: {{ li.cbBg }}; color: #ffffff; font-size: 12px; font-weight: 700; box-sizing: border-box">{{ li.cbMark }}</span></button></sc-if></span></sc-if>
-<div style="display: flex; flex-direction: column"><b style="font-weight: 600">{{ li.name }}</b><span style="font-size: 13px; color: #5b5b63">{{ li.role }}</span></div>
-<span style="font-size: 13px; color: {{ li.whereColor }}"><sc-if value="{{ li.showWhere }}" hint-placeholder-val="{{ true }}">{{ li.where }}</sc-if><sc-if value="{{ li.reported }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: #fdeee0; color: #9a3412">{{ li.repText }}</span></sc-if></span>
-<span style="display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center"><sc-for list="{{ li.chips }}" as="c" hint-placeholder-count="2"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ true }}"><button type="button" title="{{ c.tip }}" aria-label="{{ c.lab }}" onClick="{{ c.go }}" style="display: inline-flex; gap: 5px; height: 28px; align-items: center; padding: 0 8px; border: 1px solid #b9d3f5; border-radius: 6px; font-family: inherit; font-size: 13px; white-space: nowrap; background: {{ c.bg }}; color: {{ c.color }}; cursor: pointer">{{ c.t }}<b style="font-weight: {{ c.fw }}">{{ c.v }}</b></button></sc-if><sc-if value="{{ c.off }}" hint-placeholder-val="{{ false }}"><span title="{{ c.tip }}" style="display: inline-flex; gap: 5px; height: 28px; align-items: center; padding: 0 8px; border-radius: 6px; font-size: 13px; white-space: nowrap; background: {{ c.bg }}; color: {{ c.color }}">{{ c.t }}<b style="font-weight: {{ c.fw }}">{{ c.v }}</b></span></sc-if></sc-for><sc-if value="{{ li.gap }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: #fff7e0; color: #6b4a00">{{ li.gap }}</span></sc-if></span>
-<span style="justify-self: end"><sc-if value="{{ li.canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk lk-mute" onClick="{{ li.undo }}" style="margin: 0">Rút lại</button></sc-if><span style="display: inline-flex; align-items: center; gap: 8px"><sc-if value="{{ li.canView }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ li.view }}" aria-label="Xem điểm của {{ li.name }}" style="color: #0052b0">Xem điểm</button></sc-if><sc-if value="{{ li.linked }}" hint-placeholder-val="{{ false }}"><a class="ob-btn" href="MH4-PhieuDanhGia.dc.html" onClick="{{ li.open }}" aria-label="{{ li.btn }} {{ li.name }}" style="text-decoration: none; background: #006BE6; color: #ffffff; border-color: #006BE6">{{ li.btn }}</a></sc-if></span></span>
+<sc-for list="{{ listItems }}" as="li" hint-placeholder-count="6">
+<sc-if value="{{ li.isHead }}" hint-placeholder-val="{{ false }}"><div role="row" style="display: flex; align-items: center; gap: 12px; min-height: 32px; box-sizing: border-box; padding: 2px 16px; background: #f6f7f9; border-bottom: 1px solid #E4E4E7; font-size: 13px; line-height: 18px"><sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 28px; display: inline-flex"><sc-if value="{{ li.showCb }}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{ li.chk }}" aria-label="Chọn cả {{ li.name }}" onClick="{{ li.toggle }}" style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: -5px; border: 0; background: transparent; cursor: pointer; padding: 0"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; border: 2px solid {{ li.cbBd }}; background: {{ li.cbBg }}; color: #ffffff; font-size: 13px; line-height: 1; font-weight: 700; box-sizing: border-box">{{ li.cbMark }}</span></button></sc-if></span></sc-if><span role="cell" style="min-width: 0"><b style="font-weight: 600">{{ li.name }}</b><span style="color: #5b6472">{{ li.meta }}</span></span><sc-if value="{{ li.reported }}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; display: inline-flex; align-items: center; gap: 8px"><span class="m1-pill" style="background: #fdeee0; color: #9a3412">Đã báo cả nhóm · chờ HR</span><button type="button" class="m1-act" onClick="{{ li.undo }}" aria-label="Rút lại báo cho {{ li.name }}" style="height: 28px">Rút lại</button></span></sc-if></div></sc-if>
+
+<sc-if value="{{ li.isRow }}" hint-placeholder-val="{{ true }}"><div role="row" class="m1-row" onClick="{{ li.toggle }}" style="display: grid; grid-template-columns: {{ cols }}; gap: 12px; align-items: center; min-height: 50px; box-sizing: border-box; padding: 0 16px; border-bottom: 1px solid #F0F0F2; background: {{ li.bg }}; cursor: {{ li.cursor }}">
+<sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><span role="cell" style="display: inline-flex"><sc-if value="{{ li.showCb }}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{ li.chk }}" aria-label="Chọn {{ li.name }}" style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: -5px; border: 0; background: transparent; cursor: pointer; padding: 0"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 4px; border: 2px solid {{ li.cbBd }}; background: {{ li.cbBg }}; color: #ffffff; font-size: 13px; line-height: 1; font-weight: 700; box-sizing: border-box">{{ li.cbMark }}</span></button></sc-if></span></sc-if>
+<div role="cell" style="display: flex; flex-direction: column; min-width: 0; padding: 6px 0"><b title="{{ li.name }}" style="font-size: 15px; line-height: 20px; font-weight: 600; color: #1f2329; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ li.name }}</b><span style="font-size: 13px; line-height: 18px; color: #5b6472; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ li.role }}</span></div>
+<span role="cell" style="display: flex; align-items: center; gap: 8px; min-width: 0"><span class="m1-pill" style="background: {{ li.stBg }}; color: {{ li.stColor }}">{{ li.st }}</span><sc-if value="{{ li.gap }}" hint-placeholder-val="{{ false }}"><span class="m1-gap" role="img" aria-label="{{ li.gap }}" title="{{ li.gap }}"></span></sc-if><sc-if value="{{ li.det }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; line-height: 18px; white-space: nowrap; color: {{ li.detColor }}">{{ li.det }}</span></sc-if></span>
+<span style="align-self: stretch; display: flex; justify-content: center"><sc-for list="{{ li.cells }}" as="c" hint-placeholder-count="2"><span role="cell" title="{{ c.tip }}" style="flex: 0 0 96px; display: flex; align-items: center; justify-content: center; background: {{ c.bg }}"><span style="font-size: {{ c.fs }}; line-height: 28px; font-weight: {{ c.fw }}; font-variant-numeric: tabular-nums; color: {{ c.color }}">{{ c.v }}</span></span></sc-for></span>
+<span role="cell" style="justify-self: end; display: inline-flex"><sc-if value="{{ li.actPri }}" hint-placeholder-val="{{ true }}"><a class="m1-act m1-pri" href="MH4-PhieuDanhGia.dc.html" onClick="{{ li.open }}" aria-label="{{ li.btn }} {{ li.name }}">{{ li.btn }}</a></sc-if><sc-if value="{{ li.actView }}" hint-placeholder-val="{{ false }}"><a class="m1-act" href="MH4-PhieuDanhGia.dc.html" onClick="{{ li.open }}" aria-label="{{ li.btn }} của {{ li.name }}">{{ li.btn }}</a></sc-if><sc-if value="{{ li.canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" class="m1-act" onClick="{{ li.undo }}" aria-label="Rút lại báo sai cho {{ li.name }}">Rút lại</button></sc-if></span>
 </div></sc-if>
 </sc-for>
-<sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><div style="position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #ffffff; border-top: 1px solid #E4E4E7; box-shadow: 0 -4px 12px rgba(17, 24, 39, 0.06)"><b style="font-weight: 600">Đã chọn: {{ selSummary }}</b><button type="button" class="ob-btn" onClick="{{ cancelSel }}" style="margin-left: auto">Hủy</button><button type="button" class="ob-btn" aria-disabled="{{ noPicked }}" onClick="{{ openSel }}" style="background: {{ selBtnBg }}; border-color: {{ selBtnBg }}; color: {{ selBtnColor }}">Báo HR ({{ nPicked }})</button></div></sc-if>
-<div style="padding: 10px 16px; font-size: 13px; line-height: 19px; color: #3f3f46; background: #f8fbff">Danh sách lấy theo sơ đồ tổ chức lúc CFO duyệt kế hoạch (31/03, 09:30). Đổi người đánh giá luôn cần CFO duyệt; điểm người sai đã nhập sẽ bị xóa khi chuyển.</div>
-</div></sc-if>
 
-<sc-if value="{{ isWork }}" hint-placeholder-val="{{ false }}"><div>
-<div class="ob-cap" style="display: grid; grid-template-columns: {{ workCols }}; gap: 12px; padding: 10px 16px; background: #fafafa; border-bottom: 1px solid #E4E4E7"><span>NGƯỜI ĐƯỢC ĐÁNH GIÁ</span><span><sc-if value="{{ hasLow }}" hint-placeholder-val="{{ true }}">ĐIỂM CẤP DƯỚI</sc-if></span><span>TRẠNG THÁI</span><span></span></div>
-<sc-for list="{{ workRows }}" as="w" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: {{ workCols }}; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #F0F0F2">
-<div style="display: flex; flex-direction: column"><b style="font-weight: 600">{{ w.name }}</b><span style="font-size: 13px; color: #5b5b63">{{ w.role }}</span></div>
-<div style="font-size: 13px; color: #5b5b63; min-width: 0"><sc-if value="{{ hasLow }}" hint-placeholder-val="{{ true }}"><sc-if value="{{ w.first }}" hint-placeholder-val="{{ false }}">Bạn đánh giá đầu tiên</sc-if><span style="display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center"><sc-for list="{{ w.chips }}" as="c" hint-placeholder-count="2"><sc-if value="{{ c.on }}" hint-placeholder-val="{{ true }}"><button type="button" title="{{ c.tip }}" aria-label="{{ c.lab }}" onClick="{{ c.go }}" style="display: inline-flex; gap: 5px; height: 28px; align-items: center; padding: 0 8px; border: 1px solid #b9d3f5; border-radius: 6px; font-family: inherit; font-size: 13px; white-space: nowrap; background: {{ c.bg }}; color: {{ c.color }}; cursor: pointer">{{ c.t }}<b style="font-weight: {{ c.fw }}">{{ c.v }}</b></button></sc-if><sc-if value="{{ c.off }}" hint-placeholder-val="{{ false }}"><span title="{{ c.tip }}" style="display: inline-flex; gap: 5px; height: 28px; align-items: center; padding: 0 8px; border-radius: 6px; font-size: 13px; white-space: nowrap; background: {{ c.bg }}; color: {{ c.color }}">{{ c.t }}<b style="font-weight: {{ c.fw }}">{{ c.v }}</b></span></sc-if></sc-for><sc-if value="{{ w.gap }}" hint-placeholder-val="{{ false }}"><span class="pill" style="background: #fff7e0; color: #6b4a00">{{ w.gap }}</span></sc-if></span></sc-if></div>
-<span><span class="pill" style="background: {{ w.stBg }}; color: {{ w.stColor }}">{{ w.st }}</span></span>
-<span style="justify-self: end; display: inline-flex; align-items: center; gap: 10px"><sc-if value="{{ w.canView }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" onClick="{{ w.view }}" style="color: #0052b0">{{ w.viewLabel }}</button></sc-if><sc-if value="{{ w.linked }}" hint-placeholder-val="{{ true }}"><a class="ob-btn" href="MH4-PhieuDanhGia.dc.html" onClick="{{ w.open }}" style="text-decoration: none; background: #006BE6; color: #ffffff; border-color: #006BE6; min-width: 116px">{{ w.btn }}</a></sc-if></span>
-</div></sc-for>
-<sc-if value="{{ noWork }}" hint-placeholder-val="{{ false }}"><div style="padding: 20px 16px; font-size: 14px; color: #5b5b63">{{ emptyText }}</div></sc-if>
-</div></sc-if>
-</section>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 24px 16px; font-size: 14px; line-height: 20px; color: #4a4a52"><span>{{ emptyText }}</span><sc-if value="{{ emptyClear }}" hint-placeholder-val="{{ false }}"><button type="button" class="lk" onClick="{{ clearF }}" style="margin: 0; font-size: 14px">Bỏ lọc</button></sc-if></div></sc-if>
 </div>
 
-<aside style="position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px">
-<section class="ob-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 15px; font-weight: 600">Thông báo</b><sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><span class="pill" style="background: #006BE6; color: #ffffff; height: 20px; padding: 0 8px">{{ unread }} mới</span></sc-if></div>
-<sc-for list="{{ notes }}" as="n" hint-placeholder-count="2"><button type="button" onClick="{{ n.go }}" style="display: flex; flex-direction: column; gap: 2px; text-align: left; font-family: inherit; font-size: 14px; border: 0; padding: 8px; margin: 0 -8px; border-radius: 6px; background: {{ n.bg }}; cursor: pointer; color: #323639"><b style="font-weight: 600; color: {{ n.color }}">{{ n.dot }}{{ n.title }}</b><span style="font-size: 13px; line-height: 19px">{{ n.body }}</span><span style="font-size: 12px; color: #5b5b63">{{ n.time }}</span></button></sc-for>
+<sc-if value="{{ selMode }}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #ffffff; border-top: 1px solid #E4E4E7; box-shadow: 0 -4px 12px rgba(17, 24, 39, 0.06)"><b style="font-weight: 600">Đã chọn: {{ selSummary }}</b><button type="button" class="ob-btn" onClick="{{ cancelSel }}" style="margin-left: auto">Hủy</button><button type="button" class="ob-btn" aria-disabled="{{ noPicked }}" onClick="{{ openSel }}" style="background: {{ selBtnBg }}; border-color: {{ selBtnBg }}; color: {{ selBtnColor }}">Báo HR ({{ nPicked }})</button></div></sc-if>
+<div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-top: 1px solid #F0F0F2; font-size: 13px; line-height: 18px; color: #5b6472; white-space: nowrap"><span>– cấp đó chưa gửi</span><sc-if value="{{ hasLow }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">·</span><span style="display: inline-flex; align-items: center; gap: 6px"><span class="m1-gap" aria-hidden="true"></span>có điểm lệch quá 2 giữa các cấp</span></sc-if></div>
 </section>
 
-<section class="ob-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-<b style="font-size: 15px; font-weight: 600">Các cấp và hạn</b>
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 10px; min-height: 28px; padding: 0 8px; margin: 0 -8px; border-radius: 6px; background: {{ s.bg }}; font-size: 14px"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 5px; background: {{ s.dot }}"></span><span style="flex: 1"><b style="font-weight: {{ s.w }}">{{ s.name }}</b> · {{ s.who }}</span><span style="color: #3f3f46">{{ s.due }}</span></div></sc-for>
+<aside class="m1-sc" aria-label="Thông báo, hạn và tiến độ" style="min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px">
+<section class="ob-card" style="flex: none; padding: 10px 16px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 15px; font-weight: 600">Thông báo</b><sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><span class="m1-pill" style="background: #006BE6; color: #ffffff; height: 22px; padding: 0 8px">{{ unread }} mới</span></sc-if></div>
+<sc-for list="{{ notes }}" as="n" hint-placeholder-count="2"><button type="button" onClick="{{ n.go }}" style="display: flex; flex-direction: column; gap: 2px; text-align: left; font-family: inherit; font-size: 14px; line-height: 20px; border: 0; padding: 5px 8px; margin: 0 -8px; border-radius: 6px; background: {{ n.bg }}; cursor: pointer; color: #323639"><b style="display: flex; align-items: flex-start; gap: 7px; font-size: 14px; line-height: 20px; font-weight: 600; color: #1f2937"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 4px; background: {{ n.dot }}"></span><span>{{ n.title }}</span></b><span style="font-size: 13px; line-height: 19px">{{ n.body }}</span><span style="font-size: 13px; line-height: 18px; color: #5b6472">{{ n.time }}</span></button></sc-for>
 </section>
 
-<sc-if value="{{ hasSubs }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<b style="font-size: 15px; font-weight: 600">Tiến độ cấp dưới trực tiếp</b>
-<sc-for list="{{ subs }}" as="u" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid #F0F0F2"><div style="display: flex; align-items: center; gap: 8px"><b style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">{{ u.name }}</b><span class="pill" style="height: 22px; padding: 0 8px; background: {{ u.pBg }}; color: {{ u.pColor }}">{{ u.pill }}</span></div><span style="font-size: 12px; color: #5b5b63">{{ u.sub }}</span><span aria-hidden="true" style="display: block; height: 6px; border-radius: 3px; background: #E4E4E7; overflow: hidden"><span style="display: block; height: 6px; width: {{ u.pct }}; background: {{ u.bar }}"></span></span><span style="font-size: 13px; line-height: 19px; color: #3f3f46">{{ u.line }}</span></div></sc-for>
-<span style="font-size: 12px; line-height: 17px; color: #5b5b63; padding-top: 6px; border-top: 1px solid #F0F0F2">Bạn chỉ thấy cấp ngay dưới mình. Khi một người quá hạn, hệ thống báo cho người đó và cho bạn, nhắc lại mỗi ngày.</span>
+<sc-if value="{{ hasSubs }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="flex: none; padding: 10px 16px; display: flex; flex-direction: column; gap: 4px">
+<b style="font-size: 15px; line-height: 24px; font-weight: 600">Tiến độ cấp dưới trực tiếp</b>
+<sc-for list="{{ subs }}" as="u" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0 2px; border-top: 1px solid #F0F0F2"><div style="display: flex; align-items: center; gap: 8px"><b style="flex: 1; min-width: 0; font-size: 14px; font-weight: 600">{{ u.name }}</b><span class="m1-pill" style="height: 22px; padding: 0 8px; background: {{ u.pBg }}; color: {{ u.pColor }}">{{ u.pill }}</span></div><span style="font-size: 13px; line-height: 18px; color: #5b6472">{{ u.sub }}</span><span aria-hidden="true" style="display: block; height: 6px; border-radius: 3px; background: #E4E4E7; overflow: hidden"><span style="display: block; height: 6px; width: {{ u.pct }}; background: {{ u.bar }}"></span></span><span style="font-size: 13px; line-height: 19px; color: #3f3f46">{{ u.line }}</span></div></sc-for>
 </section></sc-if>
 
-<sc-if value="{{ hasReports }}" hint-placeholder-val="{{ false }}"><section class="ob-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<b style="font-size: 15px; font-weight: 600">Bạn đã báo sai</b>
-<sc-for list="{{ reports }}" as="r" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid #F0F0F2"><b style="font-size: 14px; font-weight: 600">{{ r.title }}</b><span style="font-size: 13px; line-height: 19px; color: #3f3f46">{{ r.reason }}</span><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5b5b63"><span class="pill" style="height: 22px; padding: 0 8px; background: #fdeee0; color: #9a3412">Bước 1/3 · Chờ HR xử lý</span>{{ cfoNext }}</span></div></sc-for>
-</section></sc-if>
-
-<section class="ob-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 19px">
-<b style="font-size: 15px; font-weight: 600">Bạn cũng được đánh giá</b>
-<span>Phiếu của bạn do {{ uBy }}. Bạn không xem điểm của mình.</span>
+<section class="ob-card" style="flex: none; padding: 10px 16px; display: flex; flex-direction: column; gap: 2px">
+<b style="font-size: 15px; line-height: 24px; font-weight: 600">Các cấp và hạn</b>
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 10px; min-height: 28px; padding: 0 8px; margin: 0 -8px; border-radius: 6px; background: {{ s.bg }}; font-size: 14px"><span aria-hidden="true" style="flex: none; width: 10px; height: 10px; border-radius: 5px; background: {{ s.dot }}"></span><span style="flex: 1"><b style="font-weight: {{ s.w }}">{{ s.name }}</b> · {{ s.who }}</span><span style="color: #3f3f46; font-variant-numeric: tabular-nums">{{ s.due }}</span></div></sc-for>
 </section>
+
+<sc-if value="{{ hasReports }}" hint-placeholder-val="{{ false }}"><section class="ob-card" style="flex: none; padding: 10px 16px; display: flex; flex-direction: column; gap: 4px">
+<b style="font-size: 15px; line-height: 24px; font-weight: 600">Bạn đã báo HR</b>
+<sc-for list="{{ reports }}" as="r" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 4px; padding: 6px 0 2px; border-top: 1px solid #F0F0F2"><b style="font-size: 14px; font-weight: 600">{{ r.title }}</b><span style="font-size: 13px; line-height: 19px; color: #3f3f46">{{ r.reason }}</span><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #5b6472"><span class="m1-pill" style="height: 22px; padding: 0 8px; background: #fdeee0; color: #9a3412">Bước 1/3 · Chờ HR xử lý</span>{{ cfoNext }}</span></div></sc-for>
+</section></sc-if>
 </aside>
 </div>
+</main>
 
 <sc-if value="{{ modalOn }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 50; background: rgba(17, 24, 39, 0.45); display: flex; align-items: center; justify-content: center; padding: 24px">
 <div role="dialog" aria-modal="true" aria-label="{{ mTitle }}" style="width: 560px; max-width: 100%; max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #ffffff; border-radius: 10px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 16px 40px rgba(17, 24, 39, 0.25)">
 <h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ mTitle }}</h2>
-<sc-if value="{{ mIsSel }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ selNames }}" as="nm" hint-placeholder-count="2"><span class="pill" style="background: #F1F3F6; color: #323639; font-weight: 500">{{ nm.t }}</span></sc-for></div></sc-if>
+<sc-if value="{{ mIsSel }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ selNames }}" as="nm" hint-placeholder-count="2"><span class="m1-pill" style="background: #F1F3F6; color: #323639; font-weight: 500">{{ nm.t }}</span></sc-for></div></sc-if>
 <sc-if value="{{ mIsSel }}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="Lý do" style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 13px; font-weight: 600">Lý do</span>
 <sc-for list="{{ reasons }}" as="o" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.go }}" style="display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; border-radius: 6px; border: 1px solid {{ o.bd }}; background: {{ o.bg }}; font-family: inherit; font-size: 14px; color: #323639; text-align: left; cursor: pointer"><span style="width: 14px; height: 14px; border-radius: 7px; border: 2px solid {{ o.dotBd }}; background: {{ o.dot }}; box-sizing: border-box; flex: none"></span>{{ o.label }}</button></sc-for>
@@ -165,23 +164,8 @@ select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
 </div>
 </div></sc-if>
 
-<sc-if value="{{ V.on }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 45; display: flex; justify-content: flex-end"><button type="button" aria-label="Đóng phần xem điểm" onClick="{{ closeView }}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(17, 24, 39, 0.45); cursor: default"></button>
-<div role="dialog" aria-modal="true" aria-label="Điểm của {{ V.name }}" style="position: relative; width: 640px; height: 100%; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; box-shadow: -16px 0 40px rgba(17, 24, 39, 0.25)">
-<div style="display: flex; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #E4E4E7"><div style="flex: 1; display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ V.name }}</h2><span style="font-size: 13px; color: #5b5b63">{{ V.meta }}</span></div><sc-if value="{{ V.many }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" aria-label="Người trước" onClick="{{ V.prev }}" style="width: 36px; padding: 0">‹</button><span style="font-size: 13px; color: #4a4a52">{{ V.pos }}</span><button type="button" class="ob-btn" aria-label="Người sau" onClick="{{ V.next }}" style="width: 36px; padding: 0">›</button></sc-if><button type="button" class="ob-btn" aria-label="Đóng" onClick="{{ closeView }}" style="width: 36px; padding: 0; font-size: 18px; margin-left: 6px">×</button></div>
-<div style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain">
-<div style="display: flex; gap: 10px; padding: 14px 20px"><sc-for list="{{ V.levels }}" as="l" hint-placeholder-count="2"><div style="flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid #E4E4E7; border-radius: 8px; background: {{ l.bg }}; display: flex; flex-direction: column; font-size: 13px; line-height: 18px"><span>{{ l.t }}</span><b style="font-size: {{ l.fs }}; line-height: 28px; font-weight: 600; color: {{ l.color }}">{{ l.v }}</b><span style="color: #5b5b63">{{ l.st }}</span></div></sc-for></div>
-<div class="ob-cap" style="display: grid; grid-template-columns: {{ V.cols }}; gap: 8px; padding: 8px 20px; background: #fafafa; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7"><span>TIÊU CHÍ · HỆ SỐ</span><sc-for list="{{ V.heads }}" as="h" hint-placeholder-count="2"><span style="text-align: center">{{ h.t }}</span></sc-for></div>
-<sc-for list="{{ V.rows }}" as="r" hint-placeholder-count="8"><div style="padding: 8px 20px; border-bottom: 1px solid #F0F0F2; background: {{ r.bg }}"><div style="display: grid; grid-template-columns: {{ V.cols }}; gap: 8px; align-items: center"><span>{{ r.t }} <span style="color: #5b5b63">×{{ r.w }}</span></span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="2"><b style="justify-self: center; min-width: 32px; padding: 2px 0; border-radius: 6px; text-align: center; font-weight: 600; background: {{ c.bg }}">{{ c.v }}</b></sc-for></div><sc-for list="{{ r.notes }}" as="n" hint-placeholder-count="1"><div style="font-size: 13px; line-height: 19px; color: #4a4a52"><b style="font-weight: 600">{{ n.who }}:</b> {{ n.t }}</div></sc-for></div></sc-for>
-<div style="display: grid; grid-template-columns: {{ V.cols }}; gap: 8px; padding: 9px 20px; background: #fafafa; border-bottom: 1px solid #E4E4E7"><b style="font-weight: 600">Tổng điểm từng cấp</b><sc-for list="{{ V.tots }}" as="t" hint-placeholder-count="2"><b style="text-align: center; font-weight: 600">{{ t.v }}</b></sc-for></div>
-<div style="padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 8px"><b style="font-weight: 600">Nhận xét chung</b><sc-for list="{{ V.gens }}" as="g" hint-placeholder-count="2"><div style="line-height: 21px"><b style="font-weight: 600">{{ g.who }}:</b> {{ g.t }}</div></sc-for></div>
-</div>
-<div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid #E4E4E7"><span style="flex: 1; font-size: 13px; line-height: 19px; color: #4a4a52">Chỉ xem. Điểm của một cấp chỉ hiện sau khi cấp đó gửi phiếu.</span><sc-if value="{{ V.linked }}" hint-placeholder-val="{{ false }}"><a class="ob-btn" href="MH4-PhieuDanhGia.dc.html" onClick="{{ V.open }}" style="text-decoration: none; background: #006BE6; color: #ffffff; border-color: #006BE6">{{ V.btn }}</a></sc-if></div>
-</div></div></sc-if>
-
 <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; top: 64px; right: 24px; z-index: 60; max-width: 380px; padding: 10px 14px; border-radius: 8px; background: #323639; color: #ffffff; font-size: 13px; line-height: 19px; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.2)">{{ toast }}</div></sc-if>
 
-</main>
-</div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
@@ -331,24 +315,37 @@ var NOTEFIX = {
   p1: { 2: { q: 'Đồng ý với cấp 1; sửa lỗi sau phản hồi khách rất nhanh.', k: 'Nắm chắc module Báo giá, tự xử lý được lỗi khó.' } }
 };
 function seedNote(p, l, i) { var f = NOTEFIX[p.id] && NOTEFIX[p.id][l] && NOTEFIX[p.id][l][crs(p)[i][0]]; return f || noteOf(crs(p)[i][0], scoresOf(p, l)[i]); }
-// list, status and lower-level scores of one evaluator, taken from the shared data (data.js)
+// list, status and totals of one evaluator, taken from the shared data (data.js)
 function go4(lv, id, cfo) { return function () { try { sessionStorage.setItem('ev.open', JSON.stringify({ v: lv, cur: id, as: cfo ? 'cfo' : '' })); } catch (e) {} }; }
+// the DEMO role and date survive a round trip to the form screen
+function keep1(role, day) { try { sessionStorage.setItem('ev.mh1', JSON.stringify({ role: role, day: day })); } catch (e) {} }
+function kept1() { try { var o = JSON.parse(sessionStorage.getItem('ev.mh1') || 'null'); return o && ROLES1[o.role] && DAYS[o.day] ? o : null; } catch (e) { return null; } }
+function drop1() { try { sessionStorage.removeItem('ev.mh1'); } catch (e) {} }
 var ROLES1 = {
-  r1: { lv: 1, who: VINH, title: 'LD, Tech', head: 'LD · Tech', init: 'QV', short: 'Cấp 1', by: 'Trần Văn Hữu (GM) đánh giá ở cấp 2', ph: 'Ví dụ: chuyển sang AIX từ 03/2027, người đúng là Đồng Thị Xuân' },
-  r2: { lv: 2, who: HUU, title: 'GM, Tech', head: 'GM · Tech', init: 'VH', short: 'Cấp 2', by: 'Bùi Huy Huỳnh (CTO) đánh giá ở cấp 3', ph: 'Ví dụ: chuyển sang AIX từ 03/2027, người đúng là Đồng Thị Xuân' },
-  r3: { lv: 3, who: XUAN, title: 'CFO', head: 'CFO', init: 'TX', short: 'Cấp 3', by: 'CEO đánh giá ở cấp cuối', ph: 'Ví dụ: chuyển sang Tech từ 03/2027, người đúng là Bùi Huy Huỳnh' }
+  r1: { lv: 1, who: VINH, title: 'LD, Tech', head: 'LD · Tech', init: 'QV', short: 'Cấp 1', ph: 'Ví dụ: chuyển sang AIX từ 03/2027, người đúng là Đồng Thị Xuân' },
+  r2: { lv: 2, who: HUU, title: 'GM, Tech', head: 'GM · Tech', init: 'VH', short: 'Cấp 2', ph: 'Ví dụ: chuyển sang AIX từ 03/2027, người đúng là Đồng Thị Xuân' },
+  r3: { lv: 3, who: XUAN, title: 'CFO', head: 'CFO', init: 'TX', short: 'Cấp 3', ph: 'Ví dụ: chuyển sang Tech từ 03/2027, người đúng là Bùi Huy Huỳnh' }
 };
-var BLUE = ['#e8f1fd', '#0052b0'], YEL = ['#fff7e0', '#6b4a00'], RED = ['#fff1f0', '#b4250d'], GREY = ['#F1F3F6', '#5b5b63'], GRN = ['#e8f7ee', '#1d6b3f'];
+// status pills: the same words and colours as the list of forms on the form screens
+var AMB = ['#fff7e0', '#6b4a00'], RED = ['#fff1f0', '#9c2a0c'], GREY = ['#F1F3F6', '#4a4a52'], GRN = ['#e8f7ee', '#1d6b3f'], BLUE = ['#e8f1fd', '#0052b0'], ORG = ['#fdeee0', '#9a3412'];
+// colour of the dot of a notice: overdue, a request or a reminder, plain information
+var DOT = { late: '#d4380d', ask: '#e6a100', info: '#006BE6' };
+// the viewer's own column and own level share one light tint
+var MINE = 'rgba(0, 107, 230, 0.05)';
+// the same tint as an opaque colour, for rows with a cream background (reported): the 5% tint over cream turns grey and would read as "no such level"
+var MINE_FLAT = '#f2f8fe';
+// deadline of a re-evaluation: the date the form screen shows for the same form (2 days after the request)
+var REDO_DUE = {"p7": "17/04"};
 var LEFT = { d1: { 1: 9, 2: 16, 3: 23 }, d15: { 1: -5, 2: 2, 3: 9 } };
 function leftText(day, lv) { var n = LEFT[day][lv]; return n < 0 ? 'quá hạn ' + -n + ' ngày' : 'còn ' + n + ' ngày'; }
-function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
-// a level's scores show only after that level has sent the form; drafts never show
+function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+// a level's total shows only after that level has sent the form; drafts never show
 function sentAt(p, l, day) { return day === 'd15' && p.at > l; }
 function lowOf(p, L, day) {
   return [1, 2, 3].filter(function (l) { return l < L && p.ev[l - 1]; }).map(function (l) {
-    if (sentAt(p, l, day)) return { l: l, who: p.ev[l - 1], sent: true, v: fmt(totalOf(formOf(p), scoresOf(p, l))), st: 'gửi ' + signOf(p, l) };
+    if (sentAt(p, l, day)) return { l: l, who: p.ev[l - 1], sent: true, v: fmt(totalOf(formOf(p), scoresOf(p, l))), on: signOf(p, l) };
     var here = day === 'd1' ? !lowOf(p, l, day).length : p.at === l, s = day === 'd15' && here ? p.s : '';
-    return { l: l, who: p.ev[l - 1], sent: false, v: s === 'l' ? 'quá hạn 5 ngày' : s === 'p' ? 'tạm dừng' : s.charAt(0) === 'r' ? 'đang đánh giá lại' : here ? 'đang đánh giá' : 'chưa đến lượt', red: s === 'l', st: 'hạn ' + DUE[l] };
+    return { l: l, who: p.ev[l - 1], sent: false, v: '–', late: s === 'l', redo: s.charAt(0) === 'r' };
   });
 }
 function model(role) {
@@ -359,27 +356,31 @@ function model(role) {
     by[k].ids.push(p.id); P[p.id] = { name: p.name, role: p.role, g: k, p: p };
   });
   G.sort(function (a, b) { return (a.lead ? 1 : 0) - (b.lead ? 1 : 0); });
+  // k: todo (your turn) | wait (still at a lower level) | done (you sent it); mine: your own form is complete (sent, or sent before and returned to you)
   var ST = function (day) { return function (id) {
-    var p = P[id].p, low = lowOf(p, L, day), last = low[low.length - 1], cur = low.filter(function (x) { return !x.sent; })[0];
-    if (cur) return { k: 'wait', st: 'Đang ở cấp ' + cur.l, c: GREY, low: low, where: L > 1 ? 'Đang ở cấp ' + cur.l : '', red: cur.red };
-    if (day === 'd15' && p.at > L) return { k: 'done', st: 'Đã gửi ' + signOf(p, L), c: GRN, low: low, where: 'Đã gửi ' + signOf(p, L) };
+    var p = P[id].p, low = lowOf(p, L, day), cur = low.filter(function (x) { return !x.sent; })[0];
+    // not your turn yet: the form can be opened once a lower level has sent something to read
+    var see = low.some(function (x) { return x.sent; }) ? 'Xem phiếu' : '';
+    if (cur && cur.redo) return { k: 'wait', st: 'Cấp ' + cur.l + ' đánh giá lại', c: GREY, det: '', low: low, btn: see };
+    if (cur) return { k: 'wait', st: 'Ở cấp ' + cur.l, c: cur.late ? RED : GREY, det: cur.late ? leftText(day, cur.l) : '', detRed: cur.late, low: low, btn: see };
+    if (day === 'd15' && p.at > L) return { k: 'done', st: 'Đã gửi', c: GRN, det: signOf(p, L), low: low, btn: 'Xem phiếu', mine: true };
     var s = day === 'd15' ? p.s : 'w';
-    if (s === 'n') return { k: 'todo', st: 'Đang nhập · lưu 14/04', c: YEL, low: low, where: 'Đến lượt bạn · đang nhập, lưu 14/04', btn: 'Đánh giá tiếp' };
-    if (s === 'l') return { k: 'todo', st: 'Quá hạn 5 ngày', c: RED, low: low, where: 'Đến lượt bạn · quá hạn 5 ngày', btn: 'Đánh giá' };
-    if (s.charAt(0) === 'r') return { k: 'todo', st: 'Cần đánh giá lại', c: RED, low: low, where: 'Đến lượt bạn · cần đánh giá lại', btn: 'Đánh giá lại', back: true };
-    return { k: 'todo', st: 'Chưa nhập', c: BLUE, low: low, where: 'Đến lượt bạn · chưa nhập', btn: 'Đánh giá', last: last };
+    if (s === 'n') return { k: 'todo', st: 'Đang nhập', c: AMB, det: '', low: low, btn: 'Đánh giá tiếp' };
+    if (s.charAt(0) === 'r') return { k: 'todo', st: 'Cần đánh giá lại', c: RED, det: REDO_DUE[id] ? 'hạn ' + REDO_DUE[id] : '', low: low, btn: 'Đánh giá lại', mine: true };
+    return { k: 'todo', st: 'Chưa nhập', c: AMB, det: s === 'l' ? leftText(day, L) : '', detRed: s === 'l', low: low, btn: 'Đánh giá' };
   }; };
   return { R: R, L: L, P: P, G: G, ST: { d1: ST('d1'), d15: ST('d15') } };
 }
 var MODELS = { r1: model('r1'), r2: model('r2'), r3: model('r3') };
 var DAYS = { d1: { label: '01/04 · vừa duyệt' }, d15: { label: '15/04 · đang đánh giá' } };
-function notesOf(M, day) {
-  var ids = Object.keys(M.P), n = ids.filter(function (id) { return M.ST[day](id).k === 'todo'; }).length, lv = LV_NAME[M.L].toLowerCase(), due = DUE[M.L];
+// skip: forms that wait for HR after a report are not counted as yours to do
+function notesOf(M, day, skip) {
+  var ids = Object.keys(M.P), n = ids.filter(function (id) { return !skip(id) && M.ST[day](id).k === 'todo'; }).length, lv = LV_NAME[M.L].toLowerCase(), due = DUE[M.L], left = LEFT[day][M.L];
   if (day === 'd1') return [
-    { id: 'a', title: 'Kỳ 4/2027 đã mở', body: 'CFO đã duyệt kế hoạch lúc 09:30 ngày 31/03. Bạn đánh giá ' + ids.length + ' người ở ' + lv + ', hạn ' + due + '. Xem danh sách và báo nếu sai.', time: 'Hôm nay, 08:30', tab: 'list' },
-    { id: 'b', title: n + ' phiếu đã đến lượt bạn', body: 'Những phiếu này bắt đầu từ ' + lv + '.', time: 'Hôm nay, 08:30', tab: 'todo' }];
-  var o = [{ id: 'd', title: LEFT[day][M.L] < 0 ? 'Quá hạn 5 ngày' : LEFT[day][M.L] < 3 ? 'Nhắc hạn: ' + leftText(day, M.L) : n + ' phiếu đang chờ bạn', body: 'Bạn còn ' + n + ' phiếu cần đánh giá, hạn ' + due + '.', time: 'Hôm nay, 08:00', tab: 'todo', color: LEFT[day][M.L] < 3 ? '#b4410d' : '' }];
-  if (M.L === 2) o.unshift({ id: 'c', title: 'Bùi Huy Huỳnh yêu cầu đánh giá lại', body: 'Phiếu Hoàng Văn Lượng: “Chưa có dẫn chứng.” Tiêu chí cần xem lại: Chất lượng công việc.', time: 'Hôm nay, 09:12', tab: 'todo', color: '#b4410d' });
+    { id: 'a', kind: 'info', title: 'Kỳ 4/2027 đã mở', body: 'CFO đã duyệt kế hoạch lúc 09:30 ngày 31/03. Bạn đánh giá ' + ids.length + ' người ở ' + lv + ', hạn ' + due + '. Xem danh sách và báo nếu sai.', time: 'Hôm nay, 08:30', tab: 'list' }
+  ].concat(n ? [{ id: 'b', kind: 'info', title: n + ' phiếu đã đến lượt bạn', body: (n === 1 ? 'Phiếu này' : 'Những phiếu này') + ' bắt đầu từ ' + lv + '.', time: 'Hôm nay, 08:30', tab: 'todo' }] : []);
+  var o = n ? [{ id: 'd', kind: left < 0 ? 'late' : left < 3 ? 'ask' : 'info', title: left < 0 ? 'Quá hạn ' + -left + ' ngày' : left < 3 ? 'Nhắc hạn: ' + leftText(day, M.L) : n + ' phiếu đang chờ bạn', body: 'Bạn còn ' + n + ' phiếu cần đánh giá, hạn ' + due + '.', time: 'Hôm nay, 08:00', tab: 'todo' }] : [];
+  if (M.L === 2) o.unshift({ id: 'c', kind: 'ask', title: 'Bùi Huy Huỳnh yêu cầu đánh giá lại', body: 'Phiếu Hoàng Văn Lượng: “Chưa có dẫn chứng.” Tiêu chí cần xem lại: Chất lượng công việc.', time: 'Hôm nay, 09:12', tab: 'todo' });
   return o;
 }
 var REASONS = ['Không thuộc nhóm tôi (xếp nhầm)', 'Đã chuyển sang nhóm hoặc đơn vị khác', 'Đã nghỉ việc', 'Lý do khác'];
@@ -389,20 +390,15 @@ var DIR = [
   { id: 'd2', name: 'Consultant 3 (VCN)', role: 'Consultant · hồ sơ ghi VCN' },
   { id: 'd3', name: 'Internship (HCM)', role: 'Internship · hồ sơ ghi HCM' }
 ];
-var TABS = [
-  { k: 'list', label: 'Danh sách của tôi', title: 'Danh sách của tôi', desc: 'Thấy sai thì báo, dùng được suốt kỳ.' },
-  { k: 'todo', label: 'Cần đánh giá', title: 'Cần đánh giá', desc: 'Phiếu đã đến lượt bạn.' },
-  { k: 'wait', label: 'Chưa đến lượt', title: 'Chưa đến lượt', desc: 'Phiếu đến khi cấp dưới gửi xong.' },
-  { k: 'done', label: 'Đã gửi', title: 'Đã gửi', desc: 'Xem lại được. Rút lại để sửa được khi cấp trên chưa mở phiếu.' }
-];
-var NOF = { q: '', dept: '', grp1: '', pts: '' };
+// the filter above the list: everyone, or one kind of form
+var SEGS = [{ k: 'list', label: 'Tất cả' }, { k: 'todo', label: 'Cần đánh giá' }, { k: 'wait', label: 'Chưa đến lượt' }, { k: 'done', label: 'Đã gửi' }, { k: 'rep', label: 'Đã báo HR' }];
 function initState(day, role) {
   day = day || 'd15'; role = role || 'r2';
-  return { day: day, role: role, tab: 'list', banner: day === 'd1', rep: {}, grp: {}, miss: [], read: {}, f: NOF, view: '',
+  return { day: day, role: role, tab: 'list', banner: day === 'd1', rep: {}, grp: {}, miss: [], read: {}, q: '',
     sel: false, picked: {}, modal: null, mReason: -1, mText: '', mQ: '', mPick: '', mErr: '', toast: '' };
 }
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = initState(); }
+  constructor(props) { super(props); var o = kept1(); this.state = o ? initState(o.day, o.role) : initState(); }
   say(msg) {
     var self = this;
     this.setState({ toast: msg });
@@ -411,70 +407,55 @@ class Component extends DCLogic {
   }
   renderVals() { var v = this.renderValsBase(); v.rootH = this.props.embedded ? '900px' : '100vh'; v.standalone = !this.props.embedded; return v; }
   renderValsBase() {
-    var self = this, st = this.state, day = st.day, M = MODELS[st.role], P = M.P, G = M.G, ST = M.ST, GBY = {}, L = M.L, f = st.f;
-    G.forEach(function (g) { GBY[g.id] = g; });
-    // filters: levels 2 and 3 only
-    var canF = L > 1, setF = function (k) { return function (ev) { var o = Object.assign({}, self.state.f); o[k] = ev.target.value; self.setState({ f: o }); }; };
-    var gapOf = function (id) { // between every level the viewer may see, the viewer's own included once sent
-      var p = P[id].p, A = [1, 2, 3].filter(function (l) { return l <= L && p.ev[l - 1] && sentAt(p, l, day); }).map(function (l) { return scoresOf(p, l); }), m = 0;
-      if (A.length > 1) A[0].forEach(function (x, i) { var v = A.map(function (a) { return a[i]; }); m = Math.max(m, Math.max.apply(null, v) - Math.min.apply(null, v)); });
-      return m;
-    };
-    var hit = function (id) {
-      if (!canF) return true;
-      var p = P[id].p, low = lowOf(p, L, day), got = low.some(function (x) { return x.sent; });
-      return (!f.q.trim() || plain(p.name).indexOf(plain(f.q.trim())) >= 0) && (!f.dept || p.dept === f.dept) && (!f.grp1 || P[id].g === f.grp1) &&
-        (!f.pts || (f.pts === 'yes' ? got : f.pts === 'no' ? low.length && !got : gapOf(id) > 2));
-    };
-    var fOn = canF && !!(f.q.trim() || f.dept || f.grp1 || f.pts);
-    var chipsOf = function (s, id) { return s.low.map(function (x) { return { on: x.sent && !st.sel, off: !x.sent || st.sel, go: openView(id), lab: LV_NAME[x.l] + ' cho ' + x.v + ', xem chi tiết', t: LV_NAME[x.l], v: x.v, tip: x.who, bg: x.sent ? '#eef4fd' : '#F4F5F7', color: x.sent ? '#0b3d80' : x.red ? '#b4250d' : '#5b5b63', fw: x.sent ? 700 : 400 }; }); };
-    var canView = function (id) { var s = ST[day](id); return s.k === 'done' || s.low.some(function (x) { return x.sent; }); };
-    var openView = function (id) { return function () { self.setState({ view: id }); }; };
+    var self = this, st = this.state, day = st.day, M = MODELS[st.role], P = M.P, G = M.G, ST = M.ST, L = M.L;
+    var all = Object.keys(P), qv = plain((st.q || '').trim());
+    var hit = function (id) { return !qv || plain(P[id].name).indexOf(qv) >= 0; };
     var flagged = function (id) { return !!st.rep[id] || !!st.grp[P[id].g]; };
     var setKV = function (key, id, val) { var o = Object.assign({}, self.state[key]); if (val) o[id] = val; else delete o[id]; var u = {}; u[key] = o; return u; };
-    var all = Object.keys(P);
-    var cnt = { todo: 0, wait: 0, done: 0 };
-    all.forEach(function (id) { if (!flagged(id)) cnt[ST[day](id).k]++; });
-    var nRep = Object.keys(st.rep).length + Object.keys(st.grp).length + st.miss.length;
-    var nFlag = all.filter(flagged).length;
-    var repParts = [];
-    if (Object.keys(st.rep).length) repParts.push(Object.keys(st.rep).length + ' người');
-    if (Object.keys(st.grp).length) repParts.push(Object.keys(st.grp).length + ' nhóm');
-    if (st.miss.length) repParts.push(st.miss.length + ' thiếu');
-    var tiles = TABS.filter(function (t) { return L > 1 || t.k !== 'wait'; }).map(function (t) {
-      var on = st.tab === t.k, n, sub, subColor = '#5b5b63';
-      if (t.k === 'list') { n = all.length; sub = nRep ? 'Đã báo ' + repParts.join(', ') : (day === 'd1' ? 'Kiểm tra danh sách, báo nếu sai' : L > 1 ? 'Xem được điểm cấp dưới đã gửi' : 'Thấy sai thì báo'); subColor = nRep ? '#9a3412' : (day === 'd1' ? '#0052b0' : '#5b5b63'); }
-      else { n = cnt[t.k]; var late = t.k === 'wait' ? all.filter(function (id) { return !flagged(id) && ST[day](id).red; }).length : 0, back = all.filter(function (id) { return !flagged(id) && ST[day](id).back; }).length;
-        sub = t.k === 'todo' ? (back ? back + ' phiếu cần đánh giá lại' : leftText(day, L)) : t.k === 'wait' ? (late ? late + ' phiếu cấp dưới quá hạn' : 'chờ cấp dưới gửi') : 'xem lại được; rút lại khi cấp trên chưa mở';
-        if (t.k === 'todo' && n && (back || LEFT[day][L] < 3)) subColor = '#b4410d'; if (late) subColor = '#b4250d'; }
-      return { label: t.label, n: n, sub: sub, subColor: subColor, on: on ? 'true' : 'false', bd: on ? '2px solid #006BE6' : '1px solid #E4E4E7', bg: on ? '#f8fbff' : '#ffffff',
-        go: function () { self.setState({ tab: t.k }); } };
+    // forms that wait for HR after a report leave their own kind and are counted under "Đã báo HR"; that segment exists only while there is one
+    var cnt = { todo: 0, wait: 0, done: 0, rep: 0 };
+    all.forEach(function (id) { cnt[flagged(id) ? 'rep' : ST[day](id).k]++; });
+    var tab = st.tab === 'rep' && !cnt.rep ? 'list' : st.tab;
+    var inTab = function (id) { return tab === 'list' || (tab === 'rep' ? flagged(id) : !flagged(id) && ST[day](id).k === tab); };
+    var segs = SEGS.filter(function (t) { return (L > 1 || t.k !== 'wait') && (t.k !== 'rep' || cnt.rep > 0); }).map(function (t) {
+      return { label: t.label, n: t.k === 'list' ? all.length : cnt[t.k], on: tab === t.k ? 'true' : 'false', go: function () { self.setState({ tab: t.k }); } };
     });
-    var TB = TABS.filter(function (t) { return t.k === st.tab; })[0];
-    // list tab
-    var DKEYS = Object.keys(DEPT).filter(function (k) { return all.some(function (id) { return P[id].p.dept === k; }); }), nDept = DKEYS.length;
-    var listItems = [];
-    var nList = 0;
+    // one total column for each level up to the viewer's own; the level's name is only in the column header
+    var LV = [1, 2, 3].filter(function (l) { return l <= L; }), scoreW = Math.max(150, LV.length * 96);
+    var cols = (st.sel ? '28px ' : '') + 'minmax(0, 1.25fr) minmax(208px, 1fr) ' + scoreW + 'px 116px';
+    var NUM = { fs: '22px', fw: 700, color: '#1f2329' }, DASH = { fs: '14px', fw: 400, color: '#8a909c' };
+    var cell = function (v, isNum, bg, tip) { var t = isNum ? NUM : DASH; return { v: v, fs: t.fs, fw: t.fw, color: t.color, bg: bg, tip: tip }; };
+    var cellsOf = function (id, s, flat) {
+      var p = P[id].p, see = s.low.filter(function (x) { return x.sent; }).map(function (x) { return { l: x.l, a: scoresOf(p, x.l) }; });
+      if (s.mine) see.push({ l: L, a: scoresOf(p, L) });
+      // far: one of this level's scores is more than 2 away from another level's score for the same criterion
+      var far = function (l) { var me = see.filter(function (x) { return x.l === l; })[0]; return !!me && see.some(function (o) { return o.l !== l && o.a.some(function (x, i) { return Math.abs(x - me.a[i]) > 2; }); }); };
+      return LV.map(function (l) {
+        if (l === L) return cell(s.mine ? fmt(totalOf(formOf(p), scoresOf(p, L))) : '–', !!s.mine, flat ? MINE_FLAT : MINE, '');
+        var x = s.low.filter(function (y) { return y.l === l; })[0];
+        if (!x) return cell('', false, '#f1f2f4', 'Không có ' + LV_NAME[l].toLowerCase());
+        return cell(x.v, x.sent, 'transparent', LV_NAME[l] + ' · ' + x.who + (x.sent ? ' · gửi ' + x.on : ' · chưa gửi') + (x.sent && far(l) ? ' · có điểm lệch quá 2 so với cấp khác' : ''));
+      });
+    };
+    var gapOf = function (cells) { return cells.some(function (c) { return /lệch quá 2/.test(c.tip); }) ? 'Có điểm lệch quá 2 giữa các cấp' : ''; };
+    var nDept = Object.keys(DEPT).filter(function (k) { return all.some(function (id) { return P[id].p.dept === k; }); }).length;
+    var listItems = [], nShown = 0;
     G.forEach(function (g) {
-      var gRep = !!st.grp[g.id], vis = g.ids.filter(hit); if (!vis.length) return; nList += vis.length;
+      var gRep = !!st.grp[g.id], vis = g.ids.filter(function (id) { return inTab(id) && hit(id); }); if (!vis.length) return; nShown += vis.length;
       var free = vis.filter(function (id) { return !st.rep[id] && !gRep; });
       var gOn = free.length > 0 && free.every(function (id) { return st.picked[id]; });
-      var on = gOn;
-      listItems.push({ isHead: true, isRow: false, name: g.name, meta: (g.lead ? LV_NAME[g.lv] + ': ' + g.lead : 'bạn đánh giá đầu tiên') + ' · ' + (vis.length < g.ids.length ? vis.length + '/' : '') + g.ids.length + ' người',
-        reported: gRep, showCb: st.sel && free.length > 0, chk: gOn ? 'true' : 'false', cbBd: on ? '#006BE6' : '#a1a1aa', cbBg: on ? '#006BE6' : '#ffffff', cbMark: on ? '✓' : '', role: '', where: '', bg: '', repText: '', canUndo: false, cursor: 'default',
+      listItems.push({ isHead: true, isRow: false, name: g.name, meta: (g.lead ? ' (' + LV_NAME[g.lv].toLowerCase() + ')' : ' · bạn đánh giá đầu tiên') + ' · ' + (vis.length < g.ids.length ? vis.length + '/' : '') + g.ids.length + ' người',
+        reported: gRep, showCb: st.sel && free.length > 0, chk: gOn ? 'true' : 'false', cbBd: gOn ? '#006BE6' : '#8a909c', cbBg: gOn ? '#006BE6' : '#ffffff', cbMark: gOn ? '✓' : '',
         toggle: function () { var p = Object.assign({}, self.state.picked); free.forEach(function (id) { if (gOn) delete p[id]; else p[id] = true; }); self.setState({ picked: p }); },
         undo: function () { self.setState(setKV('grp', g.id, null)); self.say('Đã rút lại báo cho ' + g.name + '.'); } });
       vis.forEach(function (id) {
-        var s = ST[day](id), r = !!st.rep[id];
-        var can = !r && !gRep, on = !!st.picked[id];
-        var where = !can ? 'Tạm dừng khi đến bạn · chờ HR xử lý' : s.where;
-        var whereColor = !can ? '#9a3412' : (s.red || s.c === RED ? '#b4250d' : s.k === 'wait' ? '#71717A' : '#3f3f46'); // MH1-REV3
-        listItems.push({ isHead: false, isRow: true, name: P[id].name, role: P[id].role + (nDept > 1 ? ' · ' + DEPT[P[id].p.dept] : ''), where: where, showWhere: !r, chips: chipsOf(s, id), gap: gapOf(id) > 2 ? 'Có điểm lệch quá 2' : '', canView: canView(id) && !st.sel, view: openView(id), whereColor: whereColor, showCol: st.sel,
-          btn: s.btn || '', linked: can && !st.sel && !!s.btn, open: go4(L, id, st.role === 'r3'),
-          cols: (st.sel ? '24px ' : '') + (L > 1 ? 'minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 1.5fr) 212px' : 'minmax(0, 1.3fr) minmax(0, 1.6fr) 0 212px'), pad: st.sel ? '8px 16px' : '8px 16px 8px 28px',
-          reported: r, canUndo: r, repText: 'Đã báo sai · chờ HR',
-          showCb: st.sel && can, chk: on ? 'true' : 'false', cbBd: on ? '#006BE6' : '#a1a1aa', cbBg: on ? '#006BE6' : '#ffffff', cbMark: on ? '✓' : '', cursor: st.sel && can ? 'pointer' : 'default',
-          bg: r || gRep ? '#fffaf5' : (on ? '#eef5fe' : '#ffffff'), meta: '',
+        var s = ST[day](id), r = !!st.rep[id], can = !r && !gRep, on = !!st.picked[id], act = can && !st.sel, c = can ? s.c : ORG, cells = cellsOf(id, s, !can);
+        listItems.push({ isHead: false, isRow: true, name: P[id].name, role: P[id].role + (nDept > 1 ? ' · ' + DEPT[P[id].p.dept] : ''),
+          st: can ? s.st : 'Đã báo HR · chờ xử lý', stBg: c[0], stColor: c[1], det: can ? s.det : '', detColor: s.detRed ? '#b4250d' : '#5b6472', cells: cells, gap: gapOf(cells),
+          btn: s.btn || '', actPri: act && s.k === 'todo', actView: act && s.k !== 'todo' && !!s.btn, canUndo: r,
+          open: function () { keep1(st.role, day); go4(L, id, st.role === 'r3')(); },
+          showCb: st.sel && can, chk: on ? 'true' : 'false', cbBd: on ? '#006BE6' : '#8a909c', cbBg: on ? '#006BE6' : '#ffffff', cbMark: on ? '✓' : '', cursor: st.sel && can ? 'pointer' : 'default',
+          bg: r || gRep ? '#fffaf5' : (on ? '#eef5fe' : '#ffffff'),
           toggle: function () { if (!self.state.sel || !can) return; var p = Object.assign({}, self.state.picked); if (p[id]) delete p[id]; else p[id] = true; self.setState({ picked: p }); },
           undo: function () { self.setState(setKV('rep', id, null)); self.say('Đã rút lại báo sai cho ' + P[id].name + '.'); } });
       });
@@ -482,36 +463,6 @@ class Component extends DCLogic {
     var missRows = st.miss.map(function (m, i) {
       return { name: m.name, role: m.role, note: m.note, undo: function () { self.setState({ miss: self.state.miss.filter(function (x, j) { return j !== i; }) }); self.say('Đã rút lại báo thiếu ' + m.name + '.'); } };
     });
-    // work tabs
-    var workRows = [], nTab = 0;
-    if (st.tab !== 'list') {
-      all.forEach(function (id) {
-        var s = ST[day](id); if (s.k !== st.tab || flagged(id)) return; nTab++; if (!hit(id)) return;
-        workRows.push({ rank: s.c === RED ? 0 : s.c === YEL ? 1 : 2, id: id, name: P[id].name, role: P[id].role + (nDept > 1 ? ' · ' + DEPT[P[id].p.dept] : ''), chips: chipsOf(s, id), first: !s.low.length, gap: gapOf(id) > 2 ? 'Có điểm lệch quá 2' : '',
-          st: s.st, stBg: s.c[0], stColor: s.c[1], canView: canView(id), view: openView(id), viewLabel: s.k === 'done' ? 'Xem lại' : 'Xem điểm',
-          btn: s.btn, linked: !!s.btn, open: go4(L, id, st.role === 'r3') });
-      });
-    }
-    workRows.sort(function (x, y) { return x.rank - y.rank; });
-    // read-only view of the scores
-    var ids = (st.tab === 'list' ? G.reduce(function (a, g) { return a.concat(g.ids.filter(hit)); }, []) : workRows.map(function (w) { return w.id; })).filter(canView);
-    var vi = st.view && P[st.view] ? st.view : '', V = { on: false, levels: [], rows: [], gens: [] };
-    if (vi) {
-      var vp = P[vi].p, form = formOf(vp), crit = critOf(form), s = ST[day](vi), at = ids.indexOf(vi);
-      var lvs = s.low.concat(s.k === 'done' ? [{ l: L, who: 'Bạn', sent: true, v: fmt(totalOf(form, scoresOf(vp, L))), st: 'gửi ' + signOf(vp, L) }] : []), ok = lvs.filter(function (x) { return x.sent; });
-      var S = ok.map(function (x) { return scoresOf(vp, x.l); }), step = function (d) { return function () { if (ids.length) self.setState({ view: ids[(at + d + ids.length) % ids.length] }); }; };
-      V = { on: true, name: P[vi].name, meta: P[vi].role + ' · ' + DEPT[vp.dept] + ' · Kỳ 4/2027', pos: at + 1 + '/' + ids.length + ' người có điểm', many: ids.length > 1 && at >= 0, prev: step(-1), next: step(1),
-        cols: 'minmax(0, 1fr) repeat(' + ok.length + ', 64px)', heads: ok.map(function (x) { return { t: x.l === L ? 'Bạn' : LV_NAME[x.l] }; }),
-        levels: lvs.map(function (x) { return { t: LV_NAME[x.l] + ' · ' + x.st, v: x.v, st: x.who, fs: x.sent ? '20px' : '14px', bg: x.sent ? '#ffffff' : '#F4F5F7', color: x.sent ? '#323639' : x.red ? '#b4250d' : '#4a4a52' }; }),
-        rows: crit.map(function (c, i) {
-          var v = S.map(function (a) { return a[i]; }), g = v.length > 1 ? Math.max.apply(null, v) - Math.min.apply(null, v) : 0;
-          return { t: c[1], w: c[2], bg: g > 2 ? '#fffcf2' : '#ffffff', cells: v.map(function (x) { return { v: x, bg: g > 2 && (x === Math.max.apply(null, v) || x === Math.min.apply(null, v)) ? '#fdecc0' : 'transparent' }; }),
-            notes: v.map(function (x, j) { return { who: ok[j].l === L ? 'Bạn' : LV_NAME[ok[j].l], t: seedNote(vp, ok[j].l, i) }; }).filter(function (n) { return n.t; }) };
-        }),
-        tots: ok.map(function (x) { return { v: x.v }; }), gens: ok.map(function (x) { return { who: x.l === L ? 'Bạn' : LV_NAME[x.l] + ' · ' + x.who, t: genOf(vp, x.l) }; }),
-        todo: s.k === 'todo', linked: s.k === 'todo', btn: s.btn || '', open: go4(L, vi, st.role === 'r3') };
-    }
-    var hiddenNote = nFlag && st.tab !== 'list' ? ' ' + nFlag + ' phiếu đang chờ xử lý báo sai không hiện ở đây.' : '';
     // reports
     var reports = [];
     G.forEach(function (g) { if (st.grp[g.id]) reports.push({ title: 'Không phụ trách · ' + g.name, reason: st.grp[g.id] }); });
@@ -519,29 +470,29 @@ class Component extends DCLogic {
     st.miss.forEach(function (m) { reports.push({ title: 'Thiếu người · ' + m.name, reason: m.note }); });
     // progress of the evaluators directly below the viewer (never further down)
     var subs = G.filter(function (g) { return !!g.lead; }).map(function (g) {
-      var c = { sent: 0, draft: 0, none: 0, wait: 0 };
+      var c = { sent: 0, draft: 0, redo: 0, none: 0, wait: 0 };
       g.ids.forEach(function (id) {
         var x = P[id].p, below = [1, 2, 3].some(function (l) { return l < g.lv && x.ev[l - 1]; });
         if (day === 'd1') c[below ? 'wait' : 'none']++;
-        else if (x.at > g.lv) c.sent++; else if (x.at < g.lv) c.wait++; else if (x.s === 'n') c.draft++; else c.none++;
+        else if (x.at > g.lv) c.sent++; else if (x.at < g.lv) c.wait++; else if (x.s === 'n') c.draft++; else if (x.s.charAt(0) === 'r') c.redo++; else c.none++;
       });
-      var open = c.draft + c.none, late = LEFT[day][g.lv] < 0 && open > 0 ? -LEFT[day][g.lv] : 0, done = c.sent === g.ids.length;
-      var parts = ['Đã gửi ' + c.sent + '/' + g.ids.length]; if (c.draft) parts.push('đang nhập ' + c.draft); if (c.none) parts.push('chưa bắt đầu ' + c.none); if (c.wait) parts.push('chưa đến lượt ' + c.wait);
+      var open = c.draft + c.redo + c.none, late = LEFT[day][g.lv] < 0 && open > 0 ? -LEFT[day][g.lv] : 0, done = c.sent === g.ids.length;
+      var parts = ['Đã gửi ' + c.sent + '/' + g.ids.length]; if (c.draft) parts.push('đang nhập ' + c.draft); if (c.redo) parts.push('đánh giá lại ' + c.redo); if (c.none) parts.push('chưa bắt đầu ' + c.none); if (c.wait) parts.push('chưa đến lượt ' + c.wait);
       var pc = late ? RED : done ? GRN : open ? BLUE : GREY;
       return { name: g.lead, lv: g.lv, open: open, late: late, sub: LV_NAME[g.lv] + ' · ' + (TITLE[g.lead] || '') + ' · hạn ' + DUE[g.lv], line: parts.join(' · '),
         pill: late ? 'Quá hạn ' + late + ' ngày' : done ? 'Đã gửi hết' : open ? leftText(day, g.lv).replace('còn', 'Còn') : 'Chưa đến lượt', pBg: pc[0], pColor: pc[1], pct: Math.round(100 * c.sent / g.ids.length) + '%', bar: late ? '#d4380d' : '#16a34a' };
     });
     var upOf = function () { var x = P[all[0]].p; for (var l = L + 1; l <= 3; l++) if (x.ev[l - 1]) return x.ev[l - 1] + ' (' + LV_NAME[l].toLowerCase() + ')'; return 'CEO'; };
-    // notes
+    // notes: opening one marks it read and sets the filter of the list
     var unread = 0;
-    var rawNotes = notesOf(M, day);
+    var rawNotes = notesOf(M, day, flagged);
     if (LEFT[day][L] < 0) rawNotes.forEach(function (n) { if (n.id === 'd') n.body += ' Hệ thống đã báo cho ' + upOf() + ' và nhắc lại mỗi ngày đến khi bạn gửi xong.'; });
     subs.filter(function (x) { return x.late; }).forEach(function (x) {
-      rawNotes.unshift({ id: 'late-' + x.name, title: x.name + ' (' + LV_NAME[x.lv].toLowerCase() + ') quá hạn ' + x.late + ' ngày', body: 'Còn ' + x.open + ' phiếu chưa gửi, hạn ' + DUE[x.lv] + '. Hệ thống báo cho ' + x.name + ' và cho bạn, nhắc lại mỗi ngày.', time: 'Hôm nay, 08:00', tab: 'wait', color: '#b4250d' });
+      rawNotes.unshift({ id: 'late-' + x.name, title: x.name + ' (' + LV_NAME[x.lv].toLowerCase() + ') quá hạn ' + x.late + ' ngày', body: 'Còn ' + x.open + ' phiếu chưa gửi, hạn ' + DUE[x.lv] + '. Hệ thống báo cho ' + x.name + ' và cho bạn, nhắc lại mỗi ngày.', time: 'Hôm nay, 08:00', tab: 'wait', kind: 'late' });
     });
     var notes = rawNotes.map(function (n) {
       var r = !!st.read[n.id]; if (!r) unread++;
-      return { title: n.title, body: n.body, time: n.time, color: n.color || '#323639', dot: r ? '' : '● ', bg: r ? 'transparent' : '#f4f8fe',
+      return { title: n.title, body: n.body, time: n.time, dot: DOT[n.kind], bg: r ? 'transparent' : '#f4f8fe',
         go: function () { var o = Object.assign({}, self.state.read); o[n.id] = true; self.setState({ read: o, tab: n.tab }); } };
     });
     // modal
@@ -571,33 +522,28 @@ class Component extends DCLogic {
     }) : [];
     return {
       days: Object.keys(DAYS).map(function (k) { var on = k === day; return { label: DAYS[k].label, on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#eef5fe' : '#ffffff', color: on ? '#0052b0' : '#323639',
-        go: function () { self.setState(initState(k, self.state.role)); } }; }),
-      roles: Object.keys(ROLES1).map(function (k) { var on = k === st.role; return { label: ROLES1[k].short, on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#eef5fe' : '#ffffff', color: on ? '#0052b0' : '#323639', go: function () { self.setState(initState(self.state.day, k)); } }; }),
-      uname: M.R.who, urole: M.R.head, uinit: M.R.init, uTitle: M.R.title, uN: all.length, uLv: LV_NAME[L].toLowerCase(), uDue: DUE[L] + '/2027', uBy: M.R.by,
-      tileCols: 'repeat(' + tiles.length + ', minmax(0, 1fr))', hasLow: L > 1, workCols: L > 1 ? 'minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1.1fr) 224px' : 'minmax(0, 1.2fr) 0 minmax(0, 1.1fr) 224px',
-      listCols: (st.sel ? '24px ' : '') + 'minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 1.5fr) 212px', listPad: st.sel ? '8px 16px' : '8px 16px 8px 28px', showHead: L > 1 && nList > 0, canF: canF, f: f, setQ1: setF('q'), setDept: setF('dept'), setGrp: setF('grp1'), setPts: setF('pts'), fOn: fOn, clearF: function () { self.setState({ f: NOF }); },
-      hasDept: nDept > 1, deptOpts: [{ v: '', t: 'Tất cả đơn vị' }].concat(DKEYS.map(function (k) { return { v: k, t: DEPT[k] }; })),
-      hasPts: day !== 'd1', hasGrp: G.length > 1, grpOpts: [{ v: '', t: 'Tất cả nhóm' }].concat(G.map(function (g) { return { v: g.id, t: g.name }; })),
-      ptsOpts: [{ v: '', t: 'Điểm cấp dưới: tất cả' }, { v: 'yes', t: 'Đã có điểm cấp dưới' }, { v: 'no', t: 'Chưa có điểm cấp dưới' }, { v: 'gap', t: 'Có điểm lệch quá 2' }],
-      fCount: (st.tab === 'list' ? nList : workRows.length) + '/' + (st.tab === 'list' ? all.length : nTab) + ' người', noList: st.tab === 'list' && !nList,
-      V: V, closeView: function () { self.setState({ view: '' }); },
-      reset: function () { self.setState(initState(self.state.day, self.state.role)); },
+        go: function () { keep1(self.state.role, k); self.setState(initState(k, self.state.role)); } }; }),
+      roles: Object.keys(ROLES1).map(function (k) { var on = k === st.role; return { label: ROLES1[k].short, on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#eef5fe' : '#ffffff', color: on ? '#0052b0' : '#323639', go: function () { keep1(k, self.state.day); self.setState(initState(self.state.day, k)); } }; }),
+      uname: M.R.who, urole: M.R.head, uinit: M.R.init, uTitle: M.R.title, uN: all.length, uLv: LV_NAME[L].toLowerCase(), uDue: DUE[L] + '/2027',
+      reset: function () { drop1(); self.setState(initState(self.state.day, self.state.role)); },
       left: leftText(day, L), leftColor: LEFT[day][L] < 0 ? '#b4250d' : LEFT[day][L] < 3 ? '#b4410d' : '#3f3f46',
-      bannerOn: st.banner, bannerGo: st.tab !== 'list', goList: function () { self.setState({ tab: 'list', banner: false }); }, closeBanner: function () { self.setState({ banner: false }); },
-      steps: [1, 2, 3, 4].map(function (l) { var me = l === L; return { name: LV_NAME[l], who: me ? 'bạn' : { 1: 'MG, AMG, LD', 2: 'GM, CEO VCN, CNO', 3: 'CFO, CTO', 4: 'cấp cuối' }[l], due: DUE[l], dot: me ? '#FFB81C' : '#d4d4d8', bg: me ? '#fff7e0' : 'transparent', w: me ? 700 : 600 }; })
-        .concat([{ name: 'Chốt kết quả', who: 'hạn cuối', due: '15/05', dot: '#d4d4d8', bg: 'transparent', w: 600 }]),
-      tiles: tiles, tabTitle: TB.title, tabDesc: TB.desc + hiddenNote,
-      isList: st.tab === 'list', isWork: st.tab !== 'list', selMode: st.tab === 'list' && st.sel, showListBtns: st.tab === 'list' && !st.sel,
-      startSel: function () { self.setState({ sel: true, picked: {} }); },
+      bannerOn: st.banner, bannerGo: tab !== 'list', goList: function () { self.setState({ tab: 'list', banner: false }); }, closeBanner: function () { self.setState({ banner: false }); },
+      segs: segs, q: st.q, setFind: function (ev) { self.setState({ q: ev.target.value }); }, clearF: function () { self.setState({ q: '', tab: 'list' }); },
+      cols: cols, heads: LV.map(function (l) { return { t: l === L ? 'Bạn' : LV_NAME[l], color: l === L ? '#0052b0' : '#5b6472' }; }),
+      listItems: listItems, showHead: nShown > 0, empty: nShown === 0, emptyClear: !!qv,
+      emptyText: qv ? 'Không có ai khớp bộ lọc. Bấm Bỏ lọc để xem lại tất cả.' : tab === 'done' ? 'Bạn chưa gửi phiếu nào.' : tab === 'wait' ? 'Không có phiếu nào đang ở cấp dưới.' : 'Không có phiếu nào đang chờ bạn.',
+      missRows: missRows, showMiss: missRows.length > 0 && tab === 'list', hasLow: L > 1,
+      steps: [1, 2, 3, 4].map(function (l) { var me = l === L; return { name: LV_NAME[l], who: me ? 'bạn' : { 1: 'MG, AMG, LD', 2: 'GM, CEO VCN, CNO', 3: 'CFO, CTO', 4: 'cấp cuối' }[l], due: DUE[l], dot: me ? '#006BE6' : '#d4d4d8', bg: me ? MINE : 'transparent', w: me ? 700 : 600 }; })
+        .concat([{ name: 'Chốt kỳ', who: 'CEO', due: '15/05', dot: '#d4d4d8', bg: 'transparent', w: 600 }]),
+      // report mode: tick people who are not yours, then send them to HR in one go
+      selMode: st.sel, showBtns: !st.sel,
+      startSel: function () { self.setState({ sel: true, picked: {}, tab: 'list' }); },
       cancelSel: function () { self.setState({ sel: false, picked: {} }); },
       nPicked: pickedIds.length, noPicked: pickedIds.length ? 'false' : 'true',
       selSummary: (singles.length || !fullTeams.length ? [singles.length + ' người'] : []).concat(fullTeams.map(function (g) { return 'cả ' + g.name + ' (' + g.ids.length + ' người)'; })).join(' + '),
       selBtnBg: pickedIds.length ? '#006BE6' : '#c7d7ee', selBtnColor: '#ffffff',
       openSel: function () { if (!Object.keys(self.state.picked).length) { self.say('Tích ít nhất một người.'); return; } self.setState({ modal: { kind: 'sel' }, mReason: -1, mText: '', mErr: '' }); },
       openMiss: function () { self.setState({ modal: { kind: 'miss' }, mQ: '', mPick: '', mText: '', mErr: '' }); },
-      listItems: listItems, missRows: missRows, hasMiss: missRows.length > 0,
-      workRows: workRows, noWork: workRows.length === 0,
-      emptyText: fOn && nTab ? 'Không có ai khớp bộ lọc. Bấm Bỏ lọc để xem lại tất cả.' : st.tab === 'done' ? 'Bạn chưa gửi phiếu nào.' : 'Không có phiếu nào.',
       notes: notes, unread: unread, hasUnread: unread > 0,
       reports: reports, hasReports: reports.length > 0, cfoNext: isCfo ? 'sau đó bạn duyệt (CFO)' : 'sau đó CFO duyệt', subs: subs, hasSubs: subs.length > 0,
       modalOn: !!m, mIsSel: mk === 'sel', selNames: fullTeams.map(function (g) { return { t: 'Cả ' + g.name }; }).concat(singles.map(function (id) { return { t: P[id].name }; })), mIsMiss: mk === 'miss', mTitle: mTitle, mTextLabel: mTextLabel, mPh: mPh, mInfo: mInfo, mWarn: mWarn,

@@ -131,7 +131,7 @@ a{color:#1f5fbf}a:hover{color:#174a94}
 <button type="button" aria-label="Đóng" onClick="{{ close }}" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #c9d3df; background: #ffffff; font-family: inherit; font-size: 20px; color: #17212b; cursor: pointer">×</button>
 </div>
 </div>
-<div style="display: flex; gap: 20px; align-items: center; font-size: 14px; line-height: 20px; color: #4f5d6c"><span style="flex: none">Người làm: <b style="color: #17212b">{{ sel.who }}</b></span><span>Ước tính: <b style="color: #17212b">{{ sel.time }}</b></span><sc-if value="{{ sel.isMH2 }}" hint-placeholder-val="{{ false }}"><a href="MH2-LapKeHoach.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH2 · HR lập kế hoạch ›</a></sc-if><sc-if value="{{ sel.isMH3 }}" hint-placeholder-val="{{ false }}"><a href="MH3-CEODuyet.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH3 · CFO duyệt ›</a></sc-if><sc-if value="{{ sel.isMH1 }}" hint-placeholder-val="{{ false }}"><a href="MH1-ViecCuaToi.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH1 · Việc của tôi ›</a></sc-if><sc-if value="{{ sel.isMH4 }}" hint-placeholder-val="{{ false }}"><a href="MH4-PhieuDanhGia.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH4 · Màn đánh giá ›</a></sc-if><sc-if value="{{ sel.isMH6 }}" hint-placeholder-val="{{ false }}"><a href="MH6-CEODanhGia.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH6 · CEO đánh giá, chốt kỳ ›</a></sc-if></div>
+<div style="display: flex; gap: 20px; align-items: center; font-size: 14px; line-height: 20px; color: #4f5d6c"><span style="flex: none">Người làm: <b style="color: #17212b">{{ sel.who }}</b></span><span>Ước tính: <b style="color: #17212b">{{ sel.time }}</b></span><sc-if value="{{ sel.isMH2 }}" hint-placeholder-val="{{ false }}"><a href="MH2-LapKeHoach.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH2 · HR lập kế hoạch ›</a></sc-if><sc-if value="{{ sel.isMH3 }}" hint-placeholder-val="{{ false }}"><a href="MH3-CEODuyet.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH3 · CFO duyệt ›</a></sc-if><sc-if value="{{ sel.isMH1 }}" hint-placeholder-val="{{ false }}"><a href="MH1-ViecCuaToi.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH1 · Việc của tôi ›</a></sc-if><sc-if value="{{ sel.isMH4 }}" hint-placeholder-val="{{ false }}"><a href="MH4-PhieuDanhGia.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH4 · Đánh giá (cấp 1, 2, 3) ›</a></sc-if><sc-if value="{{ sel.isMH6 }}" hint-placeholder-val="{{ false }}"><a href="MH6-CEODanhGia.dc.html" style="margin-left: auto; display: inline-flex; align-items: center; flex: none; white-space: nowrap; height: 32px; padding: 0 14px; border-radius: 8px; background: #1f5fbf; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none">Xem màn hình MH6 · CEO đánh giá, chốt kỳ ›</a></sc-if></div>
 <div style="padding: 12px 16px; border-radius: 10px; background: #edf3fd; font-size: 16px; line-height: 25px; color: #17212b">{{ sel.what }}</div>
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; font-size: 14px; line-height: 22px">
 <div>
@@ -229,7 +229,7 @@ var STEPS = [
   ],
   "pplLabel": "HR LÀM",
   "ppl": [
-   "Bấm Mở Masterdata, xem người mới, người nghỉ, người đổi nhóm, trưởng nhóm mới. Sai thì sửa ngay ở đó.",
+   "Bấm Xem danh sách để rà người được đánh giá và người đánh giá từng cấp: người mới, người nghỉ, người đổi nhóm, trưởng nhóm mới. Sai thì bấm Mở Masterdata và sửa ở đó.",
    "Trường hợp cần CFO quyết: bấm Thêm ý kiến, ghi vấn đề và hướng xử lý. Ví dụ: cấp không có người, nhóm mới lập chưa có trưởng nhóm.",
    "Xem lại hạn từng cấp, sửa nếu cần, rồi bấm Gửi CFO duyệt."
   ],
@@ -324,7 +324,7 @@ var STEPS = [
   "pplLabel": "NGƯỜI ĐÁNH GIÁ LÀM",
   "ppl": [
    "Xem Danh sách của tôi. Đúng rồi thì không cần làm gì.",
-   "Có người không thuộc mình: bấm Chọn để báo sai, tích người đó rồi bấm Báo HR (E3).",
+   "Có người không thuộc mình: bấm Báo sai người, tích người đó rồi bấm Báo HR (E3).",
    "Thiếu người: bấm Báo thiếu người (E4)."
   ],
   "after": [
@@ -405,7 +405,7 @@ var STEPS = [
    "Cấp 2 gửi thì phiếu lên cấp 3; cấp 3 gửi thì phiếu lên CEO (bước 6)."
   ],
   "see": [
-   "Cấp trên xem được điểm cấp dưới ngay khi cấp đó gửi, ở màn Việc của tôi. Cấp dưới không thấy điểm cấp trên."
+   "Cấp trên xem được điểm cấp dưới ngay khi cấp đó gửi: tổng điểm ở màn Việc của tôi, điểm từng tiêu chí và nhận xét trên phiếu. Cấp dưới không thấy điểm cấp trên."
   ],
   "scr": "mh4"
  },
@@ -496,7 +496,7 @@ var STEPS = [
   ],
   "why": "Các cấp đánh giá lần lượt, nên một người chậm thì các cấp sau phải chờ.",
   "sys": [
-   "Hiện trong Việc của tôi: phiếu đang ở cấp nào, cấp dưới đã gửi bao nhiêu, ai quá hạn.",
+   "Hiện trong Việc của tôi (với CEO là màn CEO đánh giá): phiếu đang ở cấp nào, cấp dưới đã gửi bao nhiêu, ai quá hạn.",
    "Báo cho cấp trên khi cấp ngay dưới quá hạn (bước 8)."
   ],
   "pplLabel": "CẤP TRÊN LÀM",
@@ -704,7 +704,7 @@ var STEPS = [
   "ppl": [
    "Trao đổi trực tiếp với cấp dưới.",
    "Khi gửi, hệ thống nhắc lại các tiêu chí còn lệch. Vẫn gửi được.",
-   "Cấp dưới muốn sửa điểm: bấm Yêu cầu đánh giá lại (E2)."
+   "Muốn cấp dưới sửa điểm: bấm Yêu cầu cấp dưới đánh giá lại (E2)."
   ],
   "after": [
    "Phiếu đi tiếp bình thường. Ô lệch vẫn tô vàng để cấp trên nhìn thấy."

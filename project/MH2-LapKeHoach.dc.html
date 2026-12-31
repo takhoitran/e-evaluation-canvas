@@ -13,12 +13,12 @@ body{margin:0}
 a{color:#006BE6}a:hover{color:#0052b0}
 .ob-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 14px;border-radius:6px;font-size:14px;font-family:inherit;text-decoration:none;cursor:pointer;box-sizing:border-box;white-space:nowrap;border:1px solid #d4d4d8;background:#ffffff;color:#323639}
 .ob-card{background:#ffffff;border:1px solid #E4E4E7;border-radius:8px;box-sizing:border-box}
-.ob-tag{display:inline-block;padding:0 8px;border-radius:4px;font-size:12px;line-height:22px;font-weight:500;white-space:nowrap}
-.ob-chip{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:13px;background:#F1F3F6;font-size:12px;white-space:nowrap}
+.ob-tag{display:inline-block;padding:0 8px;border-radius:4px;font-size:13px;line-height:22px;font-weight:500;white-space:nowrap}
+.ob-chip{display:inline-flex;align-items:center;height:26px;padding:0 8px;border-radius:13px;background:#F1F3F6;font-size:13px;white-space:nowrap}
 .ob-t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px;line-height:20px}
 .ob-t th{text-align:left;font-weight:500;color:#5b5b63;font-size:13px;padding:10px 12px;background:#fafafa;border-bottom:1px solid #E4E4E7}
 .ob-t td{padding:10px 12px;border-bottom:1px solid #F0F0F2;vertical-align:middle}
-.ob-cap{font-size:12px;font-weight:600;letter-spacing:0.04em;color:#5b5b63}
+.ob-cap{font-size:13px;font-weight:600;letter-spacing:0.04em;color:#5b5b63}
 .ob-menu summary{list-style:none}
 .ob-menu summary::-webkit-details-marker{display:none}
 .ob-ni{cursor:default}.ob-ni,.ob-menu summary{padding:0 9px !important}
@@ -26,9 +26,8 @@ a{color:#006BE6}a:hover{color:#0052b0}
 .lk:hover{background:#eef4fd}
 .lk-mute{color:#52525b}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
-.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:13px;font-weight:600;white-space:nowrap}
 .sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #E4E4E7}
-.sec-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:11px;background:#323639;color:#fff;font-size:12px;font-weight:700}
 .in{height:32px;padding:0 10px;border:1px solid #d4d4d8;border-radius:6px;font-family:inherit;font-size:14px;box-sizing:border-box;background:#fff;color:#323639}
 .ta{width:100%;box-sizing:border-box;padding:7px 10px;border-radius:6px;font-family:inherit;font-size:14px;line-height:20px;resize:vertical;border:1px solid #d4d4d8;color:#323639}
 .pri{background:#006BE6;border-color:#006BE6;color:#ffffff}
@@ -38,6 +37,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ov{position:absolute;inset:0;z-index:50;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center}
 .dlg{width:520px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);overflow-y:auto;box-sizing:border-box;background:#fff;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(17,24,39,.25)}
 select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
+.due-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;margin-right:-12px;container-type:inline-size}
+.due-c{min-width:0;padding-right:12px}
+.due-d{display:block;height:48px;line-height:48px;font-size:24px;font-size:clamp(18px,calc((20cqw - 30px)/5.7),30px);font-weight:700;font-variant-numeric:tabular-nums;color:#1f2328;white-space:nowrap}
+.due-in{display:block;width:100%;height:48px;box-sizing:border-box;padding:0 8px;border:1px solid #c4c9d1;border-radius:8px;font-family:inherit;font-size:24px;font-size:clamp(18px,calc((20cqw - 30px)/5.7),30px);font-weight:700;font-variant-numeric:tabular-nums;color:#1f2328;background:#ffffff}
+.due-in:hover{border-color:#006BE6}
+.due-in::placeholder{font-weight:400;color:#a1a1aa}
+.nt-t{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:40px;margin:0;padding:4px 0 4px 8px;border:0;border-radius:6px;background:transparent;font-family:inherit;font-size:14px;line-height:20px;color:#323639;text-align:left}
+.nt-row:hover{background:#f8fbff}
+.nt-b{padding:0 20px 10px 180px;font-size:14px;line-height:20px;color:#4a4a52}
+.pr{display:grid;grid-template-columns:40px minmax(0,235fr) minmax(0,86fr) minmax(0,64fr) minmax(0,80fr) minmax(0,150fr) minmax(0,130fr) minmax(0,140fr);column-gap:12px;align-items:center;padding:0 20px;box-sizing:border-box}
+.pr-h{position:sticky;top:0;z-index:1;grid-template-rows:auto auto;row-gap:3px;padding-top:6px;padding-bottom:7px;background:#fafafa;border-bottom:1px solid #E4E4E7;font-size:13px;line-height:18px;font-weight:500;color:#5b5b63}
+.ph{grid-row:1 / span 2;align-self:end}
+.ph-g{grid-column:6 / span 3;grid-row:1;padding-bottom:2px;border-bottom:1px solid #d4d4d8;font-weight:600;color:#3f3f46}
+.pr-b{min-height:40px;padding-top:4px;padding-bottom:4px;border-bottom:1px solid #F0F0F2;font-size:14px;line-height:20px}
+.pr-b:hover{background:#f6f9fe}
+.fch{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;border:1px solid #d4d4d8;background:#ffffff;color:#323639;font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.xbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#52525b;cursor:pointer}
+.xbtn:hover{background:#F1F3F6}
+.lk-del{color:#52525b}
+.lk-del:hover,.lk-del:focus-visible{color:#b4250d;background:#fdf0ee}
+.lk-g{color:#14532d;font-weight:600;text-decoration:underline}
+.lk-g:hover{color:#14532d;background:#d5ecdd}
 </style>
 </helmet>
 <div style="position: relative; height: {{ rootH }}; display: flex; flex-direction: column; overflow: hidden; background: #F1F3F6; font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #323639; font-size: 14px">
@@ -45,30 +66,29 @@ select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
 <dc-import name="OBeeHeader" active="m2" uname="HR1" urole="HR · lập kế hoạch" uinit="HR" hint-size="100%,50px"></dc-import>
 <div style="flex: none; display: flex; align-items: flex-end; gap: 2px; min-height: 38px; padding: 0 8px; box-sizing: border-box; background: #ffffff; border-bottom: 1px solid #E4E4E7; overflow-x: auto">
 <span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; color: #52525b; font-size: 13px; text-decoration: none; white-space: nowrap">Tổng quan</span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; color: #52525b; font-size: 13px; text-decoration: none; white-space: nowrap">Kế hoạch đánh giá<span style="display: inline-flex; color: #a1a1aa"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></span><span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; margin-top: 8px; padding: 0 14px; border-radius: 8px 8px 0 0; background: #F1F3F6; color: #0066E6; font-size: 13px; font-weight: 500; white-space: nowrap">Lập kế hoạch<span style="display: inline-flex; color: #a1a1aa"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg></span></span>
-<sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}"><a href="QuyTrinh.dc.html" style="margin-left: auto; align-self: center; padding: 0 8px; font-size: 12px; color: #71717A; text-decoration: none; white-space: nowrap">‹ Về sơ đồ quy trình</a></sc-if>
+<sc-if value="{{ standalone }}" hint-placeholder-val="{{ true }}"><a href="QuyTrinh.dc.html" style="margin-left: auto; align-self: center; padding: 0 8px; font-size: 13px; color: #71717A; text-decoration: none; white-space: nowrap">‹ Về sơ đồ quy trình</a></sc-if>
 </div>
 <div class="ob-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column">
 
 <div style="flex: 1 0 auto; display: flex; flex-wrap: wrap; align-items: stretch">
 
-<main style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+<main style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px">
 <header style="display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Kế hoạch kỳ đánh giá tháng 4/2027</h1><span class="pill" style="background: {{ stBg }}; color: {{ stColor }}">{{ stText }}</span>
-<div style="margin-left: auto; display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed #a1a1aa; background: #ffffff; font-size: 12px; color: #52525b">
+<div style="margin-left: auto; display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed #a1a1aa; background: #ffffff; font-size: 13px; color: #52525b">
 <b style="font-weight: 700; letter-spacing: 0.04em">DEMO</b><span>Tình huống:</span>
-<sc-for list="{{ scens }}" as="sc" hint-placeholder-count="3"><button type="button" onClick="{{ sc.go }}" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid {{ sc.bd }}; background: {{ sc.bg }}; color: {{ sc.color }}; font-family: inherit; font-size: 12px; cursor: pointer">{{ sc.label }}</button></sc-for>
-<button type="button" onClick="{{ resetDemo }}" style="height: 28px; padding: 0 8px; border: 0; background: transparent; color: #52525b; font-family: inherit; font-size: 12px; cursor: pointer">↺ Làm lại</button>
+<sc-for list="{{ scens }}" as="sc" hint-placeholder-count="3"><button type="button" onClick="{{ sc.go }}" style="height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid {{ sc.bd }}; background: {{ sc.bg }}; color: {{ sc.color }}; font-family: inherit; font-size: 13px; cursor: pointer">{{ sc.label }}</button></sc-for>
+<button type="button" onClick="{{ resetDemo }}" style="height: 28px; padding: 0 8px; border: 0; background: transparent; color: #52525b; font-family: inherit; font-size: 13px; cursor: pointer">↺ Làm lại</button>
 </div></div>
-<div style="font-size: 14px; line-height: 20px; color: #3f3f46">Đánh giá kết quả làm việc <b>01/10/2026 – 31/03/2027</b> · Các cấp làm đánh giá <b>01/04 – 15/05/2027</b> · <b>33 người</b> (đã trừ 9 người chưa đủ 3 tháng), 5 đơn vị</div>
-<div style="font-size: 13px; line-height: 19px; color: #5b5b63">Danh sách lấy từ Masterdata và chốt khi CFO duyệt.</div>
+<div style="font-size: 14px; line-height: 20px; color: #3f3f46">Đánh giá kết quả làm việc <b>01/10/2026 – 31/03/2027</b></div>
 </header>
 
 <sc-if value="{{ backOn }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 8px; background: #fff7e0; border: 1px solid #ecd58a; color: #6b4a00; line-height: 20px"><b>CFO trả kế hoạch về lúc {{ backAt }}.</b> Lý do: “{{ backWhy }}” Sửa xong thì gửi lại.</div></sc-if>
 
-<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-radius: 8px; background: #e8f1fd; border: 1px solid #b9d3f5; color: #0b3d80"><span><b>Đã gửi CFO duyệt lúc {{ sentAt }}.</b> Bạn không sửa được nữa. CFO sửa trực tiếp khi duyệt, hoặc trả về kèm lý do.</span></div></sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-radius: 8px; background: #e8f1fd; border: 1px solid #b9d3f5; color: #0b3d80"><span><b>Đã gửi CFO duyệt lúc {{ sentAt }}.</b> Bạn không sửa được kế hoạch nữa. CFO sửa trực tiếp khi duyệt, hoặc trả về kèm lý do.</span></div></sc-if>
 
 <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
-<div role="status" style="padding: 12px 16px; border-radius: 8px; background: #e7f5ec; border: 1px solid #b5dcc4; color: #14532d; line-height: 20px"><b>CFO đã duyệt kế hoạch lúc 09:30, 31/03/2027.</b> Danh sách 33 người đã khóa. Hạn: {{ cfDue }}.</div>
+<div role="status" style="display: flex; align-items: center; gap: 0 16px; flex-wrap: wrap; padding: 6px 16px; border-radius: 8px; background: #e7f5ec; border: 1px solid #b5dcc4; color: #14532d; line-height: 20px"><span style="flex: 1 1 320px; min-width: 0; padding: 6px 0"><b>CFO đã duyệt kế hoạch lúc 09:30, 31/03/2027.</b> Danh sách 33 người đã khóa. Hạn: {{ cfDue }}.</span><a href="MH3-CEODuyet.dc.html" class="lk lk-g" style="flex: none; margin: 0 -6px 0 0">Xem màn CFO duyệt ›</a></div>
 <section class="ob-card" style="overflow: hidden">
 <div class="sec-h"><b style="font-size: 16px; font-weight: 600">Báo sai, thiếu người từ người đánh giá</b><span class="pill" style="background: {{ repPillBg }}; color: {{ repPillCo }}">{{ repPill }}</span>
 <span style="flex: 1 1 100%; font-size: 13px; line-height: 19px; color: #5b5b63">Người đánh giá xem danh sách của mình và báo nếu thừa, thiếu người. Bạn xem từng báo cáo: giữ nguyên kèm lý do, hoặc lập đề nghị gửi CFO duyệt. Phiếu bị báo sai tạm dừng cho tới khi xử lý xong.</span></div>
@@ -93,61 +113,63 @@ select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
 </div>
 </div>
 </section>
-<a href="MH3-CEODuyet.dc.html" class="lk" style="align-self: flex-start">Xem màn CFO duyệt ›</a>
 </sc-if>
 
-<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ true }}">
-<div style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start">
+<div style="display: grid; grid-template-columns: {{ planCols }}; gap: 16px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
 
-<section id="sec-md" class="ob-card" style="overflow: hidden; scroll-margin-top: 16px">
-<div class="sec-h" style="border-bottom: 0"><span class="sec-n">1</span><b style="font-size: 16px; font-weight: 600">Rà thông tin nhân sự</b><button type="button" class="ob-btn" onClick="{{ openOrg }}" style="margin-left: auto; color: #0052b0; border-color: #b9d3f5">Mở Masterdata ↗</button>
-<span style="flex: 1 1 100%; font-size: 14px; line-height: 20px; color: #3f3f46">Xem người mới, người nghỉ, người đổi nhóm và trưởng nhóm mới. Sai thì sửa ngay trong Masterdata; danh sách kỳ này tự cập nhật theo Masterdata cho tới khi CFO duyệt.</span>
+<section id="sec-due" class="ob-card" style="padding: 16px 20px 14px; scroll-margin-top: 16px">
+<div style="display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Hạn từng cấp</h2><span style="font-size: 14px; line-height: 20px; color: #5b5b63">Các cấp làm đánh giá 01/04 – 15/05/2027</span></div>
+<div class="due-grid" style="margin-top: 14px">
+<sc-for list="{{ dues }}" as="d" hint-placeholder-count="5">
+<div style="display: contents">
+<div aria-hidden="true" style="display: flex; align-items: center; height: 14px"><span style="flex: none; width: 14px; height: 14px; border-radius: 7px; box-sizing: border-box; border: 3px solid #006BE6; background: {{ d.dot }}"></span><span style="flex: 1 1 auto; height: 2px; background: {{ d.line }}"></span></div>
+<div class="due-c" style="padding-top: 8px; padding-bottom: 2px"><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 600; color: #323639">{{ d.lv }}</span><span style="display: block; font-size: 13px; line-height: 18px; color: #5b5b63; text-wrap: balance">{{ d.who }}</span></div>
+<div class="due-c" style="padding-top: 4px"><sc-if value="{{ d.view }}" hint-placeholder-val="{{ false }}"><b class="due-d">{{ d.val }}</b></sc-if><sc-if value="{{ d.edit }}" hint-placeholder-val="{{ true }}"><input id="due-{{ d.key }}" class="due-in" type="text" maxlength="10" autocomplete="off" placeholder="dd/mm/yyyy" aria-label="{{ d.aria }}" aria-invalid="{{ d.inv }}" value="{{ d.val }}" onChange="{{ d.on }}" onBlur="{{ d.blur }}" style="border-color: {{ d.bd }}; background: {{ d.bg }}"></sc-if></div>
+<div class="due-c"><sc-if value="{{ d.hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: block; padding-top: 4px; font-size: 13px; line-height: 18px; color: #b4250d">⚠ {{ d.err }}</span></sc-if></div>
+<div class="due-c" style="padding-top: 6px; font-size: 14px; line-height: 20px; color: #5b5b63"><b style="font-weight: 600; color: #323639">{{ d.days }}</b>{{ d.cnt }}</div>
 </div>
+</sc-for>
+</div>
+<div style="margin-top: 12px; font-size: 13px; line-height: 19px; color: #5b5b63">{{ dueHint }}</div>
+</section>
+
+<section id="sec-ppl" class="ob-card" style="padding: 12px 20px; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 16px">
+<div style="display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">{{ pplHead }}</h2>
+<span style="font-size: 14px; line-height: 20px; color: #3f3f46"><sc-for list="{{ pplUnits }}" as="u" hint-placeholder-count="5"><span>{{ u.sep }}{{ u.name }} <b style="font-weight: 600; color: #323639">{{ u.n }}</b></span></sc-for></span>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 16px"><button type="button" id="pp-open" class="ob-btn" onClick="{{ ppShow }}" style="color: #0052b0; border-color: #b9d3f5">Xem danh sách</button><sc-if value="{{ canMd }}" hint-placeholder-val="{{ true }}"><button type="button" class="lk" onClick="{{ openOrg }}" style="margin: 0 -6px 0 0">Mở Masterdata ↗</button></sc-if></div>
+</div>
+<div style="font-size: 13px; line-height: 19px; color: #5b5b63">{{ pplLine }}</div>
 </section>
 
 <section id="sec-issues" class="ob-card" style="overflow: hidden; scroll-margin-top: 16px">
-<div class="sec-h"><span class="sec-n">2</span><b style="font-size: 16px; font-weight: 600">Ý kiến gửi CFO</b><span class="pill" style="background: #F1F3F6; color: #3f3f46">{{ cntText }}</span><sc-if value="{{ canAddPoint }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" onClick="{{ startAdd }}" style="margin-left: auto">＋ Thêm ý kiến</button></sc-if>
-<span style="flex: 1 1 100%; font-size: 13px; line-height: 19px; color: #5b5b63">Đã có quy tắc thì chỉ báo để CFO biết: một người kiêm hai cấp đánh giá một lần; chưa đủ 3 tháng thì chờ kỳ sau; đã làm đủ kỳ thì vẫn đánh giá dù sắp nghỉ. Còn lại đánh dấu cần CFO quyết.</span></div>
-<sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; background: #f8fbff; border-bottom: 1px solid #E4E4E7">
+<div style="display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; min-height: 28px; padding: 10px 20px; border-bottom: 1px solid #E4E4E7"><h2 style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 600">Ý kiến gửi CFO</h2><span class="pill" style="background: #F1F3F6; color: #3f3f46">{{ cntText }}</span><span style="flex: 1 1 300px; min-width: 0; font-size: 13px; line-height: 19px; color: #5b5b63">{{ noteHint }}</span><sc-if value="{{ canAddPoint }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" onClick="{{ startAdd }}" style="height: 28px; padding: 0 10px; font-size: 13px">＋ Thêm ý kiến</button></sc-if></div>
+<sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 20px; display: flex; flex-direction: column; gap: 8px; background: #f8fbff; border-bottom: 1px solid #E4E4E7">
 <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px">
 <label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Loại</span><select value="{{ nTag }}" onChange="{{ onNTag }}" style="height: 34px; padding: 0 8px; border: 1px solid #d4d4d8; border-radius: 6px; font-family: inherit; font-size: 14px; background: #ffffff"><sc-for list="{{ tagOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.v }}</option></sc-for></select></label>
-<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Vấn đề <span style="color: #b4250d">*</span></span><input type="text" value="{{ nTitle }}" onChange="{{ onNTitle }}" placeholder="Ví dụ: nhóm mới lập chưa có trưởng nhóm" style="height: 34px; padding: 0 10px; border: 1px solid {{ nTitleBd }}; border-radius: 6px; font-family: inherit; font-size: 14px"><sc-if value="{{ nErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập vấn đề trước khi lưu.</span></sc-if></label></div>
-<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">HR đề xuất</span><input type="text" value="{{ nBody }}" onChange="{{ onNBody }}" placeholder="Ví dụ: trưởng đơn vị đánh giá thay ở cấp 1" style="height: 34px; padding: 0 10px; border: 1px solid #d4d4d8; border-radius: 6px; font-family: inherit; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Vấn đề <span style="color: #b4250d">*</span></span><input id="nt-title" type="text" value="{{ nTitle }}" onChange="{{ onNTitle }}" placeholder="Ví dụ: nhóm mới lập chưa có trưởng nhóm" style="height: 34px; padding: 0 10px; border: 1px solid {{ nTitleBd }}; border-radius: 6px; font-family: inherit; font-size: 14px"><sc-if value="{{ nErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập vấn đề trước khi lưu.</span></sc-if></label></div>
+<label style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">HR đề xuất</span><input id="nt-body" type="text" value="{{ nBody }}" onChange="{{ onNBody }}" placeholder="Ví dụ: trưởng đơn vị đánh giá thay ở cấp 1" style="height: 34px; padding: 0 10px; border: 1px solid #d4d4d8; border-radius: 6px; font-family: inherit; font-size: 14px"></label>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600">Mức xử lý <span style="color: #b4250d">*</span></span><div role="group" aria-label="Mức xử lý" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><sc-for list="{{ kindOpts }}" as="k" hint-placeholder-count="2"><button type="button" aria-pressed="{{ k.on }}" onClick="{{ k.pick }}" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid {{ k.bd }}; background: {{ k.bg }}; color: {{ k.co }}; font-family: inherit; font-size: 13px; font-weight: {{ k.fw }}; cursor: pointer"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 6px; box-sizing: border-box; border: {{ k.dot }}; vertical-align: -1px"></span>{{ k.label }}</button></sc-for></div><sc-if value="{{ nKErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Chọn một trong hai trước khi lưu.</span></sc-if></div>
 <div style="display: flex; gap: 8px; align-items: center; justify-content: flex-end"><button type="button" class="ob-btn" onClick="{{ cancelAdd }}">Hủy</button><button type="button" class="ob-btn" onClick="{{ saveAdd }}" style="background: #006BE6; border-color: #006BE6; color: #ffffff">Lưu ý kiến</button></div>
 </div></sc-if>
 <sc-for list="{{ extras }}" as="x" hint-placeholder-count="4">
-<div style="display: flex; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #F0F0F2">
-<span class="ob-tag" style="flex: none; width: 118px; text-align: center; background: #F1F3F6; color: #3f3f46">{{ x.tag }}</span>
-<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-weight: 600; line-height: 20px">{{ x.title }}<sc-if value="{{ x.fix }}" hint-placeholder-val="{{ false }}"><span class="ob-tag" style="margin-left: 8px; background: #fff7e0; color: #6b4a00">CFO yêu cầu sửa</span></sc-if></b><span style="font-size: 13px; line-height: 19px; color: #4a4a52"><b style="font-weight: 600">HR đề xuất:</b> {{ x.body }}</span></div>
-<span class="pill" style="flex: none; background: {{ x.kBg }}; color: {{ x.kCo }}">{{ x.kind }}</span><sc-if value="{{ x.canRemove }}" hint-placeholder-val="{{ true }}"><div style="flex: none; display: flex; gap: 14px"><button type="button" class="lk" onClick="{{ x.edit }}">Sửa</button><button type="button" class="lk" onClick="{{ x.remove }}" style="color: #b4250d">Bỏ</button></div></sc-if>
+<div class="nt-row" style="border-bottom: 1px solid #F0F0F2">
+<div style="display: flex; align-items: center; gap: 4px; padding: 0 20px 0 12px">
+<button type="button" class="nt-t" aria-expanded="{{ x.exp }}" onClick="{{ x.toggle }}" style="cursor: {{ x.cur }}"><span aria-hidden="true" style="flex: none; display: inline-flex; color: #71717a; visibility: {{ x.chev }}; transform: rotate({{ x.rot }})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></span><span class="ob-tag" style="flex: none; width: 124px; box-sizing: border-box; text-align: center; background: #F1F3F6; color: #3f3f46">{{ x.tag }}</span><span style="flex: 1 1 auto; min-width: 0; font-weight: 500">{{ x.title }}<sc-if value="{{ x.flagOn }}" hint-placeholder-val="{{ false }}"><span class="ob-tag" style="margin-left: 8px; background: {{ x.flagBg }}; color: {{ x.flagCo }}">{{ x.flag }}</span></sc-if></span><sc-if value="{{ x.pill }}" hint-placeholder-val="{{ false }}"><span class="pill" style="flex: none; background: {{ x.kBg }}; color: {{ x.kCo }}">{{ x.kind }}</span></sc-if><sc-if value="{{ x.plain }}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-size: 13px; line-height: 20px; color: #5b5b63; white-space: nowrap">{{ x.kind }}</span></sc-if></button>
+<sc-if value="{{ x.canRemove }}" hint-placeholder-val="{{ true }}"><div style="flex: none; display: flex; gap: 14px; padding-left: 8px"><button type="button" class="lk" onClick="{{ x.edit }}">Sửa</button><button type="button" class="lk lk-del" onClick="{{ x.remove }}" style="visibility: {{ x.rmVis }}">Bỏ</button></div></sc-if>
+</div>
+<sc-if value="{{ x.open }}" hint-placeholder-val="{{ false }}"><div class="nt-b"><b style="font-weight: 600">HR đề xuất:</b> {{ x.body }}<sc-if value="{{ x.hasMore }}" hint-placeholder-val="{{ false }}"><span style="display: block"> {{ x.more }}</span></sc-if><sc-if value="{{ x.hasRes }}" hint-placeholder-val="{{ false }}"><span style="display: block"> <b style="font-weight: 600">CFO quyết:</b> {{ x.res }}</span></sc-if></div></sc-if>
 </div>
 </sc-for>
-<sc-if value="{{ noExtras }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 16px; font-size: 14px; color: #5b5b63">Chưa có ý kiến nào. Không có gì cần CFO quyết thì gửi kế hoạch luôn.</div></sc-if>
-<div style="padding: 10px 16px; font-size: 13px; line-height: 19px; color: #3f3f46; background: #f8fbff; border-top: 1px solid #E4E4E7"><b style="font-weight: 600">Nếu còn sót?</b> Khi kỳ mở, mỗi người đánh giá xem danh sách của mình và báo nếu thừa, thiếu người.</div>
-</section>
-
-<section id="sec-due" class="ob-card" style="overflow: hidden; scroll-margin-top: 16px">
-<div class="sec-h"><span class="sec-n">3</span><b style="font-size: 16px; font-weight: 600">Hạn từng cấp</b><span style="font-size: 13px; color: #5b5b63">Hạn gợi ý trong 01/04 – 15/05, sửa được; CEO có 2 tuần vì đánh giá toàn bộ 33 người.</span><sc-if value="{{ canEditDue }}" hint-placeholder-val="{{ true }}"><button type="button" class="lk" onClick="{{ toggleDue }}" style="margin-left: auto">{{ dueBtn }}</button></sc-if></div>
-<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
-<sc-for list="{{ dues }}" as="d" hint-placeholder-count="5">
-<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-right: 1px solid #F0F0F2">
-<span class="ob-cap">{{ d.label }}</span>
-<sc-if value="{{ d.view }}" hint-placeholder-val="{{ true }}"><b style="font-size: 16px; line-height: 24px; font-weight: 600">{{ d.val }}</b></sc-if>
-<sc-if value="{{ d.edit }}" hint-placeholder-val="{{ false }}"><input type="text" aria-label="{{ d.label }}" value="{{ d.val }}" onChange="{{ d.on }}" style="height: 32px; width: 100%; box-sizing: border-box; padding: 0 8px; border: 1px solid {{ d.bd }}; border-radius: 6px; font-family: inherit; font-size: 14px"></sc-if>
-<span style="font-size: 13px; color: #5b5b63">{{ d.cnt }}</span>
-<sc-if value="{{ d.hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 12px; line-height: 16px; color: #b4250d">⚠ {{ d.err }}</span></sc-if>
-</div>
-</sc-for>
-</div>
+<sc-if value="{{ noExtras }}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 20px; font-size: 14px; color: #5b5b63">Chưa có ý kiến nào. Không có gì cần CFO quyết thì gửi kế hoạch luôn.</div></sc-if>
 </section>
 </div>
 
-<aside style="position: sticky; top: 16px; display: flex; flex-direction: column; gap: 12px">
+<aside style="position: sticky; top: 16px; display: {{ asideDisp }}; flex-direction: column; gap: 12px">
 <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}"><section class="ob-card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
 <b style="font-size: 16px; font-weight: 600">Trước khi gửi CFO</b>
-<sc-for list="{{ checks }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.go }}" style="display: flex; gap: 10px; align-items: center; min-height: 36px; padding: 4px 8px; margin: 0 -8px; border: 0; border-radius: 6px; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #323639; text-align: left; cursor: pointer"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 10px; font-size: 12px; font-weight: 700; background: {{ c.dotBg }}; color: #ffffff; border: 2px solid {{ c.dotBd }}; box-sizing: border-box">{{ c.mark }}</span><span style="flex: 1 1 auto">{{ c.text }}</span><span aria-hidden="true" style="color: #a1a1aa">{{ c.arrow }}</span></button></sc-for>
+<sc-for list="{{ checks }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.go }}" style="display: flex; gap: 10px; align-items: center; min-height: 36px; padding: 4px 8px; margin: 0 -8px; border: 0; border-radius: 6px; background: transparent; font-family: inherit; font-size: 14px; line-height: 20px; color: #323639; text-align: left; cursor: pointer"><span aria-hidden="true" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 10px; font-size: 13px; font-weight: 700; background: {{ c.dotBg }}; color: #ffffff; border: 2px solid {{ c.dotBd }}; box-sizing: border-box">{{ c.mark }}</span><span style="flex: 1 1 auto">{{ c.text }}</span><span aria-hidden="true" style="color: #a1a1aa">{{ c.arrow }}</span></button></sc-for>
 <div style="font-size: 13px; line-height: 19px; color: #3f3f46">{{ ceoLine }}</div>
 <sc-if value="{{ canSend }}" hint-placeholder-val="{{ false }}"><button type="button" class="ob-btn" onClick="{{ openConfirm }}" style="height: 40px; font-size: 15px; background: #006BE6; border-color: #006BE6; color: #ffffff">{{ sendLabel }}</button></sc-if>
 <sc-if value="{{ cannotSend }}" hint-placeholder-val="{{ true }}"><button type="button" class="ob-btn" aria-disabled="true" onClick="{{ jumpFirst }}" style="height: 40px; font-size: 15px; background: #e4e4e7; border-color: #e4e4e7; color: #3f3f46; cursor: not-allowed">{{ blockText }}</button></sc-if>
@@ -157,25 +179,43 @@ select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
 <b style="font-size: 16px; font-weight: 600">Tiến trình</b>
 <div style="display: flex; gap: 10px; align-items: baseline"><span style="color: #1d6b3f; font-weight: 700">✓</span><span><b style="font-weight: 600">HR gửi kế hoạch</b><br><span style="font-size: 13px; color: #5b5b63">{{ sentAt }} · {{ ceoCount }} ý kiến cần CFO quyết</span></span></div>
 <div style="display: flex; gap: 10px; align-items: baseline"><span style="color: #006BE6; font-weight: 700">●</span><span><b style="font-weight: 600">CFO duyệt</b><br><span style="font-size: 13px; color: #5b5b63">Đang chờ · cần duyệt trước 01/04/2027</span></span></div>
-<div style="display: flex; gap: 10px; align-items: baseline"><span style="color: #a1a1aa; font-weight: 700">○</span><span><b style="font-weight: 600">Mở kỳ, báo người đánh giá cấp 1</b><br><span style="font-size: 13px; color: #5b5b63">Ngay khi CFO duyệt</span></span></div>
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="color: #a1a1aa; font-weight: 700">○</span><span><b style="font-weight: 600">Mở kỳ, báo cho mọi người đánh giá</b><br><span style="font-size: 13px; line-height: 19px; color: #5b5b63">Ngay khi CFO duyệt: mỗi người biết mình đánh giá ai, ở cấp nào, hạn ngày nào</span></span></div>
 <a href="MH3-CEODuyet.dc.html" class="lk" style="align-self: flex-start">Xem màn CFO duyệt ›</a>
 </section></sc-if>
 </aside>
 </div>
-</sc-if>
 
 <sc-if value="{{ rRejOpen }}" hint-placeholder-val="{{ false }}"><div class="ov"><div role="dialog" aria-modal="true" aria-label="Giữ nguyên" class="dlg"><b style="font-size: 18px; font-weight: 600">{{ rd.rejTitle }}</b><span style="line-height: 20px">{{ rd.rejText }}</span><label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px"><span style="font-weight: 600">Lý do gửi người báo <span style="color: #b4250d">*</span></span><textarea class="ta" rows="2" value="{{ rRejWhy }}" onChange="{{ rSetRejWhy }}" style="border-color: {{ rRejBd }}"></textarea></label><sc-if value="{{ rRejErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #b4250d">Nhập lý do để người báo biết vì sao giữ nguyên.</span></sc-if><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" class="ob-btn" onClick="{{ rCloseRej }}">Quay lại</button><button type="button" class="ob-btn pri" onClick="{{ rDoRej }}">Giữ nguyên</button></div></div></div></sc-if>
 
 <sc-if value="{{ confirmOpen }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 50; background: rgba(17, 24, 39, 0.45); display: flex; align-items: center; justify-content: center; padding: 24px">
 <div role="dialog" aria-modal="true" aria-labelledby="cf-t" class="ob-card" style="width: 600px; max-height: 85vh; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 48px rgba(17, 24, 39, 0.25)">
 <h2 id="cf-t" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Gửi kế hoạch kỳ 4/2027 cho CFO duyệt?</h2>
-<div style="display: flex; flex-direction: column; gap: 6px"><b style="font-weight: 600">CFO sẽ quyết {{ ceoCount }} ý kiến</b>
-<sc-for list="{{ cfItems }}" as="c" hint-placeholder-count="2"><div style="display: flex; gap: 8px; font-size: 14px; line-height: 20px"><span class="ob-tag" style="flex: none; width: 118px; text-align: center; align-self: flex-start; background: #F1F3F6; color: #3f3f46">{{ c.tag }}</span><span>{{ c.text }}</span></div></sc-for>
+<div style="display: flex; flex-direction: column; gap: 6px"><sc-if value="{{ cfSome }}" hint-placeholder-val="{{ true }}"><b style="font-weight: 600">CFO sẽ quyết {{ ceoCount }} ý kiến</b></sc-if>
+<sc-for list="{{ cfItems }}" as="c" hint-placeholder-count="2"><div style="display: flex; gap: 8px; font-size: 14px; line-height: 20px"><span class="ob-tag" style="flex: none; width: 124px; box-sizing: border-box; text-align: center; align-self: flex-start; background: #F1F3F6; color: #3f3f46">{{ c.tag }}</span><span>{{ c.text }}</span></div></sc-for>
 <sc-if value="{{ cfNone }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #5b5b63">Không có ý kiến nào cần quyết; CFO chỉ cần duyệt kế hoạch.</span></sc-if></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600">Hạn từng cấp</b><span style="font-size: 14px; line-height: 20px; color: #3f3f46">{{ cfDue }}</span><span style="font-size: 14px; line-height: 20px; color: #3f3f46"><b style="font-weight: 600">CFO cần duyệt trước 01/04/2027</b>, ngày cấp 1 bắt đầu đánh giá.</span></div>
 <div style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 6px; background: #f8fbff; border: 1px solid #b9d3f5; font-size: 14px; line-height: 20px; color: #323639"><span style="flex: 1 1 auto"><b style="font-weight: 600">Danh sách 33 người lấy theo Masterdata, chốt khi CFO duyệt.</b> Chưa rà người mới, người nghỉ, người đổi nhóm thì mở Masterdata trước khi gửi.</span><button type="button" class="ob-btn" onClick="{{ openOrg }}" style="flex: none; color: #0052b0; border-color: #b9d3f5">Mở Masterdata ↗</button></div>
 <div style="padding: 10px 12px; border-radius: 6px; background: #fff7e0; color: #6b4a00; font-size: 14px; line-height: 20px"><b>Sau khi gửi, bạn không sửa được nữa.</b> Cần sửa thì CFO sửa trực tiếp, hoặc trả kế hoạch về cho bạn.</div>
 <div style="display: flex; gap: 8px; justify-content: flex-end"><button type="button" class="ob-btn" onClick="{{ closeConfirm }}">Quay lại</button><button type="button" class="ob-btn" onClick="{{ send }}" style="background: #006BE6; border-color: #006BE6; color: #ffffff">Xác nhận gửi</button></div>
+</div></div></sc-if>
+
+<sc-if value="{{ ppOpen }}" hint-placeholder-val="{{ false }}"><div class="ov" onClick="{{ ppBack }}">
+<div id="pp-dlg" role="dialog" aria-modal="true" aria-labelledby="pp-t" onKeyDown="{{ ppKey }}" style="width: 1040px; max-width: calc(100% - 48px); height: 80%; max-height: calc(100% - 48px); box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; border-radius: 10px; box-shadow: 0 16px 40px rgba(17, 24, 39, 0.25)">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 12px 20px">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><h2 id="pp-t" style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Danh sách nhân sự được đánh giá · kỳ 4/2027</h2><span style="font-size: 13px; line-height: 19px; color: #5b5b63">{{ ppSub }}</span></div>
+<button type="button" id="pp-x" class="xbtn" aria-label="Đóng" onClick="{{ ppClose }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 0 20px 12px">
+<input id="pp-q" class="in" type="text" autocomplete="off" value="{{ ppQ }}" onChange="{{ ppOnQ }}" placeholder="Tìm theo tên" aria-label="Tìm theo tên" style="width: 220px">
+<div role="group" aria-label="Lọc theo đơn vị" style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ ppUnits }}" as="u" hint-placeholder-count="6"><button type="button" class="fch" aria-pressed="{{ u.on }}" onClick="{{ u.go }}" style="border-color: {{ u.bd }}; background: {{ u.bg }}; color: {{ u.co }}">{{ u.name }} <b style="font-weight: 600">{{ u.n }}</b></button></sc-for></div>
+<span id="pp-n" role="status" style="margin-left: auto; font-size: 13px; color: #5b5b63">Đang hiện {{ ppShown }}/{{ ppTotal }}</span>
+</div>
+<div id="pp-scroll" role="table" aria-label="Danh sách nhân sự được đánh giá" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7">
+<div role="row" class="pr pr-h"><span role="columnheader" class="ph" style="grid-column: 1">STT</span><span role="columnheader" class="ph" style="grid-column: 2">Họ tên</span><span role="columnheader" class="ph" style="grid-column: 3">Chức vụ</span><span role="columnheader" class="ph" style="grid-column: 4">Đơn vị</span><span role="columnheader" class="ph" style="grid-column: 5">Mẫu phiếu</span><span aria-hidden="true" class="ph-g">Người đánh giá</span><span role="columnheader" aria-label="Người đánh giá cấp 1" style="grid-column: 6; grid-row: 2">Cấp 1</span><span role="columnheader" aria-label="Người đánh giá cấp 2" style="grid-column: 7; grid-row: 2">Cấp 2</span><span role="columnheader" aria-label="Người đánh giá cấp 3" style="grid-column: 8; grid-row: 2">Cấp 3</span></div>
+<sc-for list="{{ ppRows }}" as="p" hint-placeholder-count="8"><div role="row" class="pr pr-b"><span role="cell" style="color: #5b5b63; font-variant-numeric: tabular-nums">{{ p.no }}</span><span role="cell" style="display: flex; align-items: baseline; gap: 2px 8px; flex-wrap: wrap"><b style="font-size: 15px; font-weight: 600">{{ p.name }}</b><span style="font-size: 13px; color: #5b5b63">{{ p.code }}</span></span><span role="cell">{{ p.title }}</span><span role="cell">{{ p.unit }}</span><span role="cell">{{ p.form }}</span><span role="cell" style="color: {{ p.c1 }}">{{ p.e1 }}</span><span role="cell" style="color: {{ p.c2 }}">{{ p.e2 }}</span><span role="cell" style="color: {{ p.c3 }}">{{ p.e3 }}</span></div></sc-for>
+<sc-if value="{{ ppNone }}" hint-placeholder-val="{{ false }}"><div style="padding: 24px 20px; font-size: 14px; line-height: 20px; color: #5b5b63">Không có ai khớp với tên và đơn vị đang lọc. <button type="button" class="lk" onClick="{{ ppClear }}" style="margin: 0; font-size: 14px">Bỏ lọc</button></div></sc-if>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 20px"><span style="flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 19px; color: #5b5b63">{{ ppFoot }}</span><button type="button" class="ob-btn" onClick="{{ ppClose }}">Đóng</button></div>
 </div></div></sc-if>
 
 <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; top: 64px; right: 24px; z-index: 60; max-width: 380px; padding: 10px 14px; border-radius: 8px; background: #323639; color: #ffffff; font-size: 13px; line-height: 19px; box-shadow: 0 8px 24px rgba(17, 24, 39, 0.2)">{{ toast }}<sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ undo }}" style="margin-left: 12px; border: 0; background: transparent; color: #9cc7ff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px">Hoàn tác</button></sc-if></div></sc-if>
@@ -215,9 +255,50 @@ var REPS = [
 ];
 var REP_AT = { a: '10:15', b: '10:20' };
 var DUE_KEYS = ['a', 'b', 'c', 'd', 'e'];
-var DUE_NAMES = { a: 'CẤP 1 · MG, AMG, LD', b: 'CẤP 2 · GM, CEO VCN, CNO', c: 'CẤP 3 · CFO, CTO', d: 'CEO · CẤP CUỐI', e: 'HẠN CHỐT KẾT QUẢ KỲ' };
-var DUE_SHORT = { a: 'Cấp 1', b: 'Cấp 2', c: 'Cấp 3', d: 'CEO', e: 'Chốt kết quả' };
-var DUE_CNT = { a: '16 phiếu', b: '17 phiếu', c: '31 phiếu', d: '33 phiếu', e: 'CEO chốt kỳ muộn nhất ngày này' };
+// second line of a deadline tile: who evaluates at that level
+var DUE_WHO = { a: 'MG, AMG, LD', b: 'GM, CEO VCN, CNO', c: 'CFO, CTO', d: 'cấp cuối', e: 'CEO chốt kỳ muộn nhất ngày này' };
+var DUE_SHORT = { a: 'Cấp 1', b: 'Cấp 2', c: 'Cấp 3', d: 'CEO', e: 'Chốt kỳ' };
+// People of the cycle: the same 33 as MH6 on 15/04 (generated from MH6's data, do not edit by hand).
+// code, name, title, unit, form (Level), evaluator at level 1, 2, 3 ('' = that level has nobody)
+var PPL = [
+  ["ORS060","Bùi Huy Huỳnh","CTO","Tech",1,"","",""],
+  ["ORS003","Trần Văn Hữu","GM","Tech",1,"","","Bùi Huy Huỳnh"],
+  ["ORS028","Ngô Quang Vinh","LD","Tech",2,"","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORS043","Nguyễn Ngọc Trung","Nhân viên","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORS046","Đinh Thị Mây","Nhân viên","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORS059","Phan Công Lý","Nhân viên","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORSi110","Phạm Minh Tân","Internship","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORSi111","Phạm Trung Kiên","Internship","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORS047","Võ Hoàng Huy","Nhân viên","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORS056","Lê Khánh Huy","Nhân viên","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORS063","Hoàng Văn Lượng","Nhân viên","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORS064","Cao Đức Hạnh","Nhân viên","Tech",3,"Ngô Quang Vinh","Trần Văn Hữu","Bùi Huy Huỳnh"],
+  ["ORSi112","Nguyễn Đức Trung","Internship","Tech",3,"","","Bùi Huy Huỳnh"],
+  ["ORSi045","Nguyễn Đăng Khánh","Internship","Tech",3,"","","Bùi Huy Huỳnh"],
+  ["ORSi107","Hoàng Mạnh Hướng","Internship","Tech",3,"","","Bùi Huy Huỳnh"],
+  ["ORS002","Lê Thị Thanh Xuân","CFO","Finance",1,"","",""],
+  ["ORS004","Bùi Thị Hà Thu","MG","Finance",2,"","","Lê Thị Thanh Xuân"],
+  ["ORS055","Đặng Mai Chi","AMG","Finance",2,"Bùi Thị Hà Thu","","Lê Thị Thanh Xuân"],
+  ["ORS061","Nguyễn Văn Kiên","Nhân viên","Finance",3,"Đặng Mai Chi","","Lê Thị Thanh Xuân"],
+  ["ORS024","Ngô Thị Cảnh","GM","Finance",1,"","","Lê Thị Thanh Xuân"],
+  ["ORS033","Nguyễn Thị Thao","Nhân viên","Finance",3,"","Ngô Thị Cảnh","Lê Thị Thanh Xuân"],
+  ["ORS057","Lê Bảo Ngọc","Nhân viên","Finance",3,"","Ngô Thị Cảnh","Lê Thị Thanh Xuân"],
+  ["ORS019","Lê Thị Loan","CEO VCN","VCN",1,"","","Lê Thị Thanh Xuân"],
+  ["ORS032","Vũ Ngân Hà","Nhân viên","VCN",3,"","Lê Thị Loan","Lê Thị Thanh Xuân"],
+  ["ORS018","Đào Thanh Huyền","Nhân viên","VCN",3,"Vũ Ngân Hà","Lê Thị Loan","Lê Thị Thanh Xuân"],
+  ["ORS051","Ngô Dương Minh Triết","MG","VCN",2,"","Lê Thị Loan","Lê Thị Thanh Xuân"],
+  ["","Consultant 1 (VCN)","Consultant","VCN",3,"Ngô Dương Minh Triết","Lê Thị Loan","Lê Thị Thanh Xuân"],
+  ["","Consultant 2 (VCN)","Consultant","VCN",3,"Ngô Dương Minh Triết","Lê Thị Loan","Lê Thị Thanh Xuân"],
+  ["ORS011","Đồng Thị Xuân","MG","AIX",2,"","","Bùi Huy Huỳnh"],
+  ["ORS027","Hoàng Kim Chi","Nhân viên","AIX",3,"Đồng Thị Xuân","","Bùi Huy Huỳnh"],
+  ["ORS020","Trần Đình Cường","AMG","AIX",2,"","","Bùi Huy Huỳnh"],
+  ["","Internship (AIX)","Internship","AIX",3,"Trần Đình Cường","","Bùi Huy Huỳnh"],
+  ["ORS017","Hà Lâm Oanh","CNO","HCM",1,"","","Lê Thị Thanh Xuân"]
+];
+var UNITS = [], UNIT_N = {}, LV_N = [0, 0, 0];
+PPL.forEach(function (p) { if (!UNIT_N[p[3]]) { UNIT_N[p[3]] = 0; UNITS.push(p[3]); } UNIT_N[p[3]]++; for (var i = 0; i < 3; i++) if (p[5 + i]) LV_N[i]++; });
+var DUE_CNT = { a: LV_N[0] + ' phiếu', b: LV_N[1] + ' phiếu', c: LV_N[2] + ' phiếu', d: PPL.length + ' phiếu' };
+var OUT_N = 9, OUT_TILL = '31/03/2027', OK_AT = '31/03/2027';
 var DUES = { a: '10/04/2027', b: '17/04/2027', c: '24/04/2027', d: '08/05/2027', e: '15/05/2027' };
 var KY = { start: '01/04/2027', end: '15/05/2027', short: '01/04 – 15/05' };
 function pd(str) {
@@ -228,16 +309,35 @@ function pd(str) {
   return dt.getTime();
 }
 function hhmm() { var n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; }; return p(n.getHours()) + ':' + p(n.getMinutes()); }
+// accent-insensitive search key
+function fold(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+function focusId(id) { var n = 0, go = function () { var el = null; try { el = document.getElementById(id); } catch (e) {} if (el && el.focus) el.focus(); else if (++n < 4) setTimeout(go, 60); }; setTimeout(go, 0); }
 function jump(id) { try { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
 function initState(scen) {
   scen = scen || 'many';
   return { scen: scen, extra: scen === 'none' ? [] : OPS.slice(), nTag: TAGS[4], nAsk: null, nKErr: false, editId: '',
-    adding: false, nTitle: '', nBody: '', nErr: false, due: Object.assign({}, DUES), editDue: false,
+    adding: false, nTitle: '', nBody: '', nErr: false, due: Object.assign({}, DUES), duePend: {}, nOpen: {}, pp: false, pq: '', pu: '',
     confirm: false, sent: false, sentAt: '', toast: '', undoX: null,
     rep: 'a', rPick: {}, rWhy: {}, rDone: {}, rErr: '', rRej: false, rRejWhy: '', rRejErr: false };
 }
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = initState(); }
+  constructor(props) {
+    super(props); this.state = initState(); var self = this;
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && self.state.pp) self.closePpl(); });
+    if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('focusout', function (ev) { var m = /^due-([a-e])$/.exec((ev.target && ev.target.id) || ''); if (m) self.dueBlur(m[1]); });
+  }
+  closePpl() { if (!this.state.pp) return; this.setState({ pp: false }); focusId('pp-open'); }
+  // A date still being typed (fewer than 10 characters) keeps its error hidden; leaving the field checks it.
+  // The check waits one tick: a renderer that rebuilds the field while typing also fires a blur, and then the focus is back in the same field.
+  dueBlur(key) {
+    var self = this;
+    if (!this.state.duePend[key]) return;
+    setTimeout(function () {
+      var a = null; try { a = document.activeElement; } catch (e) {}
+      if ((a && a.id === 'due-' + key) || !self.state.duePend[key]) return;
+      var p = Object.assign({}, self.state.duePend); delete p[key]; self.setState({ duePend: p });
+    }, 0);
+  }
   say(msg, undoX) {
     var self = this;
     this.setState({ toast: msg, undoX: undoX || null });
@@ -246,11 +346,20 @@ class Component extends DCLogic {
   }
   renderVals() { var v = this.renderValsBase(); v.rootH = this.props.embedded ? '900px' : '100vh'; v.standalone = !this.props.embedded; return v; }
   renderValsBase() {
-    var self = this, st = this.state, locked = st.sent, sc = SCEN[st.scen] || SCEN.many;
+    var self = this, st = this.state, locked = st.sent, isBack = st.scen === 'back', isOpen = st.scen === 'open', ro = locked || isOpen;
     var extras = st.extra.map(function (x) {
-      return { kind: x.ask ? 'Cần CFO quyết' : 'Báo để biết', kBg: x.ask ? '#fdeee0' : '#F1F3F6', kCo: x.ask ? '#9a3412' : '#3f3f46', tag: x.tag, title: x.title, body: x.body, fix: st.scen === 'back' && !locked && x.id === 'o1' && !x.edited, canRemove: !locked && !st.adding,
+      // returned by the CFO: the AIX note carries "CFO yêu cầu sửa" until HR saves an edit of it, then "Đã sửa"
+      var fix = isBack && !ro && x.id === 'o1' && !x.edited, fixed = isBack && !ro && x.id === 'o1' && !!x.edited, open = fix || !!st.nOpen[x.id];
+      // approved: the question is closed. The CFO went with HR's proposal: the period runs with no level 2 for AIX (as on the evaluation screens).
+      var aix = x.id === 'o1' && !!x.ask, decided = isOpen && !!x.ask;
+      return { kind: decided ? 'CFO đã quyết' : x.ask ? 'Cần CFO quyết' : 'Báo để biết', pill: !!x.ask, plain: !x.ask, kBg: decided ? '#e4e7eb' : '#fdeee0', kCo: decided ? '#3f3f46' : '#9a3412', tag: x.tag, title: x.title, body: x.body,
+        hasMore: aix && !isOpen, more: aix && !isOpen ? 'Nếu chỉ định, cấp 2 có ' + (LV_N[1] + UNIT_N.AIX) + ' phiếu thay vì ' + LV_N[1] + '.' : '',
+        hasRes: aix && isOpen, res: aix && isOpen ? 'theo đề xuất của HR, không chỉ định người cấp 2. ' + UNIT_N.AIX + ' phiếu AIX lên thẳng cấp 3.' : '',
+        fix: fix, flagOn: fix || fixed, flag: fix ? 'CFO yêu cầu sửa' : 'Đã sửa', flagBg: fix ? '#fff7e0' : '#e8f7ee', flagCo: fix ? '#6b4a00' : '#1d6b3f', canRemove: !ro && !st.adding, rmVis: fix ? 'hidden' : 'visible',
+        open: open, exp: open ? 'true' : 'false', rot: open ? '90deg' : '0deg', chev: fix ? 'hidden' : 'visible', cur: fix ? 'default' : 'pointer',
+        toggle: function () { if (fix) return; var o = Object.assign({}, self.state.nOpen); o[x.id] = !o[x.id]; self.setState({ nOpen: o }); },
         edit: function () { self.setState({ adding: true, editId: x.id, nTag: x.tag, nAsk: !!x.ask, nKErr: false, nTitle: x.title, nBody: x.body, nErr: false }); },
-        remove: function () { var at = self.state.extra.indexOf(x); self.setState({ extra: self.state.extra.filter(function (y) { return y.id !== x.id; }) }); self.say('Đã bỏ ý kiến: ' + x.title, { x: x, at: at }); } };
+        remove: function () { if (fix) return; var at = self.state.extra.indexOf(x); self.setState({ extra: self.state.extra.filter(function (y) { return y.id !== x.id; }) }); self.say('Đã bỏ ý kiến: ' + x.title, { x: x, at: at }); } };
     });
     var errs = {}, t = {}, ts = pd(KY.start), te = pd(KY.end);
     DUE_KEYS.forEach(function (key) { t[key] = pd(st.due[key]); if (t[key] === null) errs[key] = 'Nhập ngày dạng dd/mm/yyyy'; });
@@ -260,27 +369,53 @@ class Component extends DCLogic {
       if (idx > 0 && idx < 4) { var pk = DUE_KEYS[idx - 1]; if (t[pk] !== null && t[key] <= t[pk]) errs[key] = 'Phải sau hạn ' + DUE_SHORT[pk]; }
       if (key === 'e' && t.d !== null && t[key] < t.d) errs[key] = 'Không được trước hạn CEO';
     });
-    var dueErr = DUE_KEYS.some(function (key) { return !!errs[key]; });
-    var editingDue = st.editDue && !locked;
-    var askAix = st.extra.some(function (x) { return x.id === 'o1' && x.ask; });
-    var dues = DUE_KEYS.map(function (key) {
-      return { label: DUE_NAMES[key], val: st.due[key], cnt: DUE_CNT[key] + (key === 'b' && askAix ? ' · thành 21 nếu CFO chỉ định cấp 2 cho AIX' : ''), edit: editingDue, view: !editingDue,
-        hasErr: !!errs[key], err: errs[key] || '', bd: errs[key] ? '#b4250d' : '#d4d4d8',
-        on: function (ev) { var dd = Object.assign({}, self.state.due); dd[key] = ev.target.value; self.setState({ due: dd }); } };
+    var dueErrAll = DUE_KEYS.some(function (key) { return !!errs[key]; });
+    // a date still being typed (see dueBlur) keeps its error hidden: nothing red and the checklist does not flip
+    var showErr = {}; DUE_KEYS.forEach(function (key) { showErr[key] = st.duePend[key] ? '' : errs[key] || ''; });
+    var dueErr = DUE_KEYS.some(function (key) { return !!showErr[key]; });
+    var dues = DUE_KEYS.map(function (key, idx) {
+      // days this level has: level 1 from the first day of the period to its deadline, both days counted; every other level from the day after
+      // the previous deadline to its own. Shown only when both ends are valid dates.
+      var pk = idx ? DUE_KEYS[idx - 1] : '', n = errs[key] || (pk && errs[pk]) ? null : Math.round((t[key] - (pk ? t[pk] : ts)) / 864e5) + (pk ? 0 : 1), e = showErr[key];
+      return { key: key, lv: DUE_SHORT[key], who: DUE_WHO[key], aria: 'Hạn ' + DUE_SHORT[key] + ' · ' + DUE_WHO[key], val: st.due[key], days: n === null || n < 0 ? '–' : n + ' ngày',
+        cnt: DUE_CNT[key] ? ' · ' + DUE_CNT[key] : '', edit: !ro, view: ro,
+        hasErr: !!e, err: e, bd: e ? '#b4250d' : '#c4c9d1', bg: e ? '#fff6f4' : '#ffffff', inv: e ? 'true' : 'false',
+        dot: key === 'e' ? '#006BE6' : '#ffffff', line: idx < DUE_KEYS.length - 1 ? '#b9d3f5' : 'transparent',
+        on: function (ev) { var v = ev.target.value, dd = Object.assign({}, self.state.due), p = Object.assign({}, self.state.duePend); dd[key] = v; if (String(v).trim().length < 10) p[key] = true; else delete p[key]; self.setState({ due: dd, duePend: p }); },
+        blur: function () { self.dueBlur(key); } };
     });
     var ceoItems = st.extra.filter(function (x) { return x.ask; }).map(function (x) { return { tag: x.tag, text: x.title + '. HR đề xuất: ' + x.body }; });
+    var flag = isBack && !ro ? st.extra.filter(function (x) { return x.id === 'o1'; })[0] : null;
     var checks = [
-      { ok: !dueErr, text: dueErr ? 'Hạn từng cấp chưa hợp lệ' : 'Hạn từng cấp hợp lệ', id: 'sec-due' }
+      { ok: !dueErr, text: dueErr ? 'Hạn từng cấp chưa hợp lệ' : 'Hạn từng cấp hợp lệ', id: 'sec-due', block: 'Sửa hạn báo đỏ để gửi' }
     ];
+    // returned by the CFO: the note the CFO asked about has to be edited and saved before the plan goes back
+    if (isBack) checks.push({ ok: !(flag && !flag.edited), text: 'Sửa ý kiến CFO yêu cầu', id: 'sec-issues', block: 'Sửa ý kiến CFO yêu cầu để gửi' });
+    // sending never drops an open add/edit form silently
+    if (st.adding) checks.push({ ok: false, text: 'Lưu hoặc hủy ý kiến đang sửa', id: 'sec-issues', block: 'Lưu hoặc hủy ý kiến để gửi' });
     var left = checks.filter(function (c) { return !c.ok; });
-    var canSend = !left.length && !locked, isBack = st.scen === 'back', isOpen = st.scen === 'open';
+    var canSend = !left.length && !ro;
     var R = REPS.filter(function (r) { return r.id === st.rep; })[0], dn = st.rDone[R.id], rIsDone = !!R.sent || !!dn, rPick = st.rPick[R.id] || '', rWhy = st.rWhy[R.id] || '', rRoute = '';
     if (rPick && R.kind === 'move') rRoute = { xuan: DXUAN, vinh: VINH }[rPick] + ' (cấp 1) › ' + (rPick === 'vinh' ? HUU + ' (cấp 2) › ' : '') + HUYNH + ' (cấp 3) › CEO';
     if (rPick && R.kind === 'add') rRoute = { triet: TRIET, nha: NHA }[rPick] + ' (cấp 1) › ' + LOAN + ' (cấp 2) › ' + XUAN + ' (cấp 3) › CEO';
     var rMk = function (key) { return function (ev) { var o = Object.assign({}, self.state[key]); o[self.state.rep] = ev.target.value; var u = { rErr: '' }; u[key] = o; self.setState(u); }; };
     var nRep = REPS.filter(function (r) { return !r.sent && !st.rDone[r.id]; }).length;
+    var pq = fold(st.pq).trim(), shown = PPL.map(function (p, i) { return { p: p, no: i + 1 }; }).filter(function (r) { return (!st.pu || r.p[3] === st.pu) && (!pq || fold(r.p[1]).indexOf(pq) >= 0); });
+    var nm = function (x) { return x || '–'; }, nmCo = function (x) { return x ? '#323639' : '#8a8a93'; };
     return {
-      isOpen: isOpen, isPlan: !isOpen,
+      isOpen: isOpen, planCols: isOpen ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 340px', asideDisp: isOpen ? 'none' : 'flex',
+      pplHead: PPL.length + ' người được đánh giá · ' + UNITS.length + ' đơn vị', pplUnits: UNITS.map(function (u, i) { return { name: u, n: UNIT_N[u], sep: i ? ' · ' : '' }; }), canMd: !isOpen,
+      pplLine: OUT_N + ' người chưa đủ 3 tháng không tham gia. ' + (isOpen ? 'Danh sách đã khóa khi CFO duyệt, ' + OK_AT + '.' : 'Danh sách lấy từ Masterdata, chốt khi CFO duyệt. Sai thì sửa trong Masterdata.'),
+      ppOpen: st.pp, ppQ: st.pq, ppShown: shown.length, ppTotal: PPL.length, ppNone: !shown.length,
+      ppSub: PPL.length + ' người, ' + UNITS.length + ' đơn vị · ' + (isOpen ? 'đã khóa khi CFO duyệt, ' + OK_AT + '.' : 'lấy từ Masterdata, chốt khi CFO duyệt.'),
+      ppUnits: [{ v: '', name: 'Tất cả', n: PPL.length }].concat(UNITS.map(function (u) { return { v: u, name: u, n: UNIT_N[u] }; })).map(function (u) { var on = st.pu === u.v; return { name: u.name, n: u.n, on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e6f0fd' : '#ffffff', co: on ? '#0052b0' : '#323639', go: function () { self.setState({ pu: u.v }); } }; }),
+      ppRows: shown.map(function (r) { var p = r.p; return { no: r.no, name: p[1], code: p[0] || 'Chưa có mã', title: p[2], unit: p[3], form: 'Level ' + p[4], e1: nm(p[5]), c1: nmCo(p[5]), e2: nm(p[6]), c2: nmCo(p[6]), e3: nm(p[7]), c3: nmCo(p[7]) }; }),
+      ppOnQ: function (ev) { self.setState({ pq: ev.target.value }); }, ppClear: function () { self.setState({ pq: '', pu: '' }); focusId('pp-q'); },
+      ppShow: function () { self.setState({ pp: true, pq: '', pu: '' }); focusId('pp-q'); }, ppClose: function () { self.closePpl(); },
+      ppBack: function (ev) { if (ev && ev.target === ev.currentTarget) self.closePpl(); }, ppKey: function (ev) { if (ev.key === 'Escape') self.closePpl(); },
+      ppFoot: 'CEO đánh giá cấp cuối cho cả ' + PPL.length + ' người. Không tham gia kỳ này: ' + OUT_N + ' người chưa đủ 3 tháng (tính đến ' + OUT_TILL + ').',
+      noteHint: ro ? 'Ý kiến đã gửi kèm kế hoạch.' : 'Đã có quy tắc thì chỉ báo để CFO biết; còn lại đánh dấu cần CFO quyết.',
+      dueHint: 'Số ngày tính từ sau hạn cấp trước. CEO có 2 tuần vì đánh giá toàn bộ ' + PPL.length + ' người.',
       repPill: nRep ? nRep + ' báo cáo chờ bạn' : 'Đã xử lý hết', repPillBg: nRep ? '#fdeee0' : '#F1F3F6', repPillCo: nRep ? '#9a3412' : '#3f3f46',
       reps: REPS.map(function (r) { var dd = r.sent || st.rDone[r.id], on = r.id === st.rep; return { title: r.name, by: (r.kind === 'move' ? 'Báo sai người · ' : 'Báo thiếu người · ') + r.by.replace(' báo', ''), st: dd && dd.rej ? 'Giữ nguyên' : dd ? 'Chờ CFO duyệt' : 'Chờ bạn', stBg: dd ? '#F1F3F6' : '#fdeee0', stColor: dd ? '#4a4a52' : '#9a3412', on: on ? 'true' : 'false', bg: on ? '#f3f8ff' : '#ffffff', bar: on ? '#006BE6' : 'transparent', go: function () { self.setState({ rep: r.id, rErr: '' }); } }; }),
       rd: { title: R.title, sub: R.by, facts: R.facts.map(function (f) { return { k: f[0], v: f[1] }; }), open: !rIsDone, done: rIsDone, isMove: R.kind === 'move', formTitle: R.formTitle || '', pickLabel: R.pickLabel || '', opts: R.opts || [], sentText: R.sentText || (dn ? dn.text : ''),
@@ -301,9 +436,8 @@ class Component extends DCLogic {
       extras: extras, noExtras: !extras.length && !st.adding, cntText: extras.length + ' ý kiến',
       nKErr: st.nKErr, kindOpts: [{ v: false, label: 'Báo để biết' }, { v: true, label: 'Cần CFO quyết' }].map(function (k) { var on = st.nAsk === k.v; return { label: k.label, on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e6f0fd' : '#ffffff', co: on ? '#0052b0' : '#323639', fw: on ? '600' : '400', dot: on ? '4px solid #006BE6' : '1.5px solid #8a8a93', pick: function () { self.setState({ nAsk: k.v, nKErr: false }); } }; }),
       nTag: st.nTag, tagOpts: TAGS.map(function (t) { return { v: t }; }), onNTag: function (ev) { var t = ev.target.value; self.setState({ nTag: t, nAsk: t in TAG_ASK ? TAG_ASK[t] : null, nKErr: false }); },
-      dues: dues, canEditDue: !locked, dueBtn: editingDue ? 'Xong' : 'Sửa hạn',
-      toggleDue: function () { if (editingDue && dueErr) { self.say('Sửa các hạn đang báo đỏ trước khi đóng.'); return; } self.setState({ editDue: !self.state.editDue }); },
-      canAddPoint: !st.adding && !locked, adding: st.adding && !locked, nTitle: st.nTitle, nBody: st.nBody, nErr: st.nErr, nTitleBd: st.nErr ? '#b4250d' : '#d4d4d8',
+      dues: dues,
+      canAddPoint: !st.adding && !ro, adding: st.adding && !ro, nTitle: st.nTitle, nBody: st.nBody, nErr: st.nErr, nTitleBd: st.nErr ? '#b4250d' : '#d4d4d8',
       startAdd: function () { self.setState({ adding: true, editId: '', nTag: TAGS[4], nAsk: null, nKErr: false, nTitle: '', nBody: '', nErr: false }); },
       cancelAdd: function () { self.setState({ adding: false, nErr: false, nKErr: false }); },
       onNTitle: function (ev) { self.setState({ nTitle: ev.target.value, nErr: false }); },
@@ -314,19 +448,20 @@ class Component extends DCLogic {
       openOrg: function () { self.say('Mở Masterdata › Tổ chức ở tab mới.'); },
       checks: checks.map(function (c) { return { text: c.text, mark: c.ok ? '✓' : '', dotBg: c.ok ? '#1d7a46' : '#ffffff', dotBd: c.ok ? '#1d7a46' : '#a1a1aa', arrow: c.ok ? '' : '›', go: function () { jump(c.id); } }; }),
       leftChecks: left.length, ceoCount: ceoItems.length, ceoLine: ceoItems.length ? 'CFO sẽ quyết ' + ceoItems.length + ' ý kiến khi duyệt.' : 'Không có ý kiến nào cần CFO quyết.',
-      blockText: 'Sửa hạn báo đỏ để gửi',
-      canUndo: !!st.undoX && !locked, undo: function () { var u = self.state.undoX; if (!u) return; var e = self.state.extra.slice(); e.splice(u.at, 0, u.x); if (self._t) clearTimeout(self._t); self.setState({ extra: e, undoX: null, toast: '' }); self.say('Đã khôi phục ý kiến: ' + u.x.title); },
-      canSend: canSend, cannotSend: !canSend && !locked,
+      blockText: left.length > 1 ? 'Còn ' + left.length + ' việc trước khi gửi' : left.length ? left[0].block : '',
+      canUndo: !!st.undoX && !ro, undo: function () { var u = self.state.undoX; if (!u) return; var e = self.state.extra.slice(); e.splice(u.at, 0, u.x); if (self._t) clearTimeout(self._t); self.setState({ extra: e, undoX: null, toast: '' }); self.say('Đã khôi phục ý kiến: ' + u.x.title); },
+      canSend: canSend, cannotSend: !canSend && !ro,
       jumpFirst: function () { if (left.length) { jump(left[0].id); self.say('Còn: ' + left.map(function (c) { return c.text; }).join('; ') + '.'); } },
-      confirmOpen: st.confirm && !locked, cfItems: ceoItems, cfNone: !ceoItems.length,
+      confirmOpen: st.confirm && !ro, cfItems: ceoItems, cfNone: !ceoItems.length, cfSome: ceoItems.length > 0,
       cfDue: DUE_KEYS.map(function (key) { return DUE_SHORT[key] + ' ' + st.due[key].slice(0, 5); }).join(' · '),
-      openConfirm: function () { self.setState({ confirm: true }); },
+      // the send button can be pressed while a date is still unfinished: show that error instead of opening the dialog
+      openConfirm: function () { if (dueErrAll && !dueErr) { self.setState({ duePend: {} }); jump('sec-due'); return; } if (!canSend) return; self.setState({ confirm: true }); },
       closeConfirm: function () { self.setState({ confirm: false }); },
-      send: function () { self.setState({ sent: true, confirm: false, sentAt: hhmm() + ' hôm nay', adding: false, editDue: false }); },
+      send: function () { self.setState({ sent: true, confirm: false, sentAt: hhmm() + ' hôm nay', adding: false }); },
       saveDraft: function () { self.say('Đã lưu nháp lúc ' + hhmm() + '. Kế hoạch chưa gửi CFO.'); },
-      sent: locked && !isOpen, notSent: !locked, sentAt: st.sentAt,
+      sent: locked && !isOpen, notSent: !ro, sentAt: st.sentAt,
       backOn: isBack && !locked && !isOpen, backAt: BACK.at, backWhy: BACK.why, sendLabel: isBack ? 'Gửi lại CFO duyệt' : 'Gửi CFO duyệt',
-      stText: isOpen ? 'Kỳ đang mở' : locked ? 'Đã gửi · chờ CFO duyệt' : isBack ? 'CFO trả về' : 'Nháp', stBg: isOpen ? '#e7f5ec' : locked ? '#e8f1fd' : isBack ? '#fff7e0' : '#F1F3F6', stColor: isOpen ? '#14532d' : locked ? '#0b3d80' : isBack ? '#6b4a00' : '#3f3f46',
+      stText: isOpen ? 'Đang đánh giá' : locked ? 'Đã gửi · chờ CFO duyệt' : isBack ? 'CFO trả về' : 'Nháp', stBg: isOpen ? '#e7f5ec' : locked ? '#e8f1fd' : isBack ? '#fff7e0' : '#e2e5ea', stColor: isOpen ? '#14532d' : locked ? '#0b3d80' : isBack ? '#6b4a00' : '#3f3f46',
       toast: st.toast, toastOn: !!st.toast,
       scens: ['many', 'none', 'back', 'open'].map(function (key) { var on = key === st.scen; return { label: SCEN[key].label, bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e8f1fd' : '#ffffff', color: on ? '#0052b0' : '#3f3f46',
         go: function () { if (self._t) clearTimeout(self._t); self.setState(initState(key)); } }; }),
