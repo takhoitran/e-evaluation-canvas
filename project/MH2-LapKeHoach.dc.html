@@ -37,10 +37,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ov{position:absolute;inset:0;z-index:50;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center}
 .dlg{width:520px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);overflow-y:auto;box-sizing:border-box;background:#fff;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 40px rgba(17,24,39,.25)}
 select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
-.due-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;margin-right:-12px;container-type:inline-size}
+.due-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;margin-right:-12px}
 .due-c{min-width:0;padding-right:12px}
-.due-d{display:block;height:48px;line-height:48px;font-size:24px;font-size:clamp(18px,calc((20cqw - 30px)/5.7),30px);font-weight:700;font-variant-numeric:tabular-nums;color:#1f2328;white-space:nowrap}
-.due-in{display:block;width:100%;height:48px;box-sizing:border-box;padding:0 8px;border:1px solid #c4c9d1;border-radius:8px;font-family:inherit;font-size:24px;font-size:clamp(18px,calc((20cqw - 30px)/5.7),30px);font-weight:700;font-variant-numeric:tabular-nums;color:#1f2328;background:#ffffff}
+.due-d{display:block;height:36px;line-height:36px;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:#1f2328;white-space:nowrap}
+.due-in{display:block;width:100%;max-width:150px;height:36px;box-sizing:border-box;padding:0 10px;border:1px solid #c4c9d1;border-radius:6px;font-family:inherit;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;color:#1f2328;background:#ffffff}
 .due-in:hover{border-color:#006BE6}
 .due-in::placeholder{font-weight:400;color:#a1a1aa}
 .nt-t{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;min-height:40px;margin:0;padding:4px 0 4px 8px;border:0;border-radius:6px;background:transparent;font-family:inherit;font-size:14px;line-height:20px;color:#323639;text-align:left}
@@ -119,13 +119,13 @@ select:focus-visible{outline:2px solid #006BE6;outline-offset:2px}
 <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
 
 <section id="sec-due" class="ob-card" style="padding: 16px 20px 14px; scroll-margin-top: 16px">
-<div style="display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Hạn từng cấp</h2><span style="font-size: 14px; line-height: 20px; color: #5b5b63">Các cấp làm đánh giá 01/04 – 15/05/2027</span></div>
+<div style="display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 18px; line-height: 26px; font-weight: 600">Hạn từng cấp</h2><span style="font-size: 14px; line-height: 20px; color: #5b5b63">Các cấp làm đánh giá 01/04 – 15/05/2027</span><sc-if value="{{ canEditDue }}" hint-placeholder-val="{{ true }}"><button type="button" id="due-edit" class="lk" aria-expanded="{{ dueBtnExp }}" onClick="{{ toggleDue }}" style="margin-left: auto">{{ dueBtn }}</button></sc-if></div>
 <div class="due-grid" style="margin-top: 14px">
 <sc-for list="{{ dues }}" as="d" hint-placeholder-count="5">
 <div style="display: contents">
 <div aria-hidden="true" style="display: flex; align-items: center; height: 14px"><span style="flex: none; width: 14px; height: 14px; border-radius: 7px; box-sizing: border-box; border: 3px solid #006BE6; background: {{ d.dot }}"></span><span style="flex: 1 1 auto; height: 2px; background: {{ d.line }}"></span></div>
 <div class="due-c" style="padding-top: 8px; padding-bottom: 2px"><span style="display: block; font-size: 15px; line-height: 20px; font-weight: 600; color: #323639">{{ d.lv }}</span><span style="display: block; font-size: 13px; line-height: 18px; color: #5b5b63; text-wrap: balance">{{ d.who }}</span></div>
-<div class="due-c" style="padding-top: 4px"><sc-if value="{{ d.view }}" hint-placeholder-val="{{ false }}"><b class="due-d">{{ d.val }}</b></sc-if><sc-if value="{{ d.edit }}" hint-placeholder-val="{{ true }}"><input id="due-{{ d.key }}" class="due-in" type="text" maxlength="10" autocomplete="off" placeholder="dd/mm/yyyy" aria-label="{{ d.aria }}" aria-invalid="{{ d.inv }}" value="{{ d.val }}" onChange="{{ d.on }}" onBlur="{{ d.blur }}" style="border-color: {{ d.bd }}; background: {{ d.bg }}"></sc-if></div>
+<div class="due-c" style="padding-top: 4px"><sc-if value="{{ d.view }}" hint-placeholder-val="{{ false }}"><b class="due-d">{{ d.val }}</b></sc-if><sc-if value="{{ d.edit }}" hint-placeholder-val="{{ true }}"><input id="due-{{ d.key }}" class="due-in" type="text" maxlength="10" autocomplete="off" placeholder="dd/mm/yyyy" aria-label="{{ d.aria }}" aria-invalid="{{ d.inv }}" value="{{ d.val }}" onChange="{{ d.on }}" style="border-color: {{ d.bd }}; background: {{ d.bg }}"></sc-if></div>
 <div class="due-c"><sc-if value="{{ d.hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: block; padding-top: 4px; font-size: 13px; line-height: 18px; color: #b4250d">⚠ {{ d.err }}</span></sc-if></div>
 <div class="due-c" style="padding-top: 6px; font-size: 14px; line-height: 20px; color: #5b5b63"><b style="font-weight: 600; color: #323639">{{ d.days }}</b>{{ d.cnt }}</div>
 </div>
@@ -256,7 +256,7 @@ var REPS = [
 var REP_AT = { a: '10:15', b: '10:20' };
 var DUE_KEYS = ['a', 'b', 'c', 'd', 'e'];
 // second line of a deadline tile: who evaluates at that level
-var DUE_WHO = { a: 'MG, AMG, LD', b: 'GM, CEO VCN, CNO', c: 'CFO, CTO', d: 'cấp cuối', e: 'CEO chốt kỳ muộn nhất ngày này' };
+var DUE_WHO = { a: 'MG, AMG, LD', b: 'GM, CEO VCN, CNO', c: 'CFO, CTO', d: 'cấp cuối', e: 'hạn cuối để CEO chốt' };
 var DUE_SHORT = { a: 'Cấp 1', b: 'Cấp 2', c: 'Cấp 3', d: 'CEO', e: 'Chốt kỳ' };
 // People of the cycle: the same 33 as MH6 on 15/04 (generated from MH6's data, do not edit by hand).
 // code, name, title, unit, form (Level), evaluator at level 1, 2, 3 ('' = that level has nobody)
@@ -316,7 +316,7 @@ function jump(id) { try { var el = document.getElementById(id); if (el) el.scrol
 function initState(scen) {
   scen = scen || 'many';
   return { scen: scen, extra: scen === 'none' ? [] : OPS.slice(), nTag: TAGS[4], nAsk: null, nKErr: false, editId: '',
-    adding: false, nTitle: '', nBody: '', nErr: false, due: Object.assign({}, DUES), duePend: {}, nOpen: {}, pp: false, pq: '', pu: '',
+    adding: false, nTitle: '', nBody: '', nErr: false, due: Object.assign({}, DUES), editDue: false, duePend: {}, nOpen: {}, pp: false, pq: '', pu: '',
     confirm: false, sent: false, sentAt: '', toast: '', undoX: null,
     rep: 'a', rPick: {}, rWhy: {}, rDone: {}, rErr: '', rRej: false, rRejWhy: '', rRejErr: false };
 }
@@ -324,20 +324,8 @@ class Component extends DCLogic {
   constructor(props) {
     super(props); this.state = initState(); var self = this;
     if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && self.state.pp) self.closePpl(); });
-    if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('focusout', function (ev) { var m = /^due-([a-e])$/.exec((ev.target && ev.target.id) || ''); if (m) self.dueBlur(m[1]); });
   }
   closePpl() { if (!this.state.pp) return; this.setState({ pp: false }); focusId('pp-open'); }
-  // A date still being typed (fewer than 10 characters) keeps its error hidden; leaving the field checks it.
-  // The check waits one tick: a renderer that rebuilds the field while typing also fires a blur, and then the focus is back in the same field.
-  dueBlur(key) {
-    var self = this;
-    if (!this.state.duePend[key]) return;
-    setTimeout(function () {
-      var a = null; try { a = document.activeElement; } catch (e) {}
-      if ((a && a.id === 'due-' + key) || !self.state.duePend[key]) return;
-      var p = Object.assign({}, self.state.duePend); delete p[key]; self.setState({ duePend: p });
-    }, 0);
-  }
   say(msg, undoX) {
     var self = this;
     this.setState({ toast: msg, undoX: undoX || null });
@@ -370,19 +358,20 @@ class Component extends DCLogic {
       if (key === 'e' && t.d !== null && t[key] < t.d) errs[key] = 'Không được trước hạn CEO';
     });
     var dueErrAll = DUE_KEYS.some(function (key) { return !!errs[key]; });
-    // a date still being typed (see dueBlur) keeps its error hidden: nothing red and the checklist does not flip
+    // a date still being typed (fewer than 10 characters) keeps its error hidden; pressing Xong or Gửi CFO duyệt checks it
     var showErr = {}; DUE_KEYS.forEach(function (key) { showErr[key] = st.duePend[key] ? '' : errs[key] || ''; });
     var dueErr = DUE_KEYS.some(function (key) { return !!showErr[key]; });
+    // dates are text until HR presses "Sửa hạn"; "Xong" closes the fields again
+    var editingDue = st.editDue && !ro;
     var dues = DUE_KEYS.map(function (key, idx) {
       // days this level has: level 1 from the first day of the period to its deadline, both days counted; every other level from the day after
       // the previous deadline to its own. Shown only when both ends are valid dates.
       var pk = idx ? DUE_KEYS[idx - 1] : '', n = errs[key] || (pk && errs[pk]) ? null : Math.round((t[key] - (pk ? t[pk] : ts)) / 864e5) + (pk ? 0 : 1), e = showErr[key];
       return { key: key, lv: DUE_SHORT[key], who: DUE_WHO[key], aria: 'Hạn ' + DUE_SHORT[key] + ' · ' + DUE_WHO[key], val: st.due[key], days: n === null || n < 0 ? '–' : n + ' ngày',
-        cnt: DUE_CNT[key] ? ' · ' + DUE_CNT[key] : '', edit: !ro, view: ro,
+        cnt: DUE_CNT[key] ? ' · ' + DUE_CNT[key] : '', edit: editingDue, view: !editingDue,
         hasErr: !!e, err: e, bd: e ? '#b4250d' : '#c4c9d1', bg: e ? '#fff6f4' : '#ffffff', inv: e ? 'true' : 'false',
         dot: key === 'e' ? '#006BE6' : '#ffffff', line: idx < DUE_KEYS.length - 1 ? '#b9d3f5' : 'transparent',
-        on: function (ev) { var v = ev.target.value, dd = Object.assign({}, self.state.due), p = Object.assign({}, self.state.duePend); dd[key] = v; if (String(v).trim().length < 10) p[key] = true; else delete p[key]; self.setState({ due: dd, duePend: p }); },
-        blur: function () { self.dueBlur(key); } };
+        on: function (ev) { var v = ev.target.value, dd = Object.assign({}, self.state.due), p = Object.assign({}, self.state.duePend); dd[key] = v; if (String(v).trim().length < 10) p[key] = true; else delete p[key]; self.setState({ due: dd, duePend: p }); } };
     });
     var ceoItems = st.extra.filter(function (x) { return x.ask; }).map(function (x) { return { tag: x.tag, text: x.title + '. HR đề xuất: ' + x.body }; });
     var flag = isBack && !ro ? st.extra.filter(function (x) { return x.id === 'o1'; })[0] : null;
@@ -436,7 +425,9 @@ class Component extends DCLogic {
       extras: extras, noExtras: !extras.length && !st.adding, cntText: extras.length + ' ý kiến',
       nKErr: st.nKErr, kindOpts: [{ v: false, label: 'Báo để biết' }, { v: true, label: 'Cần CFO quyết' }].map(function (k) { var on = st.nAsk === k.v; return { label: k.label, on: on ? 'true' : 'false', bd: on ? '#006BE6' : '#d4d4d8', bg: on ? '#e6f0fd' : '#ffffff', co: on ? '#0052b0' : '#323639', fw: on ? '600' : '400', dot: on ? '4px solid #006BE6' : '1.5px solid #8a8a93', pick: function () { self.setState({ nAsk: k.v, nKErr: false }); } }; }),
       nTag: st.nTag, tagOpts: TAGS.map(function (t) { return { v: t }; }), onNTag: function (ev) { var t = ev.target.value; self.setState({ nTag: t, nAsk: t in TAG_ASK ? TAG_ASK[t] : null, nKErr: false }); },
-      dues: dues,
+      dues: dues, canEditDue: !ro, dueBtn: editingDue ? 'Xong' : 'Sửa hạn', dueBtnExp: editingDue ? 'true' : 'false',
+      // Xong checks every date first: with one still wrong the fields stay open and the error shows
+      toggleDue: function () { if (!editingDue) { self.setState({ editDue: true }); return; } if (dueErrAll) { self.setState({ duePend: {} }); self.say('Sửa các hạn đang báo đỏ trước khi đóng.'); return; } self.setState({ editDue: false }); },
       canAddPoint: !st.adding && !ro, adding: st.adding && !ro, nTitle: st.nTitle, nBody: st.nBody, nErr: st.nErr, nTitleBd: st.nErr ? '#b4250d' : '#d4d4d8',
       startAdd: function () { self.setState({ adding: true, editId: '', nTag: TAGS[4], nAsk: null, nKErr: false, nTitle: '', nBody: '', nErr: false }); },
       cancelAdd: function () { self.setState({ adding: false, nErr: false, nKErr: false }); },
@@ -455,9 +446,9 @@ class Component extends DCLogic {
       confirmOpen: st.confirm && !ro, cfItems: ceoItems, cfNone: !ceoItems.length, cfSome: ceoItems.length > 0,
       cfDue: DUE_KEYS.map(function (key) { return DUE_SHORT[key] + ' ' + st.due[key].slice(0, 5); }).join(' · '),
       // the send button can be pressed while a date is still unfinished: show that error instead of opening the dialog
-      openConfirm: function () { if (dueErrAll && !dueErr) { self.setState({ duePend: {} }); jump('sec-due'); return; } if (!canSend) return; self.setState({ confirm: true }); },
+      openConfirm: function () { if (dueErrAll && !dueErr) { self.setState({ duePend: {}, editDue: true }); jump('sec-due'); return; } if (!canSend) return; self.setState({ confirm: true }); },
       closeConfirm: function () { self.setState({ confirm: false }); },
-      send: function () { self.setState({ sent: true, confirm: false, sentAt: hhmm() + ' hôm nay', adding: false }); },
+      send: function () { self.setState({ sent: true, confirm: false, sentAt: hhmm() + ' hôm nay', adding: false, editDue: false }); },
       saveDraft: function () { self.say('Đã lưu nháp lúc ' + hhmm() + '. Kế hoạch chưa gửi CFO.'); },
       sent: locked && !isOpen, notSent: !ro, sentAt: st.sentAt,
       backOn: isBack && !locked && !isOpen, backAt: BACK.at, backWhy: BACK.why, sendLabel: isBack ? 'Gửi lại CFO duyệt' : 'Gửi CFO duyệt',

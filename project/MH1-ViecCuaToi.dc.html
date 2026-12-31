@@ -423,7 +423,7 @@ class Component extends DCLogic {
     // one total column for each level up to the viewer's own; the level's name is only in the column header
     var LV = [1, 2, 3].filter(function (l) { return l <= L; }), scoreW = Math.max(150, LV.length * 96);
     var cols = (st.sel ? '28px ' : '') + 'minmax(0, 1.25fr) minmax(208px, 1fr) ' + scoreW + 'px 116px';
-    var NUM = { fs: '22px', fw: 700, color: '#1f2329' }, DASH = { fs: '14px', fw: 400, color: '#8a909c' };
+    var NUM = { fs: '20px', fw: 600, color: '#1f2329' }, DASH = { fs: '14px', fw: 400, color: '#6b7280' };
     var cell = function (v, isNum, bg, tip) { var t = isNum ? NUM : DASH; return { v: v, fs: t.fs, fw: t.fw, color: t.color, bg: bg, tip: tip }; };
     var cellsOf = function (id, s, flat) {
       var p = P[id].p, see = s.low.filter(function (x) { return x.sent; }).map(function (x) { return { l: x.l, a: scoresOf(p, x.l) }; });
